@@ -547,7 +547,9 @@ var Tools = (function () {
   // ---------- subscriptions ----------
   // Recurring payments, totalled per month and per year in SGD. Saved with the rest of your data (encrypted);
   // renewals can show in the Calendar under Bills.
-  var subs = [], onSubs = function () {}, sd = null, subDel = '', subCat = 'all';
+  var subs = [], onSubs = function () {}, sd = null, sv = '', subDel = '', subCat = 'all', subSort = 'next', subShow = 'all';
+  var SORTS = [['next', 'Next renewal'], ['hi', 'Cost: high to low'], ['lo', 'Cost: low to high'], ['name', 'Name A–Z']];
+  var SHOWS = [['all', 'Everything'], ['m', 'Monthly'], ['y', 'Yearly'], ['q', 'Quarterly'], ['w', 'Weekly'], ['shared', 'Shared with others'], ['solo', 'Just me'], ['unpaid', 'Someone hasn\'t paid'], ['cal', 'In Calendar']];
   var getCats = function () { return []; }, addCat = null;   // categories shared with Notes (set by the app)
   var EVERY = [['w', 'Weekly'], ['m', 'Monthly'], ['q', 'Quarterly'], ['y', 'Yearly']];
   var PER_MONTH = { w: 52 / 12, m: 1, q: 1 / 3, y: 1 / 12 };
@@ -598,8 +600,68 @@ var Tools = (function () {
     return Object.assign({}, se, { amt: fmt(se.amt, NODEC[se.ccy] ? 0 : 2), next: nextDue(se), me: se.me !== false,
       people: (se.people || []).map(function (p) { return { name: p.name, amt: p.amt || '', paid: p.paid || '' }; }) });
   }
+
+  // ---- one subscription, read only (Edit to change it) ----
+  function subViewHTML(s) {
+    var sh = shares(s), due = nextDue(s), after = stepDate(due, s.every, s.day), vm = toSGD(sh.mine, s.ccy) * PER_MONTH[s.every];
+    var EVERY_WORD = { w: 'week', m: 'month', q: 'quarter', y: 'year' };
+    var row = function (k, v) { return '<tr><td>' + k + '</td><td>' + v + '</td></tr>'; };
+    var h = '<div class="subview"><div class="svh"><b>' + esc(s.name) + '</b>' + (s.cat ? '<span class="sct">' + esc(s.cat) + '</span>' : '') + '</div>' +
+      '<table class="mt">' + row('Price', '<b>' + money(+s.amt, s.ccy) + '</b> a ' + EVERY_WORD[s.every]) +
+      (s.shared && sh.people.length ? row('Your share', money(sh.mine, s.ccy) + ' a ' + EVERY_WORD[s.every]) : '') +
+      ((s.every !== 'm' || s.ccy !== 'SGD') && isFinite(vm) ? row('Monthly (SGD)', '≈ ' + money(vm, 'SGD')) : '') +
+      row('Next renewal', esc(dayLabel(due))) + row('After that', esc(dayLabel(after).split(' · ')[0])) +
+      row('In Calendar', s.cal === false ? 'No' : 'Yes') + '</table>';
+    if (s.shared && sh.people.length) {
+      h += '<div class="svsec">Shared with · paid for ' + esc(dayLabel(due).split(' · ')[0]) + '</div><table class="mt">' +
+        sh.people.map(function (p) { return '<tr><td>' + esc(p.name) + '</td><td>' + money(p.amt, s.ccy) + '</td><td class="' + (p.paid === due ? 'up' : 'muted') + '">' + (p.paid === due ? '✓ Paid' : 'Not yet') + '</td></tr>'; }).join('') +
+        (s.me === false ? '' : '<tr><td>You</td><td>' + money(sh.mine, s.ccy) + '</td><td></td></tr>') + '</table>';
+    }
+    if (s.note) h += '<div class="svsec">Note</div><div class="svnote">' + esc(s.note) + '</div>';
+    return h + '</div><div class="actions"><button type="button" class="btn primary grow" data-act2="sub-edit">Edit</button><button type="button" class="btn" data-act2="sub-back">Back</button></div>';
+  }
+
+  // ---- note box formatting (same markers as Notes: • 1. ☐ ☑) ----
+  var NLIST = /^(\s*)(• |(\d+)\. |☐ |☑ )?(.*)$/;
+  function noteBox() { return document.getElementById('sb-note'); }
+  function noteSet(ta, v, caret) { ta.value = v; ta.focus(); try { ta.setSelectionRange(caret, caret); } catch (x) {} if (sd) sd.note = v; }
+  function noteLines(ta) { var v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, s = v.lastIndexOf('\n', a - 1) + 1, e = v.indexOf('\n', b); if (e < 0) e = v.length; return [s, e]; }
+  function noteFmt(kind) {
+    var ta = noteBox(); if (!ta) return;
+    var v = ta.value, r = noteLines(ta), pos = ta.selectionStart;
+    if (kind === 'time') {
+      var d = new Date(), t = '[' + d.getDate() + ' ' + d.toLocaleDateString('en-GB', { month: 'short' }) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + '] ';
+      if (pos > 0 && v[pos - 1] !== '\n') t = '\n' + t;
+      return noteSet(ta, v.slice(0, pos) + t + v.slice(ta.selectionEnd), pos + t.length);
+    }
+    if (kind === 'line') { var dl = (pos > 0 && v[pos - 1] !== '\n' ? '\n' : '') + '———————————\n'; return noteSet(ta, v.slice(0, pos) + dl + v.slice(ta.selectionEnd), pos + dl.length); }
+    var lines = v.slice(r[0], r[1]).split('\n'), n = 1, out;
+    if (kind === 'tick') {
+      out = lines.map(function (l) { var m = NLIST.exec(l); return m[2] === '☐ ' ? m[1] + '☑ ' + m[4] : m[2] === '☑ ' ? m[1] + '☐ ' + m[4] : m[1] + '☐ ' + (m[2] || '') + m[4]; }).join('\n');
+      return noteSet(ta, v.slice(0, r[0]) + out + v.slice(r[1]), Math.min(pos + (out.length - (r[1] - r[0])), r[0] + out.length));
+    }
+    var same = lines.every(function (l) { var m = NLIST.exec(l); return kind === 'bullet' ? m[2] === '• ' : kind === 'num' ? !!m[3] : (m[2] === '☐ ' || m[2] === '☑ '); });
+    out = lines.map(function (l) {
+      var m = NLIST.exec(l);
+      if (same) return m[1] + m[4];   // tapping again removes the markers
+      return m[1] + (kind === 'bullet' ? '• ' : kind === 'num' ? (n++) + '. ' : (m[2] === '☑ ' ? '☑ ' : '☐ ')) + m[4];
+    }).join('\n');
+    noteSet(ta, v.slice(0, r[0]) + out + v.slice(r[1]), r[0] + out.length);
+  }
+  function noteEnter(e) {   // return on a list line starts the next item; return on an empty item ends the list
+    if (e.target.id !== 'sb-note' || e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+    var ta = e.target, v = ta.value, a = ta.selectionStart;
+    if (a !== ta.selectionEnd) return;
+    var s = v.lastIndexOf('\n', a - 1) + 1, m = NLIST.exec(v.slice(s, a));
+    if (!m[2]) return;
+    e.preventDefault();
+    if (!m[4].trim()) return noteSet(ta, v.slice(0, s) + m[1] + v.slice(a), s + m[1].length);
+    var ins = '\n' + m[1] + (m[3] ? (+m[3] + 1) + '. ' : m[2] === '☑ ' ? '☐ ' : m[2]);
+    noteSet(ta, v.slice(0, a) + ins + v.slice(a), a + ins.length);
+  }
   function subsHTML() {
     if (sd) return subFormHTML();
+    if (sv) { var vs = subs.filter(function (s) { return s.id === sv; })[0]; if (vs) return subViewHTML(vs); sv = ''; }
     var used = [];
     getCats().concat(subs.map(function (s) { return s.cat; })).forEach(function (c) { if (c && used.indexOf(c) < 0 && subs.some(function (s) { return s.cat === c; })) used.push(c); });
     if (subCat !== 'all' && subCat !== '' && used.indexOf(subCat) < 0) subCat = 'all';
@@ -607,8 +669,17 @@ var Tools = (function () {
     var bar = used.length ? '<div class="subcats">' + [['all', 'All']].concat(used.map(function (c) { return [c, c]; }), anyNone ? [['', 'Other']] : []).map(function (c) {
       return '<button type="button" class="chip" data-subcat="' + esc(c[0]) + '" aria-pressed="' + (subCat === c[0]) + '">' + esc(c[1]) + '</button>';
     }).join('') + '</div>' : '';
-    var list = subs.filter(function (s) { return subCat === 'all' || (s.cat || '') === subCat; })
-      .map(function (s) { return { s: s, n: nextDue(s) }; }).sort(function (a, b) { return a.n < b.n ? -1 : a.n > b.n ? 1 : 0; });
+    var showOK = function (s) {
+      var ppl = s.shared && (s.people || []).length;
+      return subShow === 'all' || subShow === s.every || (subShow === 'shared' && ppl) || (subShow === 'solo' && !ppl) || (subShow === 'cal' && s.cal !== false) ||
+        (subShow === 'unpaid' && ppl && s.people.some(function (p) { return p.paid !== nextDue(s); }));
+    };
+    var list = subs.filter(function (s) { return (subCat === 'all' || (s.cat || '') === subCat) && showOK(s); })
+      .map(function (s) { var m = toSGD(shares(s).mine, s.ccy) * PER_MONTH[s.every]; return { s: s, n: nextDue(s), m: isFinite(m) ? m : 0 }; });
+    var byNext = function (a, b) { return a.n < b.n ? -1 : a.n > b.n ? 1 : 0; };
+    list.sort(subSort === 'hi' ? function (a, b) { return b.m - a.m; } : subSort === 'lo' ? function (a, b) { return a.m - b.m; }
+      : subSort === 'name' ? function (a, b) { return a.s.name.localeCompare(b.s.name); }
+      : subSort === 'cat' ? function (a, b) { return (a.s.cat || '~').localeCompare(b.s.cat || '~') || byNext(a, b); } : byNext);
     var slice = {}, mo = 0, back = 0, full = 0, missing = 0;
     list.forEach(function (x) {
       var sh = shares(x.s), v = toSGD(sh.mine, x.s.ccy), vf = toSGD(+x.s.amt, x.s.ccy);
@@ -629,22 +700,34 @@ var Tools = (function () {
         (missing ? '<p class="small">' + missing + ' not counted: no exchange rate yet for its currency. Open the app online once.</p>' : '');
     }
     h += '<div class="actions"><button type="button" class="btn primary grow" data-act2="sub-new">+ Add subscription</button></div>';
+    var sel = function (id, opts, v) { return '<select id="' + id + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'; };
+    if (subs.length) h += '<div class="f subctl"><label>Sort' + sel('sbx-sort', SORTS, subSort) + '</label><label>Show' + sel('sbx-show', SHOWS, subShow) + '</label></div>';
     if (list.length) {
-      h += '<div class="sublist">' + list.map(function (x) {
+      // on All, group by category (in your category order) with a header and subtotal; the chosen sort applies inside each group
+      var grouped = subCat === 'all' && list.some(function (x) { return (x.s.cat || '') !== (list[0].s.cat || ''); });
+      if (grouped) {
+        var order = getCats(), rank = function (c) { var i = order.indexOf(c); return !c ? 1e4 : i < 0 ? 5e3 : i; };
+        list = list.map(function (x, i) { x.i = i; return x; }).sort(function (a, b) { return rank(a.s.cat || '') - rank(b.s.cat || '') || (a.s.cat || '').localeCompare(b.s.cat || '') || a.i - b.i; });
+      }
+      var gsum = {}; list.forEach(function (x) { gsum[x.s.cat || ''] = (gsum[x.s.cat || ''] || 0) + x.m; });
+      h += '<div class="sublist">' + list.map(function (x, i) {
+        var c = x.s.cat || '', head = grouped && (i === 0 || (list[i - 1].s.cat || '') !== c)
+          ? '<div class="subgrp"><span>' + esc(c || 'Other') + '</span><span>' + money(gsum[c], 'SGD') + '/mo</span></div>' : '';
+        return head + (function () {
         var s = x.s, v = toSGD(+s.amt, s.ccy);
         return '<button type="button" class="subrow" data-subed="' + esc(s.id) + '"><span class="sn">' + esc(s.name) + (s.cal === false ? '' : ' <span class="sc" title="In Calendar">📅</span>') + '</span>' +
           '<span class="sa">' + money(+s.amt, s.ccy) + '<i>' + EVERY_SHORT[s.every] + '</i></span>' +
-          '<span class="sd">' + (s.cat && subCat === 'all' ? '<span class="sct">' + esc(s.cat) + '</span> ' : '') + 'Renews ' + esc(dayLabel(x.n)) + '</span>' +
+          '<span class="sd">' + (s.cat && subCat === 'all' && !grouped ? '<span class="sct">' + esc(s.cat) + '</span> ' : '') + 'Renews ' + esc(dayLabel(x.n)) + '</span>' +
           '<span class="sm">' + (isFinite(v) && s.every !== 'm' ? '≈ ' + money(v * PER_MONTH[s.every], 'SGD') + '/mo' : s.ccy !== 'SGD' && isFinite(v) ? '≈ ' + money(v, 'SGD') : '') + '</span>' +
           (s.shared && (s.people || []).length ? (function () {
             var sh = shares(s), due = nextDue(s), np = sh.people.filter(function (p) { return p.paid === due; }).length;
             return '<span class="sp">👥 ' + esc(sh.people.map(function (p) { return p.name; }).join(', ')) + (s.me === false ? '' : ' + you') + '</span>' +
               '<span class="sm">you ' + money(sh.mine, s.ccy) + ' · paid ' + np + '/' + sh.people.length + '</span>';
           })() : '') + '</button>';
-      }).join('') + '</div>' +
+      })(); }).join('') + '</div>' +
         '<p class="small">Totals in SGD; other currencies use the ticker\'s latest rates. Weekly is counted as 52 a year.</p>';
     } else if (subs.length) {
-      h += '<p class="small">No subscriptions in this category.</p>';
+      h += '<p class="small">Nothing matches' + (subShow !== 'all' ? ' “' + SHOWS.filter(function (o) { return o[0] === subShow; })[0][1] + '”' : '') + (subCat !== 'all' ? ' in ' + esc(subCat || 'Other') : '') + '.</p>';
     } else {
       h += '<p class="small">List your recurring payments (streaming, gym, phone, cloud storage, insurance…) to see what they cost each month and year, and when each one renews.</p>';
     }
@@ -682,7 +765,9 @@ var Tools = (function () {
       '<label class="chk"><input id="sb-cal" type="checkbox"' + (sd.cal !== false ? ' checked' : '') + '> Show renewals in Calendar</label>' +
       '<label class="chk"><input id="sb-shared" type="checkbox"' + (sd.shared ? ' checked' : '') + '> I manage this plan and share it</label>' +
       (sd.shared ? peopleHTML() : '') +
-      '<label>Note (optional)<input id="sb-note" value="' + esc(sd.note || '') + '" placeholder="e.g. paid by Visa, cancel before trial ends" autocomplete="off"></label></div>' +
+      '<label>Note (optional)</label><div class="ntool sbtool">' + [['bullet', '•', 'Bullet list'], ['num', '1.', 'Numbered list'], ['check', '☐', 'Checklist'], ['tick', '☑', 'Tick or untick this line'], ['time', '🕐', 'Insert date and time'], ['line', '—', 'Divider']].map(function (t) {
+        return '<button type="button" class="key" data-sfmt="' + t[0] + '" aria-label="' + t[2] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+      '<textarea id="sb-note" class="sbnote" placeholder="e.g. paid by Visa, login details are in 1Password, cancel before the trial ends…">' + esc(sd.note || '') + '</textarea></div>' +
       '<div class="actions"><button type="button" class="btn primary grow" data-act2="sub-save">' + (sd.id ? 'Save' : 'Add') + '</button>' +
       '<button type="button" class="btn" data-act2="sub-cancel">Cancel</button>' +
       (sd.id ? '<button type="button" class="btn" data-act2="sub-del">' + (subDel === sd.id ? 'Tap again to delete' : 'Delete') + '</button>' : '') + '</div>';
@@ -705,12 +790,12 @@ var Tools = (function () {
     if (!isFinite(amt) || amt <= 0) return flash('Enter the amount you pay each time.');
     if (!dateOf(sd.next)) return flash('Pick the next renewal date.');
     var rec = { id: sd.id || 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name.slice(0, 60), amt: +amt.toFixed(NODEC[sd.ccy] ? 0 : 2), ccy: sd.ccy,
-      every: PER_MONTH[sd.every] ? sd.every : 'm', next: sd.next, day: dateOf(sd.next).getDate(), cal: sd.cal !== false, cat: String(sd.cat || ''), note: String(sd.note || '').trim().slice(0, 140),
+      every: PER_MONTH[sd.every] ? sd.every : 'm', next: sd.next, day: dateOf(sd.next).getDate(), cal: sd.cal !== false, cat: String(sd.cat || ''), note: String(sd.note || '').replace(/\s+$/, '').slice(0, 5000),
       shared: !!sd.shared, me: sd.me !== false,
       people: (sd.people || []).map(function (p) { return { name: String(p.name || '').trim().slice(0, 40), amt: String(p.amt || '').trim(), paid: p.paid || '' }; }).filter(function (p) { return p.name; }) };
     if (!rec.shared) { delete rec.people; delete rec.me; }
     subs = subs.filter(function (s) { return s.id !== rec.id; }).concat([rec]);
-    sd = null; subDel = ''; onSubs(subs.slice()); draw();
+    sd = null; sv = rec.id; subDel = ''; onSubs(subs.slice()); draw();   // back to the read-only view
   }
 
   // ---------- shell ----------
@@ -733,6 +818,8 @@ var Tools = (function () {
   function flash(m) { var e = document.getElementById('tmsg'); if (e) { e.textContent = m; e.hidden = false; } }
   function onInput(e) {
     var id = e.target.id; if (!id) return;
+    if (id === 'sbx-sort') { subSort = e.target.value; draw(); return; }
+    if (id === 'sbx-show') { subShow = e.target.value; draw(); return; }
     if (id.indexOf('sb-') === 0 && sd && /^sb-p[nap]-\d+$/.test(id)) {   // a person's name, amount or paid tick
       var pi = +id.split('-')[2], pf = id.charAt(4), per = sd.people[pi]; if (!per) return;
       if (pf === 'n') per.name = e.target.value; else if (pf === 'a') { liveFormat(e.target); per.amt = e.target.value; } else per.paid = e.target.checked ? sd.next : '';
@@ -774,14 +861,17 @@ var Tools = (function () {
     if (b.dataset.solve) return tvmSolve(b.dataset.solve);
     if (b.dataset.pace) return paceSolve(b.dataset.pace);
     if (b.dataset.preset) { var km = +b.dataset.preset; pace.dist = String(+(pace.unit === 'km' ? km : km / MI).toFixed(3)); draw(); return; }
-    if (b.dataset.subed) { var se = subs.filter(function (s) { return s.id === b.dataset.subed; })[0]; if (se) { sd = draftOf(se); subDel = ''; draw(); } return; }
-    if (b.dataset.act2 === 'sub-new') { sd = { id: '', name: '', amt: '', ccy: 'SGD', every: 'm', next: isoOf(new Date()), cal: true, note: '', cat: subCat === 'all' ? '' : subCat, shared: false, me: true, people: [] }; subDel = ''; draw(); var nm = document.getElementById('sb-name'); if (nm) nm.focus(); return; }
+    if (b.dataset.subed) { sv = b.dataset.subed; sd = null; draw(); root.scrollIntoView && window.scrollTo(0, 0); return; }
+    if (b.dataset.act2 === 'sub-edit') { var se = subs.filter(function (s) { return s.id === sv; })[0]; if (se) { sd = draftOf(se); subDel = ''; draw(); } return; }
+    if (b.dataset.act2 === 'sub-back') { sv = ''; draw(); return; }
+    if (b.dataset.sfmt) { noteFmt(b.dataset.sfmt); return; }
+    if (b.dataset.act2 === 'sub-new') { sv = ''; sd = { id: '', name: '', amt: '', ccy: 'SGD', every: 'm', next: isoOf(new Date()), cal: true, note: '', cat: subCat === 'all' ? '' : subCat, shared: false, me: true, people: [] }; subDel = ''; draw(); var nm = document.getElementById('sb-name'); if (nm) nm.focus(); return; }
     if (b.dataset.subcat != null) { subCat = b.dataset.subcat; draw(); return; }
     if (b.dataset.act2 === 'sub-addp') { sd.people.push({ name: '', amt: '', paid: '' }); draw(); var pn = document.getElementById('sb-pn-' + (sd.people.length - 1)); if (pn) pn.focus(); return; }
     if (b.dataset.subrm) { sd.people.splice(+b.dataset.subrm, 1); draw(); return; }
     if (b.dataset.act2 === 'sub-cancel') { sd = null; subDel = ''; draw(); return; }
     if (b.dataset.act2 === 'sub-save') return subSave();
-    if (b.dataset.act2 === 'sub-del') { if (subDel !== sd.id) { subDel = sd.id; draw(); return; } var did = sd.id; subs = subs.filter(function (s) { return s.id !== did; }); sd = null; subDel = ''; onSubs(subs.slice()); draw(); return; }
+    if (b.dataset.act2 === 'sub-del') { if (subDel !== sd.id) { subDel = sd.id; draw(); return; } var did = sd.id; subs = subs.filter(function (s) { return s.id !== did; }); sd = null; sv = ''; subDel = ''; onSubs(subs.slice()); draw(); return; }
     if (b.dataset.tape) { var t = tape[+b.dataset.tape]; if (t) { expr += String(+t.r.toPrecision(12)); draw(); } return; }
     if (b.dataset.copy) { if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy.replace(/,/g, '')).catch(function () {}); return; }
     if (b.dataset.act2 === 'tape-clear') { tape = []; onTape([]); draw(); return; }
@@ -792,6 +882,8 @@ var Tools = (function () {
     init: function (el, mktGetter, tapeSaver, noteSaver) {
       root = el; getMkt = mktGetter; if (tapeSaver) onTape = tapeSaver; if (noteSaver) onSave = noteSaver;
       root.addEventListener('click', onClick);
+      root.addEventListener('keydown', noteEnter);
+      root.addEventListener('pointerdown', function (e) { if (e.target.closest('[data-sfmt]')) e.preventDefault(); });   // keep the keyboard up
       root.addEventListener('input', onInput);
       root.addEventListener('beforeinput', function (e) {
         var el = e.target;
@@ -815,7 +907,7 @@ var Tools = (function () {
       return out;
     },
     money: money, perMonth: function (s) { var v = toSGD(+s.amt, s.ccy); return isFinite(v) ? v * PER_MONTH[s.every] : NaN; },
-    edit: function (id) { tool = 'subs'; var se = subs.filter(function (s) { return s.id === id; })[0]; sd = se ? draftOf(se) : null; },
+    edit: function (id) { tool = 'subs'; sd = null; sv = subs.some(function (s) { return s.id === id; }) ? id : ''; },
     setTape: function (list) { tape = (list || []).filter(function (t) { return t && isFinite(t.r); }).slice(0, TAPE_MAX); ans = tape.length ? tape[0].r : 0; },
     select: function (t) { tool = t; draw(); },
     draw: draw,

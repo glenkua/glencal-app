@@ -271,6 +271,19 @@ main { overflow-x: hidden; max-width: 100vw; }
 .subrow .sd, .subrow .sm { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
 .subrow .sm { text-align: right; }
 .subsum td:first-child { color: var(--muted); }
+/* Tools → Subs: read-only view, note box, sort/show */
+.subview { display: flex; flex-direction: column; gap: 0.5rem; }
+.subview .svh { display: flex; align-items: baseline; gap: 0.6rem; font-size: 1.2rem; }
+.subview .svh .sct { font-size: 0.8rem; color: var(--amber); font-weight: 700; }
+.subview .svsec { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.5rem; padding-top: 0.6rem; border-top: 1px solid var(--amber); }
+.subgrp { display: flex; justify-content: space-between; margin-top: 0.7rem; padding: 0.3rem 0.4rem; background: var(--raise); border-top: 1px solid var(--amber); font-size: 0.75rem; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: 0.06em; }
+.subgrp span:last-child { color: var(--fg); font-weight: 400; text-transform: none; letter-spacing: 0; }
+.sublist .subgrp:first-child { margin-top: 0; }
+.subview .svnote { white-space: pre-wrap; word-break: break-word; border: 1px solid var(--line); border-radius: 2px; padding: 0.5rem 0.6rem; background: var(--panel); line-height: 1.5; }
+.subview td.up { color: var(--up, #3ccf6e); }
+.subview td.muted { color: var(--muted); }
+.f textarea.sbnote { min-height: 11rem; resize: vertical; line-height: 1.5; }
+.subctl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
 .subcats { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .subrow .sct { color: var(--amber); font-weight: 700; }
 /* summary: totals on the left, donut by category on the right */
