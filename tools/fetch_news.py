@@ -17,6 +17,7 @@ FEEDS = [  # (tag, url, central bank?)
     ("ST", "https://www.straitstimes.com/news/business/rss.xml", False),
     ("ST SG", "https://www.straitstimes.com/news/singapore/rss.xml", False),
     ("CNA SG", "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416", False),
+    ("Mothership SG", "https://mothership.sg/feed/", False),   # filtered hard: key SG news only (see MS_KEEP / MS_DROP)
     ("FED", "https://www.federalreserve.gov/feeds/press_all.xml", True),
     ("ECB", "https://www.ecb.europa.eu/rss/press.html", True),
     ("BOE", "https://www.bankofengland.co.uk/rss/news", True),
@@ -29,7 +30,10 @@ CCY = [("USD", r"\b(usd|dollar|fed|fomc|powell|treasur|u\.s\.|us )"), ("EUR", r"
 # FX/rates/macro first; equity stories are kept but capped so they don't dominate.
 MACRO = re.compile(r"\b(dollar|yen|euro|sterling|pound|franc|yuan|renminbi|currenc|fx|forex|usd|eur|jpy|gbp|aud|nzd|sgd|cad|chf|cny|yields?|treasur|bonds?|gilts?|bunds?|jgbs?|rates?|rate cut|rate hike|fed|fomc|ecb|boj|boe|rba|rbnz|mas|central bank|inflation|cpi|pce|ppi|pmi|gdp|payrolls?|jobs|unemployment|jobless|retail sales|econom|recession|tariffs?|trade|deficit|fiscal|budget|debt|oil|crude|gold|commodit|powell|lagarde|ueda|bailey|bullock|monetary|policy|swaps?|ois|curve)\b", re.I)
 EQUITY = re.compile(r"\b(stocks?|shares|equit\w*|ipo|earnings|nasdaq|s&p|dow jones|nikkei|hang seng|ftse|stoxx|startups?|ceo|nvidia|apple|tesla|microsoft|amazon|meta|alphabet|google|openai|ai|chips?|semiconductors?|etfs?|buybacks?|dividends?|crypto|bitcoin|valuations?)\b", re.I)
-SG_FEEDS = {"ST SG", "CNA SG"}
+SG_FEEDS = {"ST SG", "CNA SG", "Mothership SG"}
+# Mothership is mostly viral and court stories: keep only policy, money, transport, housing and other news that affects you
+MS_KEEP = re.compile(r"\b(cpf|hdb|bto|resale|coe|gst|mas|budget|ministry|minister|ministers|mps?|parliament|govt|government|pm wong|lawrence wong|president|election|policy|new rules?|offence|will be (required|banned|allowed|mandatory)|ban(ned)?|scheme|grants?|vouchers?|payouts?|cdc|subsid\w*|tax(es)?|levy|fines?|fares?|mrt|lrt|tel|nsl|ewl|lta|erp|changi|airport|economy|economic|gdp|inflation|jobs|layoffs?|retrench\w*|wages?|salar(y|ies)|property|condo|rents?|mortgage|interest rates?|sgx|sti|dbs|ocbc|uob|singtel|haze|dengue|heatwave|flood\w*|water price|electricity|tariffs?|nea|moh|mom|mof|mti|mnd|iras|ura|ns|national service|public holiday|school holidays?|psle)\b", re.I)
+MS_DROP = re.compile(r"\b(jailed|jail|molest\w*|murder\w*|charged|sentenced|convicted|caning|accused|admits?|affair|sexual|sex|ex-husband|ex-wife|husband|wife|girlfriend|boyfriend|celebrit\w*|viral|tiktok|netizens?|faints?|pigeons?|cat|dog|m'sia|malaysia\w*|johor|china|chinese|taiwan|hong kong|korea\w*|japan\w*|thailand|actor|actress|singer|influencer|k-?pop|wedding|dating|abby choi|horoscope|giveaway|food|eat|restaurant|hawker|cafe|deals?|sale|promo\w*|quiz|video shows|spotted|reportedly)\b", re.I)
 CB_SRC_CCY = {"FED": "USD", "ECB": "EUR", "BOE": "GBP", "BOJ": "JPY", "RBNZ": "NZD"}
 
 def text(el, *names):
@@ -40,11 +44,11 @@ def text(el, *names):
             if v: return v
     return ""
 
-def when(s):
+def when(s, naive=timezone.utc):
     for f in (parsedate_to_datetime, lambda v: datetime.fromisoformat(v.replace("Z", "+00:00"))):
         try:
             d = f(s)
-            return (d if d.tzinfo else d.replace(tzinfo=timezone.utc)).astimezone(SGT)
+            return (d if d.tzinfo else d.replace(tzinfo=naive)).astimezone(SGT)
         except Exception:
             pass
     return None
@@ -55,9 +59,22 @@ cutoff_cb = datetime.now(SGT) - timedelta(days=14)   # central banks post rarely
 for tag, url, cb in FEEDS:
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/rss+xml, application/xml, text/xml"})
-        root = ET.fromstring(urllib.request.urlopen(req, timeout=20).read())
+        raw = urllib.request.urlopen(req, timeout=20).read()
     except Exception as e:
         print("skip", tag, url, e); continue
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError:
+        txt = raw.decode("utf-8", "replace")
+        def grab(block, name):
+            m = re.search(r"<" + name + r"[^>]*>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</" + name + r">", block, re.S)
+            return m.group(1).strip() if m else ""
+        root = ET.Element("rss")
+        for block in re.findall(r"<item>(.*?)</item>", txt, re.S):
+            it = ET.SubElement(root, "item")
+            for name in ("title", "link", "pubDate"):
+                ET.SubElement(it, name).text = html.unescape(grab(block, name)) if name == "title" else grab(block, name)
+        print("note", tag, "is not valid XML; read", len(root), "items by pattern")
     for el in root.iter():
         name = el.tag.split("}")[-1]
         if name not in ("item", "entry"): continue
@@ -67,8 +84,9 @@ for tag, url, cb in FEEDS:
         link = ((link_el.text or "").strip() or link_el.get("href", "")) if link_el is not None else ""
         d = None
         for k in ("pubDate", "date", "published", "updated"):
-            if kids.get(k) is not None and kids[k].text: d = when(kids[k].text.strip()); break
+            if kids.get(k) is not None and kids[k].text: d = when(kids[k].text.strip(), SGT if tag == "Mothership SG" else timezone.utc); break
         if not title or not d or d < (cutoff_cb if cb else cutoff): continue
+        if tag == "Mothership SG" and (not MS_KEEP.search(title) or MS_DROP.search(title)): continue
         key = re.sub(r"\W+", "", title.lower())[:80]
         if key in seen: continue
         seen.add(key)
