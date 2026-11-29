@@ -173,6 +173,7 @@ var GC = (function () {
     { id: 'holiday', emoji: '🇸🇬', name: 'SG holidays', words: '' },
     { id: 'finance', emoji: '📈', name: 'ECON', words: '' },
     { id: 'bills', emoji: '💳', name: 'Finances', words: '' },
+    { id: 'subs', emoji: '🔁', name: 'Subscriptions', words: '' },
     { id: 'other', emoji: '📌', name: 'Other', words: '' }
   ];
   CATS.forEach(function (c) { c.re = c.words ? new RegExp("(^|[^a-z0-9'])(" + c.words + ")(?=$|[^a-z0-9'])", 'i') : null; });

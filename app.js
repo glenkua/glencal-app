@@ -1466,6 +1466,12 @@
   $('tab-fan').addEventListener('click', function () { setTab('fan'); });
   $('tab-tools').addEventListener('click', function () { setTab('tools'); });
   var tapeTimer = null;
+  Tools.setCats(function () { return noteCats; }, function (name) {   // categories are shared with Notes
+    name = String(name || '').trim().slice(0, 20); if (!name) return '';
+    var have = noteCats.filter(function (c) { return c.toLowerCase() === name.toLowerCase(); })[0];
+    if (have) return have;
+    noteCats.push(name); persist(); return name;
+  });
   Tools.init($('tools'), function () { return MKT; }, function (t) { calcTape = t; clearTimeout(tapeTimer); tapeTimer = setTimeout(persist, 800); }, showSaveToNote);
   var pendingSum = null;
   function showSaveToNote(sum) {
@@ -1651,7 +1657,7 @@
     var now = new Date();
     return Tools.subRenewals(GC.iso(GC.addDays(now, -90)), GC.iso(GC.addDays(now, 365))).map(function (r) {
       var s = r.sub;
-      return { id: r.id, date: r.date, time: '', place: '', cat: 'bills', emoji: '🔁', subId: s.id, title: s.name + ' renews',
+      return { id: r.id, date: r.date, time: '', place: '', cat: 'subs', emoji: '🔁', subId: s.id, title: s.name + ' renews',
         note: Tools.money(+s.amt, s.ccy) + (s.note ? ' · ' + s.note : '') };
     });
   }
@@ -1803,7 +1809,7 @@
             var c = GC.CAT_BY_ID[catOf(i)];
             var days = Math.round((GC.fromISO(d) - GC.fromISO(todayISO)) / 86400000);
             return '<li' + (i.holiday ? ' class="hol"' : i.finance ? ' class="fin' + (i.kind === 'cb' ? ' cb' : '') + '"' : i.bill ? ' class="bill' + (i.paid ? ' paid' : '') + '"' : '') + '>' +
-              (i.holiday || i.finance || i.bill ? '' : '<div class="swipe-del"><button type="button" data-del="' + esc(i.id) + '">DELETE</button></div>') +
+              (i.holiday || i.finance || i.bill || i.subId ? '' : '<div class="swipe-del"><button type="button" data-del="' + esc(i.id) + '">DELETE</button></div>') +
               '<button class="item" type="button" data-id="' + esc(i.id) + '">' +
               '<span class="dc">' + (k === 0 ? l.day + ' <span class="w">' + l.dow + '</span>' : '') + '</span>' +
               '<span class="tm">' + (i.time ? esc(GC.fmtTime(i.time)) : '') + '</span>' +
@@ -1925,7 +1931,7 @@
   function openSheet(html) { $('sheet').classList.remove('mailsheet'); $('sheet').innerHTML = html; $('scrim').hidden = false; }
   function closeSheet() { $('scrim').hidden = true; $('sheet').innerHTML = ''; }
   function catOptions(sel) {
-    return GC.CATS.filter(function (c) { return c.id !== 'holiday' && c.id !== 'finance' && c.id !== 'bills'; }).map(function (c) { return '<option value="' + c.id + '"' + (c.id === sel ? ' selected' : '') + '>' + c.emoji + ' ' + esc(c.name) + '</option>'; }).join('');
+    return GC.CATS.filter(function (c) { return c.id !== 'holiday' && c.id !== 'finance' && c.id !== 'bills' && c.id !== 'subs'; }).map(function (c) { return '<option value="' + c.id + '"' + (c.id === sel ? ' selected' : '') + '>' + c.emoji + ' ' + esc(c.name) + '</option>'; }).join('');
   }
   function fieldsHTML(i, n) {
     return '<div class="f">' +
@@ -2206,7 +2212,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version f31c9fbadb10</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version de05b067756b</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {
