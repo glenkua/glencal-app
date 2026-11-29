@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29 09:29",
+ "updated": "2026-11-29 15:30",
  "items": [
   {
    "date": "2026-11-25",
@@ -50,6 +50,66 @@
    "forecast": "3.5%",
    "previous": "3.4%",
    "id": "live-2026-11-25-USD-prelimgdpqq"
+  },
+  {
+   "date": "2026-11-30",
+   "time": "09:05",
+   "ccy": "JPY",
+   "title": "BOJ Gov Ueda Speaks",
+   "kind": "data",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-11-30-JPY-bojgovuedaspeaks"
+  },
+  {
+   "date": "2026-12-01",
+   "time": "16:15",
+   "ccy": "AUD",
+   "title": "RBA Gov Bullock Speaks",
+   "kind": "data",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-01-AUD-rbagovbullockspeaks"
+  },
+  {
+   "date": "2026-12-02",
+   "time": "08:30",
+   "ccy": "AUD",
+   "title": "GDP q/q",
+   "kind": "data",
+   "forecast": "0.5%",
+   "previous": "0.4%",
+   "id": "live-2026-12-02-AUD-gdpqq"
+  },
+  {
+   "date": "2026-12-04",
+   "time": "21:30",
+   "ccy": "USD",
+   "title": "Average Hourly Earnings m/m",
+   "kind": "data",
+   "forecast": "0.3%",
+   "previous": "0.4%",
+   "id": "live-2026-12-04-USD-averagehourlyearningsmm"
+  },
+  {
+   "date": "2026-12-04",
+   "time": "21:30",
+   "ccy": "USD",
+   "title": "Non-Farm Employment Change",
+   "kind": "data",
+   "forecast": "92K",
+   "previous": "165K",
+   "id": "live-2026-12-04-USD-nonfarmemploymentchange"
+  },
+  {
+   "date": "2026-12-04",
+   "time": "21:30",
+   "ccy": "USD",
+   "title": "Unemployment Rate",
+   "kind": "data",
+   "forecast": "4.1%",
+   "previous": "4.1%",
+   "id": "live-2026-12-04-USD-unemploymentrate"
   }
  ]
 }
