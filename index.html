@@ -105,7 +105,7 @@ input, textarea, select { font-family: var(--mono); }
 /* an even grid across the full width (one or two rows) */
 .chips.grid { display: grid; gap: 0.3rem 5px; overflow: visible; }
 .chips.grid .chip { text-align: center; }
-#tchips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; overflow: visible; }
+#tchips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.3rem; overflow: visible; }
 #tchips .chip { text-align: center; padding: 0.42rem 0.2rem; }
 .chip { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; flex: none; font-weight: 700; font-size: 0.8rem; line-height: 1; letter-spacing: 0.03em; text-transform: uppercase; color: var(--fg); background: var(--raise); border: 1px solid var(--line); border-radius: 2px; padding: 0.35rem 0.5rem; cursor: pointer; white-space: nowrap; }
 .chip .n { color: var(--muted); margin-left: 0.3rem; font-weight: 500; }
@@ -261,6 +261,17 @@ main { overflow-x: hidden; max-width: 100vw; }
 .ibar .k { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bfoot { color: var(--muted); font-size: 0.75rem; padding: 1rem 0 0.5rem; }
 /* tools */
+/* Tools → Subs */
+.sublist { display: flex; flex-direction: column; }
+.subrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 0.6rem; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 0.5rem 0.1rem; color: inherit; font: inherit; }
+.subrow .sn { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.subrow .sc { font-size: 0.7rem; }
+.subrow .sa { text-align: right; font-family: Menlo, monospace; font-size: 0.9rem; white-space: nowrap; }
+.subrow .sa i { font-style: normal; color: var(--muted); font-size: 0.75rem; }
+.subrow .sd, .subrow .sm { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+.subrow .sm { text-align: right; }
+.subsum td:first-child { color: var(--muted); }
+.f label.chk { flex-direction: row; align-items: center; gap: 0.45rem; text-transform: none; letter-spacing: 0; font-size: 0.9rem; color: inherit; font-weight: 400; }
 .toolsbox { padding-top: 0.6rem; display: flex; flex-direction: column; gap: 0.7rem; }
 .cdisp { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0.5rem 0.6rem; text-align: right; box-shadow: inset 0 2px 6px rgba(0,0,0,0.6); }
 .cdisp { position: relative; }

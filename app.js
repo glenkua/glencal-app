@@ -33,12 +33,12 @@
   var saving = Promise.resolve();
   var bkPass = '', lastBackup = 0;
   var NOTE_CATS = ['Impt', 'Work', 'Finance', 'Housing', 'Fitness', 'Car', 'Travel', 'Personal'], noteCats = NOTE_CATS.slice(), noteFilter = 'all';
-  var rules = [], paid = {}, calcTape = [], notes = [], mailPins = [], mailSeen = [], seenSet = {};
+  var rules = [], paid = {}, calcTape = [], subs = [], notes = [], mailPins = [], mailSeen = [], seenSet = {};
   var loaded = false, lastCounts = null, restoreList = [];
   function counts(d) { return { items: (d.items || []).length, notes: (d.notes || []).filter(function (n) { return n && (n.title || n.body); }).length, pins: (d.mailPins || []).length }; }
   function persist() {
     if (!loaded) return;   // nothing is saved until your data has finished loading
-    var snap = { v: 2, items: items.slice(), rules: rules.slice(), paid: Object.assign({}, paid), calc: calcTape.slice(0, 30), notes: notes.filter(function (n) { return n.title || n.body; }), mailPins: mailPins, mailSeen: mailSeen.slice(-1500), watch: WL, noteCats: noteCats, bkPass: bkPass, lastBackup: lastBackup };
+    var snap = { v: 2, items: items.slice(), rules: rules.slice(), paid: Object.assign({}, paid), calc: calcTape.slice(0, 30), subs: subs, notes: notes.filter(function (n) { return n.title || n.body; }), mailPins: mailPins, mailSeen: mailSeen.slice(-1500), watch: WL, noteCats: noteCats, bkPass: bkPass, lastBackup: lastBackup };
     var c = counts(snap), p = lastCounts;
     // Safety net: a save that would empty a section that had 3 or more entries in one go is held back.
     if (p && ['items', 'notes', 'pins'].some(function (k) { return p[k] >= 3 && c[k] === 0; }) && !persist.allowWipe) {
@@ -169,6 +169,7 @@
     bkPass = data.bkPass || ''; lastBackup = data.lastBackup || 0;
     WL = data.watch && data.watch.list ? data.watch : JSON.parse(JSON.stringify(WL_DEFAULT)); normWL();
     Tools.setTape(calcTape);
+    subs = Array.isArray(data.subs) ? data.subs : []; Tools.setSubs(subs, function (l) { subs = l; persist(); refresh(); });
     lastCounts = counts(data); loaded = true; prefs('vaultSeen', '1');
     unlocked = true;
     todayISO = GC.iso(new Date());
@@ -188,7 +189,7 @@
     items = [];
     closeSheet();
     $('list').innerHTML = '';
-    calcTape = []; Tools.setTape([]); notes = []; mailPins = []; MAIL.list = null; mailCache = {}; mailCacheOrder = []; BMAIL.list = null;
+    calcTape = []; Tools.setTape([]); subs = []; Tools.setSubs([]); notes = []; mailPins = []; MAIL.list = null; mailCache = {}; mailCacheOrder = []; BMAIL.list = null;
     showUnlock();
   }
 
@@ -799,6 +800,7 @@
     if (id.indexOf('hol-') === 0) showHoliday(id);
     else if (id.indexOf('fin-') === 0) showFinance(id);
     else if (id.indexOf('bill-') === 0) showBill(id);
+    else if (id.indexOf('sub-') === 0) openSub(id);
     else showEdit(id);
   });
 
@@ -958,6 +960,7 @@
         (d.items || []).forEach(function (i) { if (i && i.id && !have[i.id]) { items.push(i); addI++; } });
         (d.rules || []).forEach(function (r) { if (r && r.id && !haveR[r.id]) { rules.push(r); addR++; } });
         Object.keys(d.paid || {}).forEach(function (k) { if (!(k in paid)) paid[k] = d.paid[k]; });
+        var hs = {}; subs.forEach(function (s) { hs[s.id] = 1; }); (d.subs || []).forEach(function (s) { if (s && s.id && !hs[s.id]) { subs.push(s); addR++; } }); Tools.setSubs(subs);
         persist(); refresh(); if (tab === 'brief') renderBrief();
         flashToast(addI || addR ? 'Added back ' + addI + ' entries' + (addR ? ' and ' + addR + ' bills/recurring' : '') : 'Nothing missing: you already have everything in that copy');
       });
@@ -1644,7 +1647,19 @@
     return out;
   }
   function expandAll(list) { var out = []; list.forEach(function (it) { out = out.concat(occurrences(it)); }); return out; }
-  function allEntries() { return expandAll(items).concat(holidayItems(), billItems()); }
+  function subItems() {   // subscription renewals (Tools → Subs) in the Calendar, under Bills
+    var now = new Date();
+    return Tools.subRenewals(GC.iso(GC.addDays(now, -90)), GC.iso(GC.addDays(now, 365))).map(function (r) {
+      var s = r.sub;
+      return { id: r.id, date: r.date, time: '', place: '', cat: 'bills', emoji: '🔁', subId: s.id, title: s.name + ' renews',
+        note: Tools.money(+s.amt, s.ccy) + (s.note ? ' · ' + s.note : '') };
+    });
+  }
+  function openSub(id) {   // a renewal tapped in the Calendar or Brief: open it in Tools → Subs
+    var e = subItems().filter(function (x) { return x.id === id; })[0]; if (!e) return;
+    Tools.edit(e.subId); setTab('tools');
+  }
+  function allEntries() { return expandAll(items).concat(holidayItems(), billItems(), subItems()); }
 
   // ---- Finance tab: official schedules (finance.js) + live high-impact feed (data/finance-live.json) ----
   var finLive = { items: [], updated: '' };
@@ -2191,7 +2206,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version f4eff68a2f96</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 48bfab8d8291</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {
@@ -2218,6 +2233,7 @@
       if (dx && Array.isArray(dx.mailPins)) { var pid = {}; mailPins.forEach(function (m) { pid[m.id] = 1; }); dx.mailPins.forEach(function (m) { if (m && m.id && !pid[m.id]) mailPins.push(m); }); }
       if (dx && Array.isArray(dx.noteCats)) dx.noteCats.forEach(function (c) { if (noteCats.indexOf(c) < 0) noteCats.push(c); });
       if (dx && dx.watch && dx.watch.list) { WL = dx.watch; normWL(); }
+      if (dx && Array.isArray(dx.subs)) { var sid = {}; subs.forEach(function (s) { sid[s.id] = 1; }); dx.subs.forEach(function (s) { if (s && s.id && s.name && !sid[s.id]) subs.push(s); }); Tools.setSubs(subs); }
     } catch (e) {}
     if (!Array.isArray(list) || (!list.length && !newRules.length)) return showImport('That isn\'t a GlenCal backup. Paste the whole text, starting with [ or {.');
     var clean = list.filter(function (x) { return x && x.title && GC.fromISOok(x.date); }).map(function (x) {
@@ -2236,7 +2252,7 @@
   }
   function b64(u8) { var s2 = ''; for (var i = 0; i < u8.length; i += 0x8000) s2 += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s2); }
   function unb64(t) { return Uint8Array.from(atob(t), function (c) { return c.charCodeAt(0); }); }
-  function backupJSON() { return JSON.stringify({ v: 3, made: new Date().toISOString(), items: items, rules: rules, paid: paid, notes: notes, calc: calcTape, mailPins: mailPins, watch: WL, noteCats: noteCats }); }
+  function backupJSON() { return JSON.stringify({ v: 3, made: new Date().toISOString(), items: items, rules: rules, paid: paid, notes: notes, calc: calcTape, subs: subs, mailPins: mailPins, watch: WL, noteCats: noteCats }); }
   async function makeBackup(pass) {
     var plain = backupJSON();
     if (!pass) return plain;
@@ -2364,6 +2380,7 @@
     if (id.indexOf('hol-') === 0) { showHoliday(id); return; }
     if (id.indexOf('fin-') === 0) { showFinance(id); return; }
     if (id.indexOf('bill-') === 0) { showBill(id); return; }
+    if (id.indexOf('sub-') === 0) { openSub(id); return; }
     showEdit(id);
   });
   $('scrim').addEventListener('click', function (e) { if (e.target === $('scrim')) { if (noteEd) { noteChanged(); noteEd = null; persist(); } closeSheet(); if (tab === 'notes') renderNotes(); } });
