@@ -402,18 +402,19 @@ var Tools = (function () {
   var LN_TYPES = [['annuity', 'Amortising, equal instalments (like a mortgage)'], ['linear', 'Amortising, equal principal'],
                   ['flat', 'Flat rate, monthly instalments (car loans)'],
                   ['bullet', 'Non-amortising (interest only, principal at end)'], ['simple', 'Simple interest, paid at maturity']];
-  function lnCalc() {
-    var A = parseNum(ln.amt), R = parseNum(ln.rate) / 100, n0 = parseNum(ln.tenor), f = +ln.freq;
+  function lnCalc(L) {
+    L = L || ln;
+    var A = parseNum(L.amt), R = parseNum(L.rate) / 100, n0 = parseNum(L.tenor), f = +L.freq;
     if (!(A > 0) || !isFinite(R) || !(n0 > 0)) return null;
-    var years = ln.unit === 'd' ? n0 / 365 : ln.unit === 'm' ? n0 / 12 : n0;
-    if (ln.type === 'simple') {
-      var days = ln.unit === 'd' ? n0 : Math.round(years * 365), interest = A * R * days / +ln.basis;
+    var years = L.unit === 'd' ? n0 / 365 : L.unit === 'm' ? n0 / 12 : n0;
+    if (L.type === 'simple') {
+      var days = L.unit === 'd' ? n0 : Math.round(years * 365), interest = A * R * days / +L.basis;
       return { simple: true, days: days, interest: interest, total: A + interest, rows: [] };
     }
     var N = Math.round(years * f);
     if (N < 1) return { err: 'The tenor is shorter than one payment period. Pick a shorter frequency or use simple interest.' };
     var r = R / f, bal = A, rows = [], pay = 0;
-    if (ln.type === 'flat') {
+    if (L.type === 'flat') {
       // interest on the ORIGINAL amount for the whole tenor, spread evenly over the instalments
       var fi = A * R * (N / f), fpay = (A + fi) / N, fb = A;
       for (var j = 1; j <= N; j++) { fb -= A / N; rows.push([j, fpay, fi / N, A / N, Math.max(0, fb)]); }
@@ -423,9 +424,9 @@ var Tools = (function () {
       var pr = (lo2 + hi2) / 2;
       return { N: N, rows: rows, interest: fi, total: A + fi, first: fpay, last: fpay, flat: true, eir: pr * f * 100, eff: (Math.pow(1 + pr, f) - 1) * 100 };
     }
-    if (ln.type === 'annuity') pay = Math.abs(r) < 1e-12 ? A / N : A * r / (1 - Math.pow(1 + r, -N));
+    if (L.type === 'annuity') pay = Math.abs(r) < 1e-12 ? A / N : A * r / (1 - Math.pow(1 + r, -N));
     for (var k = 1; k <= N; k++) {
-      var int = bal * r, prin = ln.type === 'annuity' ? pay - int : ln.type === 'linear' ? A / N : (k === N ? bal : 0);
+      var int = bal * r, prin = L.type === 'annuity' ? pay - int : L.type === 'linear' ? A / N : (k === N ? bal : 0);
       if (k === N) prin = bal;   // clear any rounding left on the last payment
       bal -= prin;
       rows.push([k, int + prin, int, prin, Math.max(0, bal)]);
@@ -435,6 +436,7 @@ var Tools = (function () {
   }
   function lnHTML() {
     var c = lnCalc(), PER = { '12': 'month', '4': 'quarter', '2': 'half-year', '1': 'year' }, per = PER[ln.freq];
+    var sel = function (id, opts, v) { return '<select id="' + id + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'; };
     var h = '<div class="f"><label>Type' + sel('ln-type', LN_TYPES, ln.type) + '</label>' +
       '<div class="two"><label>Amount<input id="ln-amt" inputmode="decimal" value="' + esc(ln.amt) + '"></label>' +
       '<label>Rate % per year<input id="ln-rate" inputmode="decimal" value="' + esc(ln.rate) + '"></label></div>' +
@@ -460,7 +462,8 @@ var Tools = (function () {
       c.rows.map(function (x) { return '<tr><td>' + x[0] + '</td><td>' + $$(x[1]) + '</td><td>' + $$(x[2]) + '</td><td>' + $$(x[3]) + '</td><td>' + $$(x[4]) + '</td></tr>'; }).join('') + '</table></details>' +
       '<p class="small">' + (c.flat
         ? 'Flat rate: interest = amount × rate × years, charged on the original amount even as you repay, so the true cost (EIR) is about double the flat rate. The schedule splits interest evenly; banks often use the Rule of 78 instead, which only matters if you repay early.'
-        : 'Interest each period = balance × rate ÷ payments per year.') + ' Figures are unrounded estimates; your bank may round each payment.</p>';
+        : 'Interest each period = balance × rate ÷ payments per year.') + ' Figures are unrounded estimates; your bank may round each payment.</p>' +
+      (ln.type !== 'simple' ? '<div class="actions"><button type="button" class="btn grow" data-act2="ln-tosub">🔁 Track in Subscriptions</button></div>' : '');
     return h;
   }
 
@@ -478,7 +481,7 @@ var Tools = (function () {
     } else if (tool === 'subs') {
       t = 'Subscriptions';
       var smo = 0;
-      L = subs.map(function (s) { var v = toSGD(+s.amt, s.ccy); if (isFinite(v)) smo += v * PER_MONTH[s.every]; var line = s.name + (s.cat ? ' [' + s.cat + ']' : '') + ': ' + cash(+s.amt, s.ccy) + EVERY_SHORT[s.every] + ', renews ' + dayLabel(nextDue(s)).split(' · ')[0] + (s.note ? ' (' + s.note + ')' : '');
+      L = subs.map(function (s) { var v = toSGD(+s.amt, s.ccy); if (isFinite(v)) smo += v * perMo(s.every); var line = s.name + (s.cat ? ' [' + s.cat + ']' : '') + ': ' + cash(+s.amt, s.ccy) + shortOf(s.every) + ', renews ' + dayLabel(nextDue(s)).split(' · ')[0] + (s.note ? ' (' + s.note + ')' : '');
         if (s.shared && (s.people || []).length) { var sh = shares(s), due = nextDue(s); line += '\n   ' + sh.people.map(function (p) { return p.name + ' ' + cash(p.amt, s.ccy) + (p.paid === due ? ' ✓' : ''); }).join(', ') + (s.me === false ? '' : ', you ' + cash(sh.mine, s.ccy)); }
         return line; });
       if (!L.length) return null;
@@ -548,30 +551,60 @@ var Tools = (function () {
   // renewals can show in the Calendar under Bills.
   var subs = [], onSubs = function () {}, sd = null, sv = '', subDel = '', subCat = 'all', subSort = 'next';
   var SORTS = [['next', 'Next renewal'], ['hi', 'Cost: high to low'], ['lo', 'Cost: low to high'], ['name', 'Name A–Z']];
-  var getCats = function () { return []; }, addCat = null;   // categories shared with Notes (set by the app)
-  var EVERY = [['w', 'Weekly'], ['m', 'Monthly'], ['q', 'Quarterly'], ['y', 'Yearly']];
-  var PER_MONTH = { w: 52 / 12, m: 1, q: 1 / 3, y: 1 / 12 };
-  var EVERY_SHORT = { w: '/wk', m: '/mo', q: '/qtr', y: '/yr' };
+  var getCats = function () { return []; }, addCat = null, onTool = null;   // onTool: tells the app which tool is showing   // categories shared with Notes (set by the app)
+  var EVERY = [['w', 'Weekly'], ['m', 'Monthly'], ['q', 'Quarterly'], ['h', 'Half-yearly'], ['y', 'Yearly']];
+  var PER_MONTH = { w: 52 / 12, m: 1, q: 1 / 3, h: 1 / 6, y: 1 / 12 };
+  var EVERY_SHORT = { w: '/wk', m: '/mo', q: '/qtr', h: '/6mo', y: '/yr' };
+  var UNIT = { d: ['day', 'days', 'd'], w: ['week', 'weeks', 'wk'], m: ['month', 'months', 'mo'], y: ['year', 'years', 'yr'] };
+  function custom(e) { var m = /^c(\d+)([dwmy])$/.exec(e || ''); return m ? { n: +m[1], u: m[2] } : null; }
+  function perMo(e) {   // how many times a month it's paid
+    var c = custom(e); if (!c) return PER_MONTH[e] || 0;
+    return (c.u === 'd' ? 365.25 / 12 : c.u === 'w' ? 52 / 12 : c.u === 'm' ? 1 : 1 / 12) / c.n;
+  }
+  function shortOf(e) { var c = custom(e); return c ? '/' + c.n + UNIT[c.u][2] : EVERY_SHORT[e] || ''; }
+  function perWord(e) {
+    var c = custom(e); if (c) return 'every ' + c.n + ' ' + UNIT[c.u][1];
+    return 'a ' + ({ w: 'week', m: 'month', q: 'quarter', h: 'half-year', y: 'year' })[e];
+  }
+  var FREQ_EVERY = { '12': 'm', '4': 'q', '2': 'h', '1': 'y' }, EVERY_FREQ = { m: '12', q: '4', h: '2', y: '1' };
+  var LOAN_TYPES = [['annuity', 'Equal instalments (home loan)'], ['flat', 'Flat rate (car loan)'], ['linear', 'Equal principal'], ['bullet', 'Interest only, principal at end']];
   function isoOf(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function dateOf(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
   function stepDate(iso, every, anchor) {   // one billing period later; month steps keep the original day (31st -> last day of shorter months)
     var d = dateOf(iso); if (!d) return iso;
-    if (every === 'w') { d.setDate(d.getDate() + 7); return isoOf(d); }
-    var add = every === 'q' ? 3 : every === 'y' ? 12 : 1, y = d.getFullYear(), m = d.getMonth() + add, day = anchor || d.getDate();
+    var cu = custom(every);
+    if (every === 'w' || (cu && (cu.u === 'w' || cu.u === 'd'))) { d.setDate(d.getDate() + (cu ? cu.n * (cu.u === 'w' ? 7 : 1) : 7)); return isoOf(d); }
+    var add = cu ? cu.n * (cu.u === 'y' ? 12 : 1) : every === 'q' ? 3 : every === 'h' ? 6 : every === 'y' ? 12 : 1, y = d.getFullYear(), m = d.getMonth() + add, day = anchor || d.getDate();
     var last = new Date(y, m + 1, 0).getDate();
     return isoOf(new Date(y, m, Math.min(day, last)));
   }
   function nextDue(s) {   // the next renewal on or after today
     var today = isoOf(new Date()), n = s.next, guard = 0;
     while (n && n < today && guard++ < 1000) n = stepDate(n, s.every, s.day);
-    return n;
+    return s.end && n > s.end ? '' : n;   // a loan that's paid off has no next payment
   }
   function renewals(s, lo, hi) {   // renewal dates from lo to hi (ISO), for the Calendar
     var out = [], n = s.next, guard = 0;
     if (!n) return out;
     while (n < lo && guard++ < 2000) n = stepDate(n, s.every, s.day);
-    while (n <= hi && guard++ < 2000) { out.push(n); n = stepDate(n, s.every, s.day); }
+    while (n <= hi && (!s.end || n <= s.end) && guard++ < 2000) { out.push(n); n = stepDate(n, s.every, s.day); }
     return out;
+  }
+  // ---- loans (car, home…): the Interest calculator's schedule, laid on real payment dates ----
+  function loanState(s) {
+    var c = s.loan && lnCalc(s.loan);
+    if (!c || c.err || !c.rows || !c.rows.length) return null;
+    var today = isoOf(new Date()), d = s.next, k = 0, dates = [];
+    for (var i = 0; i < c.N; i++) { dates.push(d); if (d < today) k = i + 1; d = stepDate(d, s.every, s.day); }
+    var left = c.rows.slice(k);
+    return { c: c, N: c.N, paid: k, dates: dates, end: dates[dates.length - 1], next: left.length ? left[0][1] : 0,
+      balance: k ? c.rows[k - 1][4] : parseNum(s.loan.amt), intLeft: left.reduce(function (t, x) { return t + x[2]; }, 0),
+      paidOff: !left.length };
+  }
+  function syncLoan(s) {   // the amount due is the next instalment (it changes on equal-principal loans; 0 once paid off)
+    var st = s.loan && loanState(s); if (!st) return s;
+    s.amt = +st.next.toFixed(2); s.end = st.end; s.every = FREQ_EVERY[s.loan.freq] || 'm';
+    return s;
   }
   // Shared plans: people with an amount pay that; the rest (and you, if you use it) split what's left equally.
   function shares(s) {
@@ -595,18 +628,42 @@ var Tools = (function () {
     return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + ' · ' + (days === 0 ? 'today' : days === 1 ? 'tomorrow' : 'in ' + days + 'd');
   }
   function draftOf(se) {
-    return Object.assign({}, se, { amt: fmt(se.amt, NODEC[se.ccy] ? 0 : 2), next: nextDue(se), me: se.me !== false,
+    return Object.assign({}, se, { amt: fmt(se.amt, NODEC[se.ccy] ? 0 : 2), next: se.loan ? se.next : nextDue(se), me: se.me !== false,
+      isLoan: !!se.loan, loan: Object.assign({}, se.loan || newLoan()), cn: custom(se.every) ? String(custom(se.every).n) : '', cu: custom(se.every) ? custom(se.every).u : 'w',
       people: (se.people || []).map(function (p) { return { name: p.name, amt: p.amt || '', paid: p.paid || '' }; }) });
   }
 
   // ---- one subscription, read only (Edit to change it) ----
+  function loanViewHTML(s) {
+    var st = loanState(s), L = s.loan, row = function (k, v) { return '<tr><td>' + k + '</td><td>' + v + '</td></tr>'; };
+    var h = '<div class="subview"><div class="svh"><b>' + esc(s.name) + '</b>' + (s.cat ? '<span class="sct">' + esc(s.cat) + '</span>' : '') + '<span class="svk">LOAN</span></div>';
+    if (!st) return h + '<p class="err">These loan details don\'t work out. Tap Edit to fix them.</p></div><div class="actions"><button type="button" class="btn primary grow" data-act2="sub-edit">Edit</button><button type="button" class="btn" data-act2="sub-back">Back</button></div>';
+    var pc = st.N ? st.paid / st.N * 100 : 0, typ = LOAN_TYPES.filter(function (t) { return t[0] === L.type; })[0];
+    h += '<div class="lprog"><div style="width:' + pc.toFixed(1) + '%"></div></div>' +
+      '<div class="lprogt"><span>' + st.paid + ' of ' + st.N + ' payments made</span><span>' + Math.round(pc) + '%</span></div>' +
+      '<table class="mt">' +
+      (st.paidOff ? row('Status', '<b>Paid off ✓</b>') : row('Next payment', '<b>' + money(st.next, s.ccy) + '</b> · ' + esc(dayLabel(nextDue(s))))) +
+      row('Owed now', money(st.balance, s.ccy)) +
+      row('Interest still to pay', money(st.intLeft, s.ccy)) +
+      row('Last payment', esc(dayLabel(st.end).split(' · ')[0]) + ' ' + st.end.slice(0, 4)) + '</table>' +
+      '<div class="svsec">The loan</div><table class="mt">' +
+      row('Amount borrowed', money(parseNum(L.amt), s.ccy)) +
+      row('Rate', fmt(parseNum(L.rate), 2) + '% a year' + (st.c.flat ? ' flat (EIR ≈ ' + fmt(st.c.eir, 2) + '%)' : '')) +
+      row('Type', typ ? typ[1] : L.type) +
+      row('Tenor', esc(L.tenor) + (L.unit === 'y' ? ' years' : ' months') + ', paid ' + perWord(s.every).replace(/^a /, 'every ')) +
+      row('First payment', esc(dayLabel(s.next).split(' · ')[0]) + ' ' + s.next.slice(0, 4)) +
+      row('Total interest', money(st.c.interest, s.ccy)) + row('Total repaid', money(st.c.total, s.ccy)) + '</table>';
+    if (s.note) h += '<div class="svsec">Note</div><div class="svnote">' + esc(s.note) + '</div>';
+    return h + '</div><div class="actions"><button type="button" class="btn primary grow" data-act2="sub-edit">Edit</button>' +
+      '<button type="button" class="btn" data-act2="sub-calc">Schedule</button><button type="button" class="btn" data-act2="sub-back">Back</button></div>';
+  }
   function subViewHTML(s) {
-    var sh = shares(s), due = nextDue(s), after = stepDate(due, s.every, s.day), vm = toSGD(sh.mine, s.ccy) * PER_MONTH[s.every];
-    var EVERY_WORD = { w: 'week', m: 'month', q: 'quarter', y: 'year' };
+    if (s.loan) return loanViewHTML(s);
+    var sh = shares(s), due = nextDue(s), after = stepDate(due, s.every, s.day), vm = toSGD(sh.mine, s.ccy) * perMo(s.every);
     var row = function (k, v) { return '<tr><td>' + k + '</td><td>' + v + '</td></tr>'; };
     var h = '<div class="subview"><div class="svh"><b>' + esc(s.name) + '</b>' + (s.cat ? '<span class="sct">' + esc(s.cat) + '</span>' : '') + '</div>' +
-      '<table class="mt">' + row('Price', '<b>' + money(+s.amt, s.ccy) + '</b> a ' + EVERY_WORD[s.every]) +
-      (s.shared && sh.people.length ? row('Your share', money(sh.mine, s.ccy) + ' a ' + EVERY_WORD[s.every]) : '') +
+      '<table class="mt">' + row('Price', '<b>' + money(+s.amt, s.ccy) + '</b> ' + perWord(s.every)) +
+      (s.shared && sh.people.length ? row('Your share', money(sh.mine, s.ccy) + ' ' + perWord(s.every)) : '') +
       ((s.every !== 'm' || s.ccy !== 'SGD') && isFinite(vm) ? row('Monthly (SGD)', '≈ ' + money(vm, 'SGD')) : '') +
       row('Next renewal', esc(dayLabel(due))) + row('After that', esc(dayLabel(after).split(' · ')[0])) +
       row('In Calendar', s.cal === false ? 'No' : 'Yes') + '</table>';
@@ -658,6 +715,7 @@ var Tools = (function () {
     noteSet(ta, v.slice(0, a) + ins + v.slice(a), a + ins.length);
   }
   function subsHTML() {
+    subs.forEach(syncLoan);
     if (sd) return subFormHTML();
     if (sv) { var vs = subs.filter(function (s) { return s.id === sv; })[0]; if (vs) return subViewHTML(vs); sv = ''; }
     var used = [];
@@ -668,8 +726,8 @@ var Tools = (function () {
       return '<button type="button" class="chip" data-subcat="' + esc(c[0]) + '" aria-pressed="' + (subCat === c[0]) + '">' + esc(c[1]) + '</button>';
     }).join('') + '</div>' : '';
     var list = subs.filter(function (s) { return subCat === 'all' || (s.cat || '') === subCat; })
-      .map(function (s) { var m = toSGD(shares(s).mine, s.ccy) * PER_MONTH[s.every]; return { s: s, n: nextDue(s), m: isFinite(m) ? m : 0 }; });
-    var byNext = function (a, b) { return a.n < b.n ? -1 : a.n > b.n ? 1 : 0; };
+      .map(function (s) { var m = toSGD(shares(s).mine, s.ccy) * perMo(s.every); return { s: s, n: nextDue(s), m: isFinite(m) ? m : 0 }; });
+    var byNext = function (a, b) { var x = a.n || '~', y = b.n || '~'; return x < y ? -1 : x > y ? 1 : 0; };
     list.sort(subSort === 'hi' ? function (a, b) { return b.m - a.m; } : subSort === 'lo' ? function (a, b) { return a.m - b.m; }
       : subSort === 'name' ? function (a, b) { return a.s.name.localeCompare(b.s.name); }
       : subSort === 'cat' ? function (a, b) { return (a.s.cat || '~').localeCompare(b.s.cat || '~') || byNext(a, b); } : byNext);
@@ -678,8 +736,8 @@ var Tools = (function () {
       var sh = shares(x.s), v = toSGD(sh.mine, x.s.ccy), vf = toSGD(+x.s.amt, x.s.ccy);
       if (!isFinite(v)) { missing++; return; }
       var key = subCat === 'all' ? (x.s.cat || 'Other') : x.s.name;   // pie: by category, or by subscription inside one category
-      slice[key] = (slice[key] || 0) + v * PER_MONTH[x.s.every];
-      mo += v * PER_MONTH[x.s.every]; full += vf * PER_MONTH[x.s.every]; back += toSGD(sh.others, x.s.ccy) * PER_MONTH[x.s.every];
+      slice[key] = (slice[key] || 0) + v * perMo(x.s.every);
+      mo += v * perMo(x.s.every); full += vf * perMo(x.s.every); back += toSGD(sh.others, x.s.ccy) * perMo(x.s.every);
     });
     var h = '';
     if (list.length) {
@@ -697,7 +755,6 @@ var Tools = (function () {
     h += '<div class="actions subact"><button type="button" class="btn primary grow" data-act2="sub-new">+ Add subscription</button>' +
       (subs.length > 1 ? '<label class="btn sortbtn' + (subSort !== 'next' ? ' on' : '') + '" aria-label="Sort: ' + SORTS.filter(function (o) { return o[0] === subSort; })[0][1] + '">⇅<select id="sbx-sort">' +
         SORTS.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === subSort ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' : '') + '</div>';
-    var sel = function (id, opts, v) { return '<select id="' + id + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'; };
     if (list.length) {
       // on All, group by category (in your category order) with a header and subtotal; the chosen sort applies inside each group
       var grouped = subCat === 'all' && list.some(function (x) { return (x.s.cat || '') !== (list[0].s.cat || ''); });
@@ -712,9 +769,9 @@ var Tools = (function () {
         return head + (function () {
         var s = x.s, v = toSGD(+s.amt, s.ccy);
         return '<button type="button" class="subrow" data-subed="' + esc(s.id) + '"><span class="sn">' + esc(s.name) + (s.cal === false ? '' : ' <span class="sc" title="In Calendar">📅</span>') + '</span>' +
-          '<span class="sa">' + money(+s.amt, s.ccy) + '<i>' + EVERY_SHORT[s.every] + '</i></span>' +
-          '<span class="sd">' + (s.cat && subCat === 'all' && !grouped ? '<span class="sct">' + esc(s.cat) + '</span> ' : '') + 'Renews ' + esc(dayLabel(x.n)) + '</span>' +
-          '<span class="sm">' + (isFinite(v) && s.every !== 'm' ? '≈ ' + money(v * PER_MONTH[s.every], 'SGD') + '/mo' : s.ccy !== 'SGD' && isFinite(v) ? '≈ ' + money(v, 'SGD') : '') + '</span>' +
+          '<span class="sa">' + (s.loan && !x.n ? '—' : money(+s.amt, s.ccy) + '<i>' + shortOf(s.every) + '</i>') + '</span>' +
+          '<span class="sd">' + (s.cat && subCat === 'all' && !grouped ? '<span class="sct">' + esc(s.cat) + '</span> ' : '') + (s.loan ? (x.n ? 'Payment ' + esc(dayLabel(x.n)) + (function () { var st = loanState(s); return st ? ' · ' + (st.N - st.paid) + ' left' : ''; })() : 'Paid off ✓') : 'Renews ' + esc(dayLabel(x.n))) + '</span>' +
+          '<span class="sm">' + (isFinite(v) && s.every !== 'm' ? '≈ ' + money(v * perMo(s.every), 'SGD') + '/mo' : s.ccy !== 'SGD' && isFinite(v) ? '≈ ' + money(v, 'SGD') : '') + '</span>' +
           (s.shared && (s.people || []).length ? (function () {
             var sh = shares(s), due = nextDue(s), np = sh.people.filter(function (p) { return p.paid === due; }).length;
             return '<span class="sp">👥 ' + esc(sh.people.map(function (p) { return p.name; }).join(', ')) + (s.me === false ? '' : ' + you') + '</span>' +
@@ -749,16 +806,40 @@ var Tools = (function () {
       shown.map(function (k, i) { return '<span><i style="background:' + pieColour(k, i) + '"></i><em>' + esc(k) + '</em>' + Math.round(slice[k] / total * 100) + '%</span>'; }).join('') +
       (rest ? '<span><i style="background:#444"></i><em>Others</em>' + Math.round(rest / total * 100) + '%</span>' : '') + '</div></div>';
   }
+  function newLoan() { return { amt: '', rate: '', tenor: '', unit: 'y', freq: '12', type: 'annuity', basis: '365' }; }
+  function loanFormHTML() {
+    var L = sd.loan, opt = function (list, v) { return list.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + o[1] + '</option>'; }).join(''); };
+    return '<div class="subppl"><div class="two"><label>Amount borrowed<input id="sb-l-amt" inputmode="decimal" value="' + esc(L.amt) + '" placeholder="e.g. 80,000"></label>' +
+      '<label>Rate % a year<input id="sb-l-rate" inputmode="decimal" value="' + esc(L.rate) + '" placeholder="e.g. 2.78"></label></div>' +
+      '<div class="two"><label>Tenor<span class="solve"><input id="sb-l-tenor" inputmode="decimal" value="' + esc(L.tenor) + '" placeholder="7"><select id="sb-l-unit">' + opt([['y', 'years'], ['m', 'months']], L.unit) + '</select></span></label>' +
+      '<label>Payments<select id="sb-l-freq">' + opt([['12', 'Monthly'], ['4', 'Quarterly'], ['2', 'Half-yearly'], ['1', 'Yearly']], L.freq) + '</select></label></div>' +
+      '<label>Type<select id="sb-l-type">' + opt(LOAN_TYPES, L.type) + '</select></label>' +
+      '<p class="small" id="sb-lout">' + loanLine() + '</p></div>';
+  }
+  function loanLine() {   // live result under the loan fields
+    var c = lnCalc(sd.loan);
+    if (!c) return 'Enter the amount, rate and tenor to work out the instalment.';
+    if (c.err) return esc(c.err);
+    var per = { '12': 'month', '4': 'quarter', '2': 'half-year', '1': 'year' }[sd.loan.freq];
+    return 'Instalment: <b>' + money(c.first, sd.ccy) + '</b> a ' + per + (Math.abs(c.last - c.first) > 0.005 ? ' (falling to ' + money(c.last, sd.ccy) + ')' : '') +
+      ' · ' + c.N + ' payments · total interest ' + money(c.interest, sd.ccy) + (c.flat ? ' · EIR ≈ ' + fmt(c.eir, 2) + '%' : '');
+  }
   function subFormHTML() {
     var opt = function (list, v) { return list.map(function (o) { o = Array.isArray(o) ? o : [o, o]; return '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + o[1] + '</option>'; }).join(''); };
     var cl = getCats().slice(); if (sd.cat && cl.indexOf(sd.cat) < 0) cl.push(sd.cat);
     return '<div class="f"><div class="two"><label>Name<input id="sb-name" value="' + esc(sd.name) + '" placeholder="e.g. Netflix" autocomplete="off"></label>' +
       '<label>Category<select id="sb-cat"><option value="">—</option>' + opt(cl, sd.cat || '') + (addCat ? '<option value="__new">+ New category…</option>' : '') + '</select></label></div>' +
-      '<div class="two"><label>Amount<input id="sb-amt" inputmode="decimal" value="' + esc(sd.amt) + '" placeholder="0.00"></label>' +
-      '<label>Currency<select id="sb-ccy">' + opt(ORDER, sd.ccy) + '</select></label></div>' +
-      '<div class="two"><label>Billed<select id="sb-every">' + opt(EVERY, sd.every) + '</select></label>' +
-      '<label>Next renewal<input id="sb-next" type="date" value="' + esc(sd.next) + '"></label></div>' +
-      '<label class="chk"><input id="sb-cal" type="checkbox"' + (sd.cal !== false ? ' checked' : '') + '> Show renewals in Calendar</label>' +
+      '<label class="chk"><input id="sb-isloan" type="checkbox"' + (sd.isLoan ? ' checked' : '') + '> This is a loan (car, home, renovation…)</label>' +
+      (sd.isLoan ? loanFormHTML() +
+        '<div class="two"><label>First payment<input id="sb-next" type="date" value="' + esc(sd.next) + '"></label>' +
+        '<label>Currency<select id="sb-ccy">' + opt(ORDER, sd.ccy) + '</select></label></div>'
+      : '<div class="two"><label>Amount<input id="sb-amt" inputmode="decimal" value="' + esc(sd.amt) + '" placeholder="0.00"></label>' +
+        '<label>Currency<select id="sb-ccy">' + opt(ORDER, sd.ccy) + '</select></label></div>' +
+        '<div class="two"><label>Billed<select id="sb-every">' + opt(EVERY.concat([['c', 'Custom…']]), custom(sd.every) || sd.every === 'c' ? 'c' : sd.every) + '</select>' +
+          (custom(sd.every) || sd.every === 'c' ? '<span class="solve every"><span class="small">Every</span><input id="sb-cn" inputmode="numeric" value="' + esc(sd.cn || '') + '" placeholder="8">' +
+            '<select id="sb-cu">' + opt([['d', 'days'], ['w', 'weeks'], ['m', 'months'], ['y', 'years']], sd.cu || 'w') + '</select></span>' : '') + '</label>' +
+        '<label>Next renewal<input id="sb-next" type="date" value="' + esc(sd.next) + '"></label></div>') +
+      '<label class="chk"><input id="sb-cal" type="checkbox"' + (sd.cal !== false ? ' checked' : '') + '> Show ' + (sd.isLoan ? 'payments' : 'renewals') + ' in Calendar</label>' +
       '<label class="chk"><input id="sb-shared" type="checkbox"' + (sd.shared ? ' checked' : '') + '> I manage this plan and share it</label>' +
       (sd.shared ? peopleHTML() : '') +
       '<label>Note (optional)</label><div class="ntool sbtool">' + [['bullet', '•', 'Bullet list'], ['num', '1.', 'Numbered list'], ['check', '☐', 'Checklist'], ['tick', '☑', 'Tick or untick this line'], ['time', '🕐', 'Insert date and time'], ['line', '—', 'Divider']].map(function (t) {
@@ -781,15 +862,27 @@ var Tools = (function () {
       '<p class="small">Leave an amount blank to split equally' + (sd.me !== false ? ' (you included)' : '') + '. Your share: <b id="sb-mine">' + money(sh.mine, sd.ccy) + '</b> each time. "Paid" is for the ' + esc(dayLabel(due).split(' · ')[0]) + ' renewal; it clears when the next one comes round.</p></div>';
   }
   function subSave() {
-    var amt = parseNum(sd.amt), name = String(sd.name || '').trim();
+    var amt = parseNum(sd.amt), name = String(sd.name || '').trim(), lc = sd.isLoan ? lnCalc(sd.loan) : null;
     if (!name) return flash('Give it a name.');
+    if (sd.isLoan) {
+      if (!lc) return flash('Enter the amount borrowed, the rate and the tenor.');
+      if (lc.err) return flash(lc.err);
+      if (!dateOf(sd.next)) return flash('Pick the date of the first payment.');
+      amt = lc.first; sd.every = FREQ_EVERY[sd.loan.freq] || 'm';
+    }
     if (!isFinite(amt) || amt <= 0) return flash('Enter the amount you pay each time.');
     if (!dateOf(sd.next)) return flash('Pick the next renewal date.');
+    if (!sd.isLoan && (sd.every === 'c' || custom(sd.every))) {
+      var cn = Math.round(parseNum(sd.cn)), cu = UNIT[sd.cu] ? sd.cu : 'w';
+      if (!(cn >= 1 && cn <= 999)) return flash('How often? Enter a number, e.g. every 8 weeks.');
+      sd.every = cn === 1 && cu !== 'd' ? cu : 'c' + cn + cu;
+    }
     var rec = { id: sd.id || 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: name.slice(0, 60), amt: +amt.toFixed(NODEC[sd.ccy] ? 0 : 2), ccy: sd.ccy,
-      every: PER_MONTH[sd.every] ? sd.every : 'm', next: sd.next, day: dateOf(sd.next).getDate(), cal: sd.cal !== false, cat: String(sd.cat || ''), note: String(sd.note || '').replace(/\s+$/, '').slice(0, 5000),
+      every: perMo(sd.every) ? sd.every : 'm', next: sd.next, day: dateOf(sd.next).getDate(), cal: sd.cal !== false, cat: String(sd.cat || ''), note: String(sd.note || '').replace(/\s+$/, '').slice(0, 5000),
       shared: !!sd.shared, me: sd.me !== false,
       people: (sd.people || []).map(function (p) { return { name: String(p.name || '').trim().slice(0, 40), amt: String(p.amt || '').trim(), paid: p.paid || '' }; }).filter(function (p) { return p.name; }) };
     if (!rec.shared) { delete rec.people; delete rec.me; }
+    if (sd.isLoan) { var L = sd.loan; rec.loan = { amt: String(L.amt), rate: String(L.rate), tenor: String(L.tenor), unit: L.unit === 'm' ? 'm' : 'y', freq: EVERY_FREQ[FREQ_EVERY[L.freq]] || '12', type: L.type, basis: '365' }; syncLoan(rec); }
     subs = subs.filter(function (s) { return s.id !== rec.id; }).concat([rec]);
     sd = null; sv = rec.id; subDel = ''; onSubs(subs.slice()); draw();   // back to the read-only view
   }
@@ -829,10 +922,19 @@ var Tools = (function () {
       }
       sd.cat = e.target.value; return;
     }
+    if (id === 'sb-every' && sd) { sd.every = e.target.value; if (sd.every === 'c') { sd.cn = sd.cn || ''; sd.cu = sd.cu || 'w'; } draw(); if (sd.every === 'c') { var cn = document.getElementById('sb-cn'); if (cn) cn.focus(); } return; }
+    if (id === 'sb-isloan' && sd) { sd.isLoan = e.target.checked; if (sd.isLoan && !sd.loan) sd.loan = newLoan(); draw(); return; }
+    if (id.indexOf('sb-l-') === 0 && sd && sd.loan) {
+      if (e.target.getAttribute('inputmode') === 'decimal') liveFormat(e.target);
+      sd.loan[id.slice(5)] = e.target.value;
+      var lo = document.getElementById('sb-lout'); if (lo) lo.innerHTML = loanLine();
+      return;
+    }
     if (id === 'sb-shared' || id === 'sb-me') { if (sd) { sd[id.slice(3)] = e.target.checked; if (id === 'sb-shared' && sd.shared && !sd.people.length) sd.people.push({ name: '', amt: '', paid: '' }); draw(); } return; }
     if (id.indexOf('sb-') === 0) {   // form: no redraw while typing
       if (sd) { var sk = id.slice(3); sd[sk] = sk === 'cal' ? e.target.checked : e.target.value; }
       if (e.target.getAttribute('inputmode') === 'decimal') liveFormat(e.target);
+      if (sd && sd.isLoan && id === 'sb-ccy') { var lo2 = document.getElementById('sb-lout'); if (lo2) lo2.innerHTML = loanLine(); }
       if (sd && sd.shared && (id === 'sb-amt' || id === 'sb-ccy')) { if (e.type === 'change') draw(); else { var me2 = document.getElementById('sb-mine'); if (me2) me2.textContent = money(shares({ amt: parseNum(sd.amt) || 0, shared: true, people: sd.people, me: sd.me }).mine, sd.ccy); } }
       return;
     }
@@ -858,9 +960,25 @@ var Tools = (function () {
     if (b.dataset.preset) { var km = +b.dataset.preset; pace.dist = String(+(pace.unit === 'km' ? km : km / MI).toFixed(3)); draw(); return; }
     if (b.dataset.subed) { sv = b.dataset.subed; sd = null; draw(); root.scrollIntoView && window.scrollTo(0, 0); return; }
     if (b.dataset.act2 === 'sub-edit') { var se = subs.filter(function (s) { return s.id === sv; })[0]; if (se) { sd = draftOf(se); subDel = ''; draw(); } return; }
+    if (b.dataset.act2 === 'sub-calc') {   // a loan's full schedule in the Interest calculator
+      var sl = subs.filter(function (x) { return x.id === sv; })[0];
+      if (sl && sl.loan) { Object.keys(sl.loan).forEach(function (k) { ln[k] = String(sl.loan[k]); }); tool = 'loan'; draw(); if (onTool) onTool('loan'); }
+      return;
+    }
+    if (b.dataset.act2 === 'ln-tosub') {   // calculator → a new loan in Subscriptions, already filled in
+      var c0 = lnCalc(); if (!c0 || c0.err || c0.simple) return flash('Fill in an amortising loan first.');
+      var cats = getCats(), pick = function (n) { return cats.filter(function (c) { return c.toLowerCase() === n; })[0] || ''; };
+      var d1 = new Date(); d1.setMonth(d1.getMonth() + 1);
+      sd = { id: '', name: ln.type === 'flat' ? 'Car loan' : 'Home loan', amt: '', ccy: 'SGD', every: FREQ_EVERY[ln.freq] || 'm', next: isoOf(d1), cal: true, note: '',
+        cat: ln.type === 'flat' ? pick('car') : pick('housing'), shared: false, me: true, people: [], isLoan: true,
+        loan: { amt: ln.amt, rate: ln.rate, tenor: ln.tenor, unit: ln.unit === 'm' ? 'm' : 'y', freq: FREQ_EVERY[ln.freq] ? ln.freq : '12', type: ln.type === 'simple' ? 'annuity' : ln.type, basis: '365' } };
+      sv = ''; subDel = ''; tool = 'subs'; draw(); if (onTool) onTool('subs');
+      var fn = document.getElementById('sb-next'); if (fn) fn.scrollIntoView({ block: 'center' });
+      return;
+    }
     if (b.dataset.act2 === 'sub-back') { sv = ''; draw(); return; }
     if (b.dataset.sfmt) { noteFmt(b.dataset.sfmt); return; }
-    if (b.dataset.act2 === 'sub-new') { sv = ''; sd = { id: '', name: '', amt: '', ccy: 'SGD', every: 'm', next: isoOf(new Date()), cal: true, note: '', cat: subCat === 'all' ? '' : subCat, shared: false, me: true, people: [] }; subDel = ''; draw(); var nm = document.getElementById('sb-name'); if (nm) nm.focus(); return; }
+    if (b.dataset.act2 === 'sub-new') { sv = ''; sd = { id: '', name: '', amt: '', ccy: 'SGD', every: 'm', next: isoOf(new Date()), cal: true, note: '', cat: subCat === 'all' ? '' : subCat, shared: false, me: true, people: [], isLoan: false, loan: newLoan() }; subDel = ''; draw(); var nm = document.getElementById('sb-name'); if (nm) nm.focus(); return; }
     if (b.dataset.subcat != null) { subCat = b.dataset.subcat; draw(); return; }
     if (b.dataset.act2 === 'sub-addp') { sd.people.push({ name: '', amt: '', paid: '' }); draw(); var pn = document.getElementById('sb-pn-' + (sd.people.length - 1)); if (pn) pn.focus(); return; }
     if (b.dataset.subrm) { sd.people.splice(+b.dataset.subrm, 1); draw(); return; }
@@ -894,17 +1012,18 @@ var Tools = (function () {
     },
     chips: chipsHTML,
     rates: function () { return usdValues().u; },
+    onTool: function (fn) { onTool = fn; },
     setCats: function (getter, adder) { getCats = getter; addCat = adder || null; },
     setSubs: function (list, saver) { subs = (list || []).filter(function (s) { return s && s.id && s.name; }); if (saver) onSubs = saver; sd = null; },
     subRenewals: function (lo, hi) {   // [{id, date, sub}] for the Calendar
-      var out = [];
+      var out = []; subs.forEach(syncLoan);
       subs.forEach(function (s) { if (s.cal !== false) renewals(s, lo, hi).forEach(function (d) { out.push({ id: 'sub-' + s.id + '-' + d, date: d, sub: s }); }); });
       return out;
     },
-    money: money, perMonth: function (s) { var v = toSGD(+s.amt, s.ccy); return isFinite(v) ? v * PER_MONTH[s.every] : NaN; },
+    money: money, perMonth: function (s) { var v = toSGD(+s.amt, s.ccy); return isFinite(v) ? v * perMo(s.every) : NaN; },
     edit: function (id) { tool = 'subs'; sd = null; sv = subs.some(function (s) { return s.id === id; }) ? id : ''; },
     setTape: function (list) { tape = (list || []).filter(function (t) { return t && isFinite(t.r); }).slice(0, TAPE_MAX); ans = tape.length ? tape[0].r : 0; },
-    select: function (t) { tool = t; draw(); },
+    select: function (t) { if (t === 'subs') { sv = ''; sd = null; } tool = t; draw(); },   // the Subs chip always opens the list
     draw: draw,
     _test: { summary: summary, stepDate: stepDate, nextDue: nextDue, renewals: renewals, select: function (t) { tool = t; }, ln: ln, lnCalc: lnCalc, sg: sg, sgCalc: sgCalc, sgTax: sgTax, groupStr: groupStr, groupExpr: groupExpr, liveFormat: liveFormat, rt: rt, ratesHTML: ratesHTML, pace: pace, paceSolve: paceSolve, setUnit: setUnit, toSec: toSec, hms: hms, evaluate: evaluate, parseNum: parseNum, tvmSolve: tvmSolve, tvm: tvm, bond: bond, toCont: toCont, fromCont: fromCont }
   };
