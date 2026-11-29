@@ -567,7 +567,7 @@ var Tools = (function () {
     return 'a ' + ({ w: 'week', m: 'month', q: 'quarter', h: 'half-year', y: 'year' })[e];
   }
   var FREQ_EVERY = { '12': 'm', '4': 'q', '2': 'h', '1': 'y' }, EVERY_FREQ = { m: '12', q: '4', h: '2', y: '1' };
-  var LOAN_TYPES = [['annuity', 'Equal instalments (home loan)'], ['flat', 'Flat rate (car loan)'], ['linear', 'Equal principal'], ['bullet', 'Interest only, principal at end']];
+  var LOAN_TYPES = [['annuity', 'Amortising, equal instalments (home loan)'], ['flat', 'Flat rate (car loan)'], ['linear', 'Amortising, equal principal'], ['bullet', 'Non-amortising (interest only, principal at end)']];
   function isoOf(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function dateOf(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
   function stepDate(iso, every, anchor) {   // one billing period later; month steps keep the original day (31st -> last day of shorter months)
@@ -969,8 +969,8 @@ var Tools = (function () {
       var c0 = lnCalc(); if (!c0 || c0.err || c0.simple) return flash('Fill in an amortising loan first.');
       var cats = getCats(), pick = function (n) { return cats.filter(function (c) { return c.toLowerCase() === n; })[0] || ''; };
       var d1 = new Date(); d1.setMonth(d1.getMonth() + 1);
-      sd = { id: '', name: ln.type === 'flat' ? 'Car loan' : 'Home loan', amt: '', ccy: 'SGD', every: FREQ_EVERY[ln.freq] || 'm', next: isoOf(d1), cal: true, note: '',
-        cat: ln.type === 'flat' ? pick('car') : pick('housing'), shared: false, me: true, people: [], isLoan: true,
+      sd = { id: '', name: ln.type === 'flat' ? 'Car loan' : ln.type === 'annuity' ? 'Home loan' : 'Loan', amt: '', ccy: 'SGD', every: FREQ_EVERY[ln.freq] || 'm', next: isoOf(d1), cal: true, note: '',
+        cat: ln.type === 'flat' ? pick('car') : ln.type === 'annuity' ? pick('housing') : '', shared: false, me: true, people: [], isLoan: true,
         loan: { amt: ln.amt, rate: ln.rate, tenor: ln.tenor, unit: ln.unit === 'm' ? 'm' : 'y', freq: FREQ_EVERY[ln.freq] ? ln.freq : '12', type: ln.type === 'simple' ? 'annuity' : ln.type, basis: '365' } };
       sv = ''; subDel = ''; tool = 'subs'; draw(); if (onTool) onTool('subs');
       var fn = document.getElementById('sb-next'); if (fn) fn.scrollIntoView({ block: 'center' });
