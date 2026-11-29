@@ -435,7 +435,6 @@ var Tools = (function () {
   }
   function lnHTML() {
     var c = lnCalc(), PER = { '12': 'month', '4': 'quarter', '2': 'half-year', '1': 'year' }, per = PER[ln.freq];
-    var sel = function (id, opts, v) { return '<select id="' + id + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'; };
     var h = '<div class="f"><label>Type' + sel('ln-type', LN_TYPES, ln.type) + '</label>' +
       '<div class="two"><label>Amount<input id="ln-amt" inputmode="decimal" value="' + esc(ln.amt) + '"></label>' +
       '<label>Rate % per year<input id="ln-rate" inputmode="decimal" value="' + esc(ln.rate) + '"></label></div>' +
@@ -547,9 +546,8 @@ var Tools = (function () {
   // ---------- subscriptions ----------
   // Recurring payments, totalled per month and per year in SGD. Saved with the rest of your data (encrypted);
   // renewals can show in the Calendar under Bills.
-  var subs = [], onSubs = function () {}, sd = null, sv = '', subDel = '', subCat = 'all', subSort = 'next', subShow = 'all';
+  var subs = [], onSubs = function () {}, sd = null, sv = '', subDel = '', subCat = 'all', subSort = 'next';
   var SORTS = [['next', 'Next renewal'], ['hi', 'Cost: high to low'], ['lo', 'Cost: low to high'], ['name', 'Name A–Z']];
-  var SHOWS = [['all', 'Everything'], ['m', 'Monthly'], ['y', 'Yearly'], ['q', 'Quarterly'], ['w', 'Weekly'], ['shared', 'Shared with others'], ['solo', 'Just me'], ['unpaid', 'Someone hasn\'t paid'], ['cal', 'In Calendar']];
   var getCats = function () { return []; }, addCat = null;   // categories shared with Notes (set by the app)
   var EVERY = [['w', 'Weekly'], ['m', 'Monthly'], ['q', 'Quarterly'], ['y', 'Yearly']];
   var PER_MONTH = { w: 52 / 12, m: 1, q: 1 / 3, y: 1 / 12 };
@@ -669,12 +667,7 @@ var Tools = (function () {
     var bar = used.length ? '<div class="subcats">' + [['all', 'All']].concat(used.map(function (c) { return [c, c]; }), anyNone ? [['', 'Other']] : []).map(function (c) {
       return '<button type="button" class="chip" data-subcat="' + esc(c[0]) + '" aria-pressed="' + (subCat === c[0]) + '">' + esc(c[1]) + '</button>';
     }).join('') + '</div>' : '';
-    var showOK = function (s) {
-      var ppl = s.shared && (s.people || []).length;
-      return subShow === 'all' || subShow === s.every || (subShow === 'shared' && ppl) || (subShow === 'solo' && !ppl) || (subShow === 'cal' && s.cal !== false) ||
-        (subShow === 'unpaid' && ppl && s.people.some(function (p) { return p.paid !== nextDue(s); }));
-    };
-    var list = subs.filter(function (s) { return (subCat === 'all' || (s.cat || '') === subCat) && showOK(s); })
+    var list = subs.filter(function (s) { return subCat === 'all' || (s.cat || '') === subCat; })
       .map(function (s) { var m = toSGD(shares(s).mine, s.ccy) * PER_MONTH[s.every]; return { s: s, n: nextDue(s), m: isFinite(m) ? m : 0 }; });
     var byNext = function (a, b) { return a.n < b.n ? -1 : a.n > b.n ? 1 : 0; };
     list.sort(subSort === 'hi' ? function (a, b) { return b.m - a.m; } : subSort === 'lo' ? function (a, b) { return a.m - b.m; }
@@ -688,7 +681,7 @@ var Tools = (function () {
       slice[key] = (slice[key] || 0) + v * PER_MONTH[x.s.every];
       mo += v * PER_MONTH[x.s.every]; full += vf * PER_MONTH[x.s.every]; back += toSGD(sh.others, x.s.ccy) * PER_MONTH[x.s.every];
     });
-    var h = bar;
+    var h = '';
     if (list.length) {
       var yours = back > 0.005 ? ' (your share)' : '';
       var stat = function (k, v, sub) { return '<div class="ss"><span class="k">' + k + '</span><b>' + v + '</b>' + (sub ? '<span class="k2">' + sub + '</span>' : '') + '</div>'; };
@@ -699,9 +692,12 @@ var Tools = (function () {
         '</div>' + pieHTML(slice, mo) + '</div>' +
         (missing ? '<p class="small">' + missing + ' not counted: no exchange rate yet for its currency. Open the app online once.</p>' : '');
     }
-    h += '<div class="actions"><button type="button" class="btn primary grow" data-act2="sub-new">+ Add subscription</button></div>';
+    h += bar;   // category chips: under the chart, just above Add and sort
+    // sort: a small icon beside Add; the select over it opens the phone's own picker
+    h += '<div class="actions subact"><button type="button" class="btn primary grow" data-act2="sub-new">+ Add subscription</button>' +
+      (subs.length > 1 ? '<label class="btn sortbtn' + (subSort !== 'next' ? ' on' : '') + '" aria-label="Sort: ' + SORTS.filter(function (o) { return o[0] === subSort; })[0][1] + '">⇅<select id="sbx-sort">' +
+        SORTS.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === subSort ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' : '') + '</div>';
     var sel = function (id, opts, v) { return '<select id="' + id + '">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'; };
-    if (subs.length) h += '<div class="f subctl"><label>Sort' + sel('sbx-sort', SORTS, subSort) + '</label><label>Show' + sel('sbx-show', SHOWS, subShow) + '</label></div>';
     if (list.length) {
       // on All, group by category (in your category order) with a header and subtotal; the chosen sort applies inside each group
       var grouped = subCat === 'all' && list.some(function (x) { return (x.s.cat || '') !== (list[0].s.cat || ''); });
@@ -727,7 +723,7 @@ var Tools = (function () {
       })(); }).join('') + '</div>' +
         '<p class="small">Totals in SGD; other currencies use the ticker\'s latest rates. Weekly is counted as 52 a year.</p>';
     } else if (subs.length) {
-      h += '<p class="small">Nothing matches' + (subShow !== 'all' ? ' “' + SHOWS.filter(function (o) { return o[0] === subShow; })[0][1] + '”' : '') + (subCat !== 'all' ? ' in ' + esc(subCat || 'Other') : '') + '.</p>';
+      h += '<p class="small">Nothing in ' + esc(subCat || 'Other') + '.</p>';
     } else {
       h += '<p class="small">List your recurring payments (streaming, gym, phone, cloud storage, insurance…) to see what they cost each month and year, and when each one renews.</p>';
     }
@@ -819,7 +815,6 @@ var Tools = (function () {
   function onInput(e) {
     var id = e.target.id; if (!id) return;
     if (id === 'sbx-sort') { subSort = e.target.value; draw(); return; }
-    if (id === 'sbx-show') { subShow = e.target.value; draw(); return; }
     if (id.indexOf('sb-') === 0 && sd && /^sb-p[nap]-\d+$/.test(id)) {   // a person's name, amount or paid tick
       var pi = +id.split('-')[2], pf = id.charAt(4), per = sd.people[pi]; if (!per) return;
       if (pf === 'n') per.name = e.target.value; else if (pf === 'a') { liveFormat(e.target); per.amt = e.target.value; } else per.paid = e.target.checked ? sd.next : '';
