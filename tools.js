@@ -609,27 +609,27 @@ var Tools = (function () {
     }).join('') + '</div>' : '';
     var list = subs.filter(function (s) { return subCat === 'all' || (s.cat || '') === subCat; })
       .map(function (s) { return { s: s, n: nextDue(s) }; }).sort(function (a, b) { return a.n < b.n ? -1 : a.n > b.n ? 1 : 0; });
-    var byCat = {};
-    var mo = 0, back = 0, full = 0, missing = 0, soon = 0, soonN = 0, in30 = isoOf(new Date(Date.now() + 30 * 864e5));
+    var slice = {}, mo = 0, back = 0, full = 0, missing = 0;
     list.forEach(function (x) {
       var sh = shares(x.s), v = toSGD(sh.mine, x.s.ccy), vf = toSGD(+x.s.amt, x.s.ccy);
       if (!isFinite(v)) { missing++; return; }
-      byCat[x.s.cat || 'Other'] = (byCat[x.s.cat || 'Other'] || 0) + v * PER_MONTH[x.s.every];
+      var key = subCat === 'all' ? (x.s.cat || 'Other') : x.s.name;   // pie: by category, or by subscription inside one category
+      slice[key] = (slice[key] || 0) + v * PER_MONTH[x.s.every];
       mo += v * PER_MONTH[x.s.every]; full += vf * PER_MONTH[x.s.every]; back += toSGD(sh.others, x.s.ccy) * PER_MONTH[x.s.every];
-      var r = renewals(x.s, isoOf(new Date()), in30); soon += v * r.length; soonN += r.length;
     });
     var h = bar;
     if (list.length) {
-      var yours = (back > 0.005 ? ' (your share)' : '') + (subCat !== 'all' ? ' · ' + esc(subCat || 'Other') : '');
-      h += '<table class="mt subsum"><tr><td>Per month' + yours + '</td><td><b>' + money(mo, 'SGD') + '</b></td></tr>' +
-        '<tr><td>Per year' + yours + '</td><td><b>' + money(mo * 12, 'SGD') + '</b></td></tr>' +
-        (back > 0.005 ? '<tr><td>Others pay you</td><td>' + money(back, 'SGD') + '/mo · of ' + money(full, 'SGD') + '</td></tr>' : '') +
-        '<tr><td>Next 30 days</td><td>' + money(soon, 'SGD') + ' · ' + soonN + ' renewal' + (soonN === 1 ? '' : 's') + '</td></tr></table>' +
+      var yours = back > 0.005 ? ' (your share)' : '';
+      var stat = function (k, v, sub) { return '<div class="ss"><span class="k">' + k + '</span><b>' + v + '</b>' + (sub ? '<span class="k2">' + sub + '</span>' : '') + '</div>'; };
+      h += '<div class="subtop"><div class="subst">' +
+        (subCat !== 'all' ? '<div class="ss"><span class="k">' + esc(subCat || 'Other') + '</span></div>' : '') +
+        stat('Per month' + yours, money(mo, 'SGD')) + stat('Per year' + yours, money(mo * 12, 'SGD')) +
+        (back > 0.005 ? stat('Others pay you', money(back, 'SGD') + '<i>/mo</i>', 'of ' + money(full, 'SGD') + ' in full') : '') +
+        '</div>' + pieHTML(slice, mo) + '</div>' +
         (missing ? '<p class="small">' + missing + ' not counted: no exchange rate yet for its currency. Open the app online once.</p>' : '');
-      var cats = Object.keys(byCat).sort(function (a, b) { return byCat[b] - byCat[a]; });
-      if (subCat === 'all' && cats.length > 1) h += '<details class="subby"><summary>By category</summary><table class="mt">' + cats.map(function (c) {
-        return '<tr><td>' + esc(c) + '</td><td>' + money(byCat[c], 'SGD') + '/mo</td><td class="small">' + (mo ? Math.round(byCat[c] / mo * 100) : 0) + '%</td></tr>';
-      }).join('') + '</table></details>';
+    }
+    h += '<div class="actions"><button type="button" class="btn primary grow" data-act2="sub-new">+ Add subscription</button></div>';
+    if (list.length) {
       h += '<div class="sublist">' + list.map(function (x) {
         var s = x.s, v = toSGD(+s.amt, s.ccy);
         return '<button type="button" class="subrow" data-subed="' + esc(s.id) + '"><span class="sn">' + esc(s.name) + (s.cal === false ? '' : ' <span class="sc" title="In Calendar">📅</span>') + '</span>' +
@@ -641,14 +641,34 @@ var Tools = (function () {
             return '<span class="sp">👥 ' + esc(sh.people.map(function (p) { return p.name; }).join(', ')) + (s.me === false ? '' : ' + you') + '</span>' +
               '<span class="sm">you ' + money(sh.mine, s.ccy) + ' · paid ' + np + '/' + sh.people.length + '</span>';
           })() : '') + '</button>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' +
+        '<p class="small">Totals in SGD; other currencies use the ticker\'s latest rates. Weekly is counted as 52 a year.</p>';
     } else if (subs.length) {
       h += '<p class="small">No subscriptions in this category.</p>';
     } else {
       h += '<p class="small">List your recurring payments (streaming, gym, phone, cloud storage, insurance…) to see what they cost each month and year, and when each one renews.</p>';
     }
-    return h + '<div class="actions"><button type="button" class="btn primary grow" data-act2="sub-new">+ Add subscription</button></div>' +
-      (list.length ? '<p class="small">Totals in SGD; other currencies use the ticker\'s latest rates. Weekly is counted as 52 a year.</p>' : '');
+    return h;
+  }
+  var PIE = ['#ffa21f', '#5fd0e8', '#c792ff', '#ff6b6b', '#7ee787', '#f2cc60', '#ff9bd2', '#8ab4f8', '#d0a070', '#9aa0a6'];
+  function pieColour(key, i) {   // the same colour for a category every time (its place in your category list)
+    if (subCat !== 'all') return PIE[i % PIE.length];
+    var k = getCats().indexOf(key);
+    return key === 'Other' ? '#6b6b6b' : PIE[(k >= 0 ? k : 8 + i) % PIE.length];
+  }
+  function pieHTML(slice, total) {   // a donut of monthly cost, with a short legend
+    var keys = Object.keys(slice).filter(function (k) { return slice[k] > 0; }).sort(function (a, b) { return slice[b] - slice[a]; });
+    if (!keys.length || !(total > 0)) return '<div class="subpie"></div>';
+    var C = 2 * Math.PI * 15.9155, off = 0, arcs = '';   // circumference 100: dash lengths are percentages
+    keys.forEach(function (k, i) {
+      var pc = slice[k] / total * 100;
+      arcs += '<circle r="15.9155" cx="21" cy="21" fill="none" stroke="' + pieColour(k, i) + '" stroke-width="7" stroke-dasharray="' + pc.toFixed(3) + ' ' + (100 - pc).toFixed(3) + '" stroke-dashoffset="' + (25 - off).toFixed(3) + '"/>';
+      off += pc;
+    });
+    var shown = keys.slice(0, 6), rest = keys.slice(6).reduce(function (t, k) { return t + slice[k]; }, 0);
+    return '<div class="subpie"><svg viewBox="0 0 42 42" aria-hidden="true">' + arcs + '</svg><div class="lg">' +
+      shown.map(function (k, i) { return '<span><i style="background:' + pieColour(k, i) + '"></i><em>' + esc(k) + '</em>' + Math.round(slice[k] / total * 100) + '%</span>'; }).join('') +
+      (rest ? '<span><i style="background:#444"></i><em>Others</em>' + Math.round(rest / total * 100) + '%</span>' : '') + '</div></div>';
   }
   function subFormHTML() {
     var opt = function (list, v) { return list.map(function (o) { o = Array.isArray(o) ? o : [o, o]; return '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + o[1] + '</option>'; }).join(''); };
