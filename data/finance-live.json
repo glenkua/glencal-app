@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 03:23",
+ "updated": "2026-12-01 10:08",
  "items": [
   {
    "date": "2026-11-25",
@@ -97,7 +97,7 @@
    "ccy": "USD",
    "title": "Non-Farm Employment Change",
    "kind": "data",
-   "forecast": "92K",
+   "forecast": "94K",
    "previous": "165K",
    "id": "live-2026-12-04-USD-nonfarmemploymentchange"
   },
