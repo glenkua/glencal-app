@@ -1,0 +1,4416 @@
+{
+"updated": "2026-12-05 19:27",
+"datefix": 2,
+"items": [
+{
+"id": "YAHOO-youtubegoldmichaelcoopergoesthereoncooperflagg",
+"t": "2026-12-05 19:16",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "YouTube Gold: Michael Cooper Goes There On Cooper Flagg",
+"url": "https://sports.yahoo.com/nba/articles/youtube-gold-michael-cooper-goes-111600186.html"
+},
+{
+"id": "YAHOO-dolphinsare165pointunderdogsforthesecondtimetwobiggestlinesthisseason",
+"t": "2026-12-05 19:08",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Dolphins are 16.5-point underdogs for the second time, two biggest lines this season",
+"url": "https://sports.yahoo.com/betting/articles/dolphins-16-5-point-underdogs-110857632.html"
+},
+{
+"id": "YAHOO-chiefsnewsmahomeskelceconnectionwasclutchinlosangeles",
+"t": "2026-12-05 19:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Chiefs News: Mahomes-Kelce connection was clutch in Los Angeles",
+"url": "https://sports.yahoo.com/nfl/articles/chiefs-news-mahomes-kelce-connection-110000336.html"
+},
+{
+"id": "YAHOO-nygiantsnewscamskattebooutsundaymaliknabersandabdulcarterquestionablem",
+"t": "2026-12-05 19:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NY Giants news: Cam Skattebo out Sunday, Malik Nabers and Abdul Carter questionable, more",
+"url": "https://sports.yahoo.com/nfl/articles/ny-giants-news-cam-skattebo-110000073.html"
+},
+{
+"id": "YAHOO-goldennuggetstheworldisgettingpurdyier",
+"t": "2026-12-05 18:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Golden Nuggets: The world is getting Purdy-ier",
+"url": "https://sports.yahoo.com/nfl/articles/golden-nuggets-world-getting-purdy-100000060.html"
+},
+{
+"id": "YAHOO-fansarentthrilledwithhowwashingtonbeatthecardinalsandthatmightactually",
+"t": "2026-12-05 18:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Fans aren’t thrilled with how Washington beat the Cardinals, and that might actually be a good sign - poll results",
+"url": "https://sports.yahoo.com/nfl/articles/fans-aren-t-thrilled-washington-100000899.html"
+},
+{
+"id": "ESPN-76ersembiidinjuryplaguedseasonstestedhisloveforbasketball",
+"t": "2026-12-05 15:51",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "76ers' Embiid: Injury-plagued seasons tested his love for basketball",
+"url": "https://www.espn.com/nba/story/_/id/50685355/76ers-embiid-injuries-tested-love-basketball"
+},
+{
+"id": "ESPN-pacersgjacksonout1012weekswithfootfracture",
+"t": "2026-12-05 15:51",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Pacers G Jackson out 10-12 weeks with foot fracture",
+"url": "https://www.espn.com/nba/story/_/id/50686106/pacers-quenton-jackson-10-12-weeks-foot-fracture"
+},
+{
+"id": "ESPN-new2027mockdraftpredictingall60picks",
+"t": "2026-12-05 15:51",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "🏀 New 2027 mock draft: Predicting all 60 picks",
+"url": "https://www.espn.com/nba/story/_/id/50596923/2027-nba-mock-draft-60-picks"
+},
+{
+"id": "ESPN-currybackatwarriorspracticenearsreturnfromobliqueinjury",
+"t": "2026-12-05 15:51",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Curry back at Warriors practice; nears return from oblique injury",
+"url": "https://www.espn.com/nba/story/_/id/50687095/stephen-curry-back-warriors-practice-nears-return"
+},
+{
+"id": "ESPN-pistonscunninghamoutfornbacupgamevsceltics",
+"t": "2026-12-05 15:51",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Pistons' Cunningham out for NBA Cup game vs. Celtics",
+"url": "https://www.espn.com/nba/story/_/id/50687378/pistons-cade-cunningham-nba-cup-game-vs-celtics"
+},
+{
+"id": "ESPN-tightanklekeptkingsgmonkfromenteringchristiespenultimategameascoach",
+"t": "2026-12-05 15:51",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Tight ankle kept Kings G Monk from entering Christie's penultimate game as coach",
+"url": "https://www.espn.com/nba/story/_/id/50687617/tight-ankle-kept-monk-dnp-days-kings-fired-christie"
+},
+{
+"id": "ESPN-wembycallsspursstartingfivenbasbestafterpoweringteamtocupsemis",
+"t": "2026-12-05 15:51",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Wemby calls Spurs' starting five NBA's best after powering team to Cup semis",
+"url": "https://www.espn.com/nba/story/_/id/50690481/victor-wembanyama-calls-spurs-starting-five-nba-best-nba-cup-win"
+},
+{
+"id": "ESPN-hawksendsixersperfectruninclutchgamesadvancetonbacupsemifinals",
+"t": "2026-12-05 15:51",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Hawks end Sixers' perfect run in clutch games, advance to NBA Cup semifinals",
+"url": "https://www.espn.com/nba/story/_/id/50690040/hawks-rally-sixers-clutch-advance-nba-cup-semifinals"
+},
+{
+"id": "ESPN-dortinjuresshoulderinhawksnbacupquarterfinalwin",
+"t": "2026-12-05 15:51",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Dort injures shoulder in Hawks' NBA Cup quarterfinal win",
+"url": "https://www.espn.com/nba/story/_/id/50689282/hawks-lu-dort-exits-nba-cup-game-vs-76ers-left-shoulder-contusion"
+},
+{
+"id": "YAHOO-mikelbrownjrsstrongplayhasgivenboosttonetsroster",
+"t": "2026-12-05 14:52",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Mikel Brown Jr.’s strong play has given boost to Nets’ roster",
+"url": "https://sports.yahoo.com/nba/articles/mikel-brown-jr-strong-play-065234160.html"
+},
+{
+"id": "YAHOO-spursadvancetonbacupsemifinalswiththrillingwinovermavericks",
+"t": "2026-12-05 14:38",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Spurs advance to NBA Cup Semifinals with thrilling win over Mavericks",
+"url": "https://sports.yahoo.com/nba/articles/spurs-advance-nba-cup-semifinals-063808853.html"
+},
+{
+"id": "YAHOO-statsrundown4numberstoknowfromthemavericks129122losstothesanantoniospu",
+"t": "2026-12-05 14:13",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Stats Rundown: 4 numbers to know from the Mavericks’ 129-122 loss to the San Antonio Spurs",
+"url": "https://sports.yahoo.com/nba/articles/stats-rundown-4-numbers-know-061300301.html"
+},
+{
+"id": "ESPN-klaythompsonsimpressivejourneyupthenbas3pointlist",
+"t": "2026-12-05 13:51",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Klay Thompson's impressive journey up the NBA's 3-point list",
+"url": "https://www.espn.com/nba/story/_/id/50678964/klay-thompson-3-pointer-list-ray-allen"
+},
+{
+"id": "ROTO-cooperflaggscores38inloss",
+"t": "2026-12-05 13:41",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Cooper Flagg: Scores 38 in loss",
+"url": "https://www.rotowire.com/basketball/player/cooper-flagg-6548",
+"blurb": "Flagg logged 38 points (13-25 FG, 2-7 3Pt, 10-10 FT), seven rebounds, eight assists and a block in 41 minutes during Friday's 129-122 loss to the Spurs.",
+"status": ""
+},
+{
+"id": "YAHOO-mavericksvsspursfinalscoredallasfallsinnbacuptosanantonio129122",
+"t": "2026-12-05 13:36",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Mavericks vs Spurs Final Score: Dallas falls in NBA Cup to San Antonio, 129-122",
+"url": "https://sports.yahoo.com/nba/articles/mavericks-vs-spurs-final-score-053651612.html"
+},
+{
+"id": "YAHOO-sanantoniovsdallasfinalscorespurswin3rdstraightovermavstoadvanceincup1",
+"t": "2026-12-05 13:33",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "San Antonio vs. Dallas, Final Score: Spurs win 3rd straight over Mavs to advance in Cup, 129-122",
+"url": "https://sports.yahoo.com/nba/articles/san-antonio-vs-dallas-final-053340156.html"
+},
+{
+"id": "ROTO-victorwembanyamadrops40pointswiththreestocksinwin",
+"t": "2026-12-05 13:25",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Victor Wembanyama: Drops 40 points with three stocks in win",
+"url": "https://www.rotowire.com/basketball/player/victor-wembanyama-5809",
+"blurb": "Wembanyama erupted for 40 points (13-21 FG, 3-7 3Pt, 11-13 FT), six rebounds, two assists, one steal and two blocks over 36 minutes in Friday's 129-122 win over the Mavs.",
+"status": ""
+},
+{
+"id": "YAHOO-nbacupspursholdoffmavericksbehind40pointsfromvictorwembanyamainquarter",
+"t": "2026-12-05 13:21",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "NBA Cup: Spurs hold off Mavericks behind 40 points from Victor Wembanyama in quarterfinal win",
+"url": "https://sports.yahoo.com/nba/breaking-news/article/nba-cup-spurs-hold-off-mavericks-behind-40-points-from-victor-wembanyama-in-quarterfinal-win-052104420.html"
+},
+{
+"id": "YAHOO-sixersbellringersixerssputterlatetogetknockedoutofthecup",
+"t": "2026-12-05 12:25",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Sixers Bell Ringer: Sixers sputter late to get knocked out of the Cup",
+"url": "https://sports.yahoo.com/nba/articles/sixers-bell-ringer-sixers-sputter-042556478.html"
+},
+{
+"id": "YAHOO-seehawkstrolllebronjames76ersinnbacupquarterfinalswin",
+"t": "2026-12-05 12:14",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "See Hawks troll LeBron James, 76ers in NBA Cup quarterfinals win",
+"url": "https://sports.yahoo.com/nba/articles/see-hawks-troll-lebron-james-041435433.html"
+},
+{
+"id": "YAHOO-strugglingknicksarestartingtoseesignsoflifefromjoshhart",
+"t": "2026-12-05 12:10",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Struggling Knicks are starting to see signs of life from Josh Hart",
+"url": "https://sports.yahoo.com/nba/articles/struggling-knicks-starting-see-signs-041020802.html"
+},
+{
+"id": "YAHOO-bearsvsjaguarshowtowatchandlistenoddspreviewsandmore",
+"t": "2026-12-05 12:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bears vs. Jaguars: How to Watch and Listen, Odds, Previews, and More",
+"url": "https://sports.yahoo.com/nfl/articles/bears-vs-jaguars-watch-listen-040000197.html"
+},
+{
+"id": "YAHOO-isjustinherbertplayingthisweekchargersqbsstatusfornflweek13",
+"t": "2026-12-05 11:57",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Is Justin Herbert playing this week? Chargers QB's status for NFL Week 13",
+"url": "https://sports.yahoo.com/nfl/articles/justin-herbert-playing-week-chargers-035755831.html"
+},
+{
+"id": "YAHOO-nflisontrackformoststartingquarterbacksthrough13weeksofaseason",
+"t": "2026-12-05 11:51",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL is on track for most starting quarterbacks through 13 weeks of a season",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-track-most-starting-quarterbacks-035144296.html"
+},
+{
+"id": "YAHOO-formikelbrownjritsaboutwantingtobeamonggreatones",
+"t": "2026-12-05 11:28",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "For Mikel Brown Jr., it’s about wanting to be among ‘great ones’",
+"url": "https://sports.yahoo.com/nba/articles/mikel-brown-jr-wanting-among-032811853.html"
+},
+{
+"id": "YAHOO-joelembiidgetsbrutallycandidabouthispastfewseasonsdidntwanttobearoundb",
+"t": "2026-12-05 11:22",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Joel Embiid gets brutally candid about his past few seasons: ‘Didn’t want to be around basketball’",
+"url": "https://sports.yahoo.com/nba/articles/joel-embiid-gets-brutally-candid-032258394.html"
+},
+{
+"id": "ROTO-jalenjohnsondrops23pointsinwin",
+"t": "2026-12-05 11:15",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Jalen Johnson: Drops 23 points in win",
+"url": "https://www.rotowire.com/basketball/player/jalen-johnson-5329",
+"blurb": "Johnson amassed 23 points (8-13 FG, 0-2 3Pt, 7-8 FT), nine rebounds and six assists over 33 minutes during Friday's 107-98 win over the 76ers.",
+"status": ""
+},
+{
+"id": "YAHOO-nbacupwinnerslosersvintagelebronperformancespoiledbyhawkscomeback",
+"t": "2026-12-05 11:11",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "NBA Cup winners, losers: Vintage LeBron performance spoiled by Hawks comeback",
+"url": "https://sports.yahoo.com/nba/articles/nba-cup-winners-losers-vintage-031101994.html"
+},
+{
+"id": "YAHOO-jaxsondartalreadyrampingupforgiantstwomonthsremovedfromaclsurgery",
+"t": "2026-12-05 11:11",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jaxson Dart already ramping up for Giants — two months removed from ACL surgery",
+"url": "https://sports.yahoo.com/nfl/articles/jaxson-dart-already-ramping-giants-031135814.html"
+},
+{
+"id": "YAHOO-jaxsondartalreadyrampingupforgiantstwomonthsremovedfrommclsurgery",
+"t": "2026-12-05 11:11",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jaxson Dart already ramping up for Giants — two months removed from MCL surgery",
+"url": "https://sports.yahoo.com/nfl/articles/jaxson-dart-already-ramping-giants-031135814.html"
+},
+{
+"id": "YAHOO-nbacupwinnersloserswembanyamaspursmarchonhawksspoillebronsbigday",
+"t": "2026-12-05 11:11",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "NBA Cup winners, losers: Wembanyama, Spurs march on; Hawks spoil LeBron's big day",
+"url": "https://sports.yahoo.com/nba/articles/nba-cup-winners-losers-vintage-031101994.html"
+},
+{
+"id": "YAHOO-lakerssecondyearforwardbattlingkneeinjuriesmakesonethingclearcameronca",
+"t": "2026-12-05 11:09",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Lakers’ second year forward, battling knee injuries, makes one thing clear: Cameron Carr is the rookie now",
+"url": "https://sports.yahoo.com/nba/articles/lakers-second-forward-battling-knee-030939723.html"
+},
+{
+"id": "ROTO-lebronjamesscoresgamehigh28pointsinloss",
+"t": "2026-12-05 11:06",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "LeBron James: Scores game-high 28 points in loss",
+"url": "https://www.rotowire.com/basketball/player/lebron-james-2344",
+"blurb": "James finished with 28 points (10-16 FG, 5-7 3Pt, 3-3 FT), four rebounds, four assists and one steal over 36 minutes in Friday's 107-98 loss to the Hawks.",
+"status": ""
+},
+{
+"id": "YAHOO-hawksadvancetonbacupsemifinalsafterdefeating76ers10798",
+"t": "2026-12-05 10:59",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Hawks advance to NBA Cup semifinals after defeating 76ers 107-98",
+"url": "https://sports.yahoo.com/nba/articles/hawks-advance-nba-cup-semifinals-025905280.html"
+},
+{
+"id": "YAHOO-hawksrallyas76erscollapseinnbacupquarterfinals",
+"t": "2026-12-05 10:57",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Hawks rally as 76ers collapse in NBA Cup quarterfinals",
+"url": "https://sports.yahoo.com/nba/articles/hawks-rally-76ers-collapse-nba-025733467.html"
+},
+{
+"id": "ESPN-cardinalsqbslovistomake1stcareerstartwithbeckruledout",
+"t": "2026-12-05 10:46",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Cardinals QB Slovis to make 1st career start with Beck ruled out",
+"url": "https://www.espn.com/nfl/story/_/id/50685826/cardinals-slovis-make-1st-career-start-beck-ruled-out"
+},
+{
+"id": "YAHOO-hawksrallyfrom13pointdeficitfor10798comebackwinover76ersinnbacupquarte",
+"t": "2026-12-05 10:44",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Hawks rally from 13-point deficit for 107-98 comeback win over 76ers in NBA Cup quarterfinals",
+"url": "https://sports.yahoo.com/nba/article/hawks-rally-from-13-point-deficit-for-107-98-comeback-win-over-76ers-in-nba-cup-quarterfinals-024417889.html"
+},
+{
+"id": "YAHOO-hawksrallyfrom13pointdeficitfor10798winover76ersinnbacupquarterfinals",
+"t": "2026-12-05 10:44",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Hawks rally from 13-point deficit for 107-98 win over 76ers in NBA Cup quarterfinals",
+"url": "https://sports.yahoo.com/nba/article/hawks-rally-from-13-point-deficit-for-107-98-win-over-76ers-in-nba-cup-quarterfinals-034940526.html"
+},
+{
+"id": "YAHOO-sixersoffensegoesicecoldinsecondhalfascuprunendswithlosstohawks",
+"t": "2026-12-05 10:41",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Sixers’ offense goes ice cold in second half as Cup run ends with loss to Hawks",
+"url": "https://sports.yahoo.com/nba/articles/sixers-offense-goes-ice-cold-024136834.html"
+},
+{
+"id": "YAHOO-buccaneersvschargersfinalinjuryreportforweek13",
+"t": "2026-12-05 10:32",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Buccaneers vs. Chargers: Final injury report for Week 13",
+"url": "https://sports.yahoo.com/nfl/articles/buccaneers-vs-chargers-final-injury-023205987.html"
+},
+{
+"id": "YAHOO-jalenbrunsonsayssimplepieceofadvicefromkobebryantstillimpactshimtoday",
+"t": "2026-12-05 10:12",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jalen Brunson says simple piece of advice from Kobe Bryant still impacts him today",
+"url": "https://sports.yahoo.com/nba/articles/jalen-brunson-says-simple-piece-021231138.html"
+},
+{
+"id": "YAHOO-itstimefornbacupbasketballsanantoniospursvsdallasmavericks",
+"t": "2026-12-05 10:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "It’s time for NBA Cup Basketball: San Antonio Spurs vs Dallas Mavericks",
+"url": "https://sports.yahoo.com/nba/articles/time-nba-cup-basketball-san-020000435.html"
+},
+{
+"id": "YAHOO-lebronjamessubtlegestureoffersbronnyjamesareminderhesnotalone",
+"t": "2026-12-05 09:46",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "LeBron James’ subtle gesture offers Bronny James a reminder he’s not alone",
+"url": "https://sports.yahoo.com/nba/articles/lebron-james-subtle-gesture-offers-014635476.html"
+},
+{
+"id": "YAHOO-cooperkuppunabletopracticefriday",
+"t": "2026-12-05 09:36",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cooper Kupp unable to practice Friday",
+"url": "https://sports.yahoo.com/nfl/articles/cooper-kupp-unable-practice-friday-013646696.html"
+},
+{
+"id": "YAHOO-fantasyfootballwaiverwirelookahead5playerstostashnow",
+"t": "2026-12-05 09:33",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Fantasy football waiver wire lookahead: 5 players to stash now",
+"url": "https://sports.yahoo.com/fantasy/articles/fantasy-football-waiver-wire-lookahead-013313391.html"
+},
+{
+"id": "ROTO-luguentzdortwontreturnfriday",
+"t": "2026-12-05 09:32",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Luguentz Dort: Won't return Friday",
+"url": "https://www.rotowire.com/basketball/player/luguentz-dort-4808",
+"blurb": "Dort (shoulder) won't return to Friday's game against the 76ers.",
+"status": "in"
+},
+{
+"id": "YAHOO-mavericksvsspurspreviewandinjuryreportupdaterespectingthecupstartshere",
+"t": "2026-12-05 09:30",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Mavericks vs Spurs Preview and Injury Report Update: Respecting the Cup starts here",
+"url": "https://sports.yahoo.com/nba/articles/mavericks-vs-spurs-preview-injury-013000280.html"
+},
+{
+"id": "ESPN-sourcessunstradinggreentopelicansformurray",
+"t": "2026-12-05 09:24",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Sources: Suns trading Green to Pelicans for Murray",
+"url": "https://www.espn.com/nba/story/_/id/50670615/sources-suns-trading-jalen-green-pels-dejounte-murray"
+},
+{
+"id": "ESPN-blazerspresidentofbusinessopshankinssteppingdownatyearsend",
+"t": "2026-12-05 09:24",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Blazers president of business ops Hankins stepping down at year's end",
+"url": "https://www.espn.com/nba/story/_/id/50688056/portland-trail-blazers-president-business-operations-dewayne-hankins-stepping-end-year"
+},
+{
+"id": "YAHOO-miamidolphinsoffensivelinereviewtrackingtheguardsinweek12",
+"t": "2026-12-05 09:15",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Miami Dolphins offensive line review: Tracking the guards in Week 12",
+"url": "https://sports.yahoo.com/nfl/articles/miami-dolphins-offensive-line-review-011500801.html"
+},
+{
+"id": "ESPN-nflweek13isherewerepreviewingthe13remaininggameswithbuzzpredictionskey",
+"t": "2026-12-05 09:12",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "NFL Week 13 is here! We're previewing the 13 remaining games with buzz, predictions, key stats and picks",
+"url": "https://www.espn.com/nfl/story/_/id/50664784/week-13-picks-predictions-schedule-fantasy-odds-2026"
+},
+{
+"id": "ESPN-latestweek13buzzwhatnowforbrownsseahawks",
+"t": "2026-12-05 09:12",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Latest Week 13 buzz: What now for Browns, Seahawks?",
+"url": "https://www.espn.com/nfl/story/_/id/50654288/week-13-buzz-fantasy-predictions-graziano-fowler-2026"
+},
+{
+"id": "ESPN-measuringstickgameforbangedupjaguarsagainst92bears",
+"t": "2026-12-05 09:11",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Measuring stick game for banged-up Jaguars against 9-2 Bears?",
+"url": "https://www.espn.com/nfl/story/_/id/50679746/injured-jaguars-enter-big-game-vs-bears-week-13"
+},
+{
+"id": "YAHOO-ziairewilliamsturnssurprisingmomentintowinwinsituationwithlakers",
+"t": "2026-12-05 09:10",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Ziaire Williams turns surprising moment into win-win situation with Lakers",
+"url": "https://sports.yahoo.com/nba/articles/ziaire-williams-turns-surprising-moment-011023669.html"
+},
+{
+"id": "ROTO-jrueholidayquestionableforsaturday",
+"t": "2026-12-05 09:09",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Jrue Holiday: Questionable for Saturday",
+"url": "https://www.rotowire.com/basketball/player/jrue-holiday-3029",
+"blurb": "Holiday is questionable for Saturday's game against the Grizzlies due to left shoulder soreness.",
+"status": "doubt"
+},
+{
+"id": "ROTO-damianlillardmissingfifthstraight",
+"t": "2026-12-05 09:07",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Damian Lillard: Missing fifth straight",
+"url": "https://www.rotowire.com/basketball/player/damian-lillard-3304",
+"blurb": "Lillard (calf) has been ruled out for Saturday's game against Memphis.",
+"status": "out"
+},
+{
+"id": "ROTO-luguentzdortquestionabletoreturn",
+"t": "2026-12-05 09:06",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Luguentz Dort: Questionable to return",
+"url": "https://www.rotowire.com/basketball/player/luguentz-dort-4808",
+"blurb": "Dort is questionable to return to Friday's game against the 76ers due to a left shoulder contusion, Kevin Chouinard of the Hawks' official site reports.",
+"status": "doubt"
+},
+{
+"id": "YAHOO-hawksguardludortinjuredduringnbacupquarterfinalvs76ers",
+"t": "2026-12-05 09:04",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Hawks guard Lu Dort injured during NBA Cup quarterfinal vs. 76ers",
+"url": "https://sports.yahoo.com/nba/articles/hawks-guard-lu-dort-injured-010440546.html"
+},
+{
+"id": "ESPN-howmanysuperbowlmvpsweretherightcallletsrenametheawardwinnersforall60y",
+"t": "2026-12-05 09:02",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "How many Super Bowl MVPs were the right call? Let's rename the award winners for all 60 years",
+"url": "https://www.espn.com/nfl/story/_/id/50676368/super-bowl-mvp-redo-real-winners-award-every-year"
+},
+{
+"id": "ESPN-espnnflannouncealiciakeysaspregameperformerforsuperbowllxi",
+"t": "2026-12-05 09:02",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "ESPN, NFL announce Alicia Keys as pregame performer for Super Bowl LXI",
+"url": "https://www.espn.com/nfl/story/_/id/50654457/super-bowl-xli-pregame-alicia-keys"
+},
+{
+"id": "YAHOO-isitfinallytimeforthechicagobearstofeedromeodunze",
+"t": "2026-12-05 09:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Is It Finally Time for the Chicago Bears to Feed Rome Odunze?",
+"url": "https://sports.yahoo.com/nfl/articles/finally-time-chicago-bears-feed-010000732.html"
+},
+{
+"id": "YAHOO-stephencurrypracticesforfirsttimesincetearingobliquemuscleinearlynovem",
+"t": "2026-12-05 08:57",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Stephen Curry practices for first time since tearing oblique muscle in early November, nearing return",
+"url": "https://sports.yahoo.com/nba/article/stephen-curry-practices-for-first-time-since-tearing-oblique-muscle-in-early-november-nearing-return-005751092.html"
+},
+{
+"id": "ESPN-sourcesseahawksqblocksetforelbowrepairwitheyetoward2027otas",
+"t": "2026-12-05 08:50",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Sources: Seahawks QB Lock set for elbow repair with eye toward 2027 OTAs",
+"url": "https://www.espn.com/nfl/story/_/id/50686168/sources-qb-drew-lock-elbow-surgery-season"
+},
+{
+"id": "ESPN-bengalstaylorfeelsgoodaboutburrowhigginsplayingvsbrowns",
+"t": "2026-12-05 08:50",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Bengals' Taylor 'feels good' about Burrow, Higgins playing vs. Browns",
+"url": "https://www.espn.com/nfl/story/_/id/50686423/bengals-taylor-feels-good-burrow-higgins-playing"
+},
+{
+"id": "ESPN-falconspenixgettingmriforbackissuedaltoncouldstartvslions",
+"t": "2026-12-05 08:50",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Falcons' Penix getting MRI for back issue; Dalton could start vs. Lions",
+"url": "https://www.espn.com/nfl/story/_/id/50686132/falcons-michael-penix-getting-mri-back-iffy-vs-lions"
+},
+{
+"id": "ESPN-rankingfreeagentdealsfromlastoffseasonfromno1tono165",
+"t": "2026-12-05 08:50",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "📈 Ranking free agent deals from last offseason, from No. 1 to No. 165",
+"url": "https://www.espn.com/nfl/story/_/id/50664398/ranking-free-agent-signings-impact-2026-offseason-week-12"
+},
+{
+"id": "ESPN-49ersqbpurdyanklegoodtogovsgiantssaysshanahan",
+"t": "2026-12-05 08:50",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "49ers QB Purdy (ankle) 'good to go' vs. Giants, says Shanahan",
+"url": "https://www.espn.com/nfl/story/_/id/50686648/49ers-qb-purdy-ankle-good-go-vs-giants-says-shanahan"
+},
+{
+"id": "ESPN-ramslbgarrettweektoweekwithhamstringstrainwillbereadywhenitmatters",
+"t": "2026-12-05 08:50",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Rams LB Garrett week-to-week with hamstring strain, will be ready 'when it matters'",
+"url": "https://www.espn.com/nfl/story/_/id/50687151/rams-star-myles-garrett-week-week-hamstring-strain"
+},
+{
+"id": "ESPN-noskattebocalfamonginjuryconcernsfacinggiantsfor49ersgame",
+"t": "2026-12-05 08:50",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "No Skattebo (calf) among injury concerns facing Giants for 49ers game",
+"url": "https://www.espn.com/nfl/story/_/id/50686885/giants-rule-cam-skattebo-49ers-game-malik-nabers-abdul-carter-questionable"
+},
+{
+"id": "ESPN-jaguarsinjuredwashingtontutenagainruledoutvsbears",
+"t": "2026-12-05 08:50",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Jaguars' injured Washington, Tuten again ruled out vs. Bears",
+"url": "https://www.espn.com/nfl/story/_/id/50686678/jaguars-parker-washington-bhayshul-tuten-vs-bears"
+},
+{
+"id": "ROTO-jeremiyahlovelookedgoodinreturntopractice",
+"t": "2026-12-05 08:46",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Jeremiyah Love: 'Looked good' in return to practice",
+"url": "https://www.rotowire.com/football/player/jeremiyah-love-19235",
+"blurb": "Head coach Mike LaFleur said Friday that Love \"looked good\" in his return to practice this week, Josh Weinfuss of ESPN.com reports.",
+"status": "in"
+},
+{
+"id": "YAHOO-seahawkscowboysinjuryreportgoodnewsonquentonnelsonbadnewsoncooperkupp",
+"t": "2026-12-05 08:35",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Seahawks-Cowboys injury report: Good news on Quenton Nelson, bad news on Cooper Kupp",
+"url": "https://sports.yahoo.com/nfl/articles/seahawks-cowboys-injury-report-good-003514664.html"
+},
+{
+"id": "YAHOO-injuriesonoffensenotanissueforgrantudinskibutauniqueopportunity",
+"t": "2026-12-05 08:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Injuries On Offense Not An Issue For Grant Udinski, But A ‘Unique Opportunity’",
+"url": "https://sports.yahoo.com/nfl/articles/injuries-offense-not-issue-grant-003000840.html"
+},
+{
+"id": "YAHOO-hellooldfriendhowformermiamidolphinswrjaylenwaddlehasfaredwithdenver",
+"t": "2026-12-05 08:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Hello, old friend — How former Miami Dolphins WR Jaylen Waddle has fared with Denver",
+"url": "https://sports.yahoo.com/nfl/articles/hello-old-friend-former-miami-003000704.html"
+},
+{
+"id": "YAHOO-stephencurrysreturndrawssupermancompfromsonofnbalegend",
+"t": "2026-12-05 08:26",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Stephen Curry’s return draws ‘Superman’ comp from son of NBA legend",
+"url": "https://sports.yahoo.com/nba/articles/stephen-curry-return-draws-superman-002603121.html"
+},
+{
+"id": "ROTO-jadarianpricenopracticefriday",
+"t": "2026-12-05 08:18",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Jadarian Price: No practice Friday",
+"url": "https://www.rotowire.com/football/player/jadarian-price-19299",
+"blurb": "Price (knee) didn't participate in Friday's practice, John Boyle of the Seahawks' official site reports.",
+"status": ""
+},
+{
+"id": "YAHOO-49ersqbbrockpurdyruledquestionableforsundayduetopersonalreasonswithwif",
+"t": "2026-12-05 08:15",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "49ers QB Brock Purdy ruled questionable for Sunday due to 'personal reasons' with wife expecting second child",
+"url": "https://sports.yahoo.com/nfl/article/49ers-qb-brock-purdy-ruled-questionable-for-sunday-due-to-personal-reasons-with-wife-expecting-second-child-001505186.html"
+},
+{
+"id": "YAHOO-kingsveteranputsteammatesonblastamid3controversieshesembroiledinatonce",
+"t": "2026-12-05 08:10",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Kings veteran puts teammates on blast amid 3 controversies he’s embroiled in at once",
+"url": "https://sports.yahoo.com/nba/articles/kings-veteran-puts-teammates-blast-001052587.html"
+},
+{
+"id": "ROTO-brockpurdynowquestionableforsunday",
+"t": "2026-12-05 08:09",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Brock Purdy: Now questionable for Sunday",
+"url": "https://www.rotowire.com/football/player/brock-purdy-15834",
+"blurb": "Purdy won't travel with the 49ers ahead of Sunday's game at the Giants and now is listed as questionable for that matchup due to personal reasons, Matt Barrows of The Athletic reports.",
+"status": "doubt"
+},
+{
+"id": "ESPN-lastminutepickupsforweek13lemonperineamongtopcandidates",
+"t": "2026-12-05 08:09",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Last-minute pickups for Week 13: Lemon, Perine among top candidates",
+"url": "https://www.espn.com/fantasy/football/story/_/id/50674973/fantasy-football-streamers-last-minute-pickups-week-13"
+},
+{
+"id": "ESPN-inactiveswatchburrowprobabletutenoutpurdyinandmoreplayerstowatch",
+"t": "2026-12-05 08:09",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Inactives watch: Burrow probable, Tuten out, Purdy in and more players to watch",
+"url": "https://www.espn.com/fantasy/football/story/_/page/FFSundayInactives-50675196/fantasy-football-injuries-nfl-week-13-inactive-active"
+},
+{
+"id": "YAHOO-cscreactsresultswillthesaintsbeatthepackersthesunday",
+"t": "2026-12-05 08:08",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "CSC Reacts Results: Will the Saints beat the Packers the Sunday?",
+"url": "https://sports.yahoo.com/nfl/articles/csc-reacts-results-saints-beat-000816744.html"
+},
+{
+"id": "YAHOO-5thingsithinkithinkaboutthemiamidolphinsafterweek12",
+"t": "2026-12-05 08:06",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "5 Things I Think I Think About the Miami Dolphins After Week 12",
+"url": "https://sports.yahoo.com/nfl/articles/5-things-think-think-miami-000630143.html"
+},
+{
+"id": "YAHOO-adouthieromakesstridestojoinlakersrotationafterveryfrustratinginjury",
+"t": "2026-12-05 08:04",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Adou Thiero makes strides to join Lakers’ rotation after ‘very frustrating’ injury",
+"url": "https://sports.yahoo.com/nba/articles/adou-thiero-makes-strides-join-000400361.html"
+},
+{
+"id": "YAHOO-theknicksarelearninghowharditistorepeat",
+"t": "2026-12-05 08:02",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "The Knicks are learning how hard it is to repeat",
+"url": "https://sports.yahoo.com/nba/articles/knicks-learning-hard-repeat-000203349.html"
+},
+{
+"id": "YAHOO-bonixhasregressedinyearthreebutisacauseforconcern",
+"t": "2026-12-05 08:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bo Nix has regressed in year three, but is a cause for concern?",
+"url": "https://sports.yahoo.com/nfl/articles/bo-nix-regressed-three-cause-000000615.html"
+},
+{
+"id": "YAHOO-2027nfldraftprospectsforthenygiantsinchampionshipweekend",
+"t": "2026-12-05 08:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "2027 NFL Draft prospects for the NY Giants in Championship Weekend",
+"url": "https://sports.yahoo.com/college-football/articles/2027-nfl-draft-prospects-ny-000000030.html"
+},
+{
+"id": "YAHOO-whatisyourconfidenceinramsafterlatestloss",
+"t": "2026-12-05 07:59",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "What is your confidence in Rams after latest loss?",
+"url": "https://sports.yahoo.com/nfl/articles/confidence-rams-latest-loss-235900925.html"
+},
+{
+"id": "YAHOO-lakerstradepitchwouldfillgapingholesendbronnyjamespackingin4teamblockb",
+"t": "2026-12-05 07:58",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Lakers trade pitch would fill gaping hole, send Bronny James packing in 4-team blockbuster",
+"url": "https://sports.yahoo.com/nba/articles/lakers-trade-pitch-fill-gaping-235845602.html"
+},
+{
+"id": "YAHOO-howthelakersbalancerestandworkoutswithdaysoffbetweengames",
+"t": "2026-12-05 07:52",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "How the Lakers balance rest and workouts with days off between games",
+"url": "https://sports.yahoo.com/nba/articles/lakers-balance-rest-workouts-days-235251027.html"
+},
+{
+"id": "YAHOO-stephcurryrespondswellinreturnbutmoretaxingtestaheadforwarriorsstar",
+"t": "2026-12-05 07:45",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Steph Curry responds well in return, but ‘more taxing’ test ahead for Warriors star",
+"url": "https://sports.yahoo.com/nba/articles/steph-curry-responds-well-return-234520822.html"
+},
+{
+"id": "YAHOO-ramscouldloseanotherkeyplayertoinjury",
+"t": "2026-12-05 07:44",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams could lose another key player to injury",
+"url": "https://sports.yahoo.com/nfl/articles/rams-could-lose-another-key-234419485.html"
+},
+{
+"id": "YAHOO-theyoungraidersthatneedtoplayandbeevaluatedinfinal5games",
+"t": "2026-12-05 07:43",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "The young Raiders that need to play and be evaluated in final 5 games",
+"url": "https://sports.yahoo.com/nfl/articles/young-raiders-play-evaluated-final-234300538.html"
+},
+{
+"id": "YAHOO-ramsstarmylesgarrettconsideredweektoweekwithhamstringstrain",
+"t": "2026-12-05 07:37",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams star Myles Garrett considered week-to-week with hamstring strain",
+"url": "https://sports.yahoo.com/nfl/articles/rams-star-myles-garrett-considered-233716459.html"
+},
+{
+"id": "YAHOO-steelerscouldfaceshorthandedtexanswrroomonsundaynightfootball",
+"t": "2026-12-05 07:31",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Steelers could face shorthanded Texans WR room on Sunday Night Football",
+"url": "https://sports.yahoo.com/nfl/articles/steelers-could-face-shorthanded-texans-233109863.html"
+},
+{
+"id": "YAHOO-fridaynighthappyhourthrowbackedition",
+"t": "2026-12-05 07:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Friday Night Happy Hour: Throwback edition",
+"url": "https://sports.yahoo.com/nfl/articles/friday-night-happy-hour-throwback-233000814.html"
+},
+{
+"id": "YAHOO-jaguarsanthonycampanileonchicagomatchupprepwehavetoworklikemaniacs",
+"t": "2026-12-05 07:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jaguars Anthony Campanile On Chicago Matchup Prep: ‘We Have To Work Like Maniacs’",
+"url": "https://sports.yahoo.com/nfl/articles/jaguars-anthony-campanile-chicago-matchup-233000521.html"
+},
+{
+"id": "YAHOO-cjstroudtakenofftheinjuryreportforweek13",
+"t": "2026-12-05 07:28",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "C.J. Stroud taken off the injury report for Week 13",
+"url": "https://sports.yahoo.com/nfl/articles/c-j-stroud-taken-off-232809705.html"
+},
+{
+"id": "YAHOO-dillonbrooksadmitsdejountemurraytradewasnecessaryweneedadawg",
+"t": "2026-12-05 07:24",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Dillon Brooks admits Dejounte Murray trade was necessary: ‘We need a dawg’",
+"url": "https://sports.yahoo.com/nba/articles/dillon-brooks-admits-dejounte-murray-232417801.html"
+},
+{
+"id": "YAHOO-matthewstafforddidnotrequireimagingonhisthrowingarmfriday",
+"t": "2026-12-05 07:11",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Matthew Stafford did not require imaging on his throwing arm Friday",
+"url": "https://sports.yahoo.com/nfl/articles/matthew-stafford-did-not-require-231100005.html"
+},
+{
+"id": "ESPN-kingsgmperryonchristiefiringwearebetterthana219team",
+"t": "2026-12-05 07:10",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Kings GM Perry on Christie firing: We are better than a 2-19 team",
+"url": "https://www.espn.com/nba/story/_/id/50679612/kings-gm-perry-underperformance-christie-firing"
+},
+{
+"id": "ESPN-no3in3sheatsthompsonpassesallen",
+"t": "2026-12-05 07:10",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "No. 3 in 3s: Heat's Thompson passes Allen",
+"url": "https://www.espn.com/nba/story/_/id/50680914/klay-thompson-passes-ray-allen-3rd-career-3-pointers"
+},
+{
+"id": "YAHOO-ramsfaceanotherspecialteamsdisasterwithlatestinjuryupdate",
+"t": "2026-12-05 07:09",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams face another special teams disaster with latest injury update",
+"url": "https://sports.yahoo.com/nfl/articles/rams-face-another-special-teams-230921548.html"
+},
+{
+"id": "YAHOO-jaguarsoffensedecimatedaheadofkeybearsmatchup",
+"t": "2026-12-05 07:05",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jaguars offense decimated ahead of key Bears matchup",
+"url": "https://sports.yahoo.com/nfl/articles/jaguars-offense-decimated-ahead-key-230542731.html"
+},
+{
+"id": "YAHOO-collinsextononhispredawnshootingsessiontriedtogetmyfeelback",
+"t": "2026-12-05 07:03",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Collin Sexton on his predawn shooting session: ‘Tried to get my feel back’",
+"url": "https://sports.yahoo.com/nba/articles/collin-sexton-predawn-shooting-session-230343805.html"
+},
+{
+"id": "YAHOO-prosandconsdebatingwhethercommanderswrbrandonaiyukshouldplaytitans",
+"t": "2026-12-05 07:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Pros and Cons: Debating whether Commanders WR Brandon Aiyuk should play Titans",
+"url": "https://sports.yahoo.com/nfl/articles/pros-cons-debating-whether-commanders-230000784.html"
+},
+{
+"id": "YAHOO-cowboysoffensivelineversusseahawksdefensiveline",
+"t": "2026-12-05 07:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cowboys offensive line versus Seahawks defensive line",
+"url": "https://sports.yahoo.com/nfl/articles/cowboys-offensive-line-versus-seahawks-230000788.html"
+},
+{
+"id": "YAHOO-nflpredictionsbearsvsjaguarswillcomedowntowhorunsitbest",
+"t": "2026-12-05 07:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL Predictions: Bears vs Jaguars will come down to who runs it best",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-predictions-bears-vs-jaguars-230000200.html"
+},
+{
+"id": "YAHOO-76ersathawksnbacupstarttimetvstreamingradiogamethread",
+"t": "2026-12-05 07:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "76ers at Hawks, NBA Cup: start time, TV, streaming, radio, game thread",
+"url": "https://sports.yahoo.com/nba/articles/76ers-hawks-nba-cup-start-230000546.html"
+},
+{
+"id": "YAHOO-mylesgarrettweektoweekwithahamstringstrain",
+"t": "2026-12-05 06:56",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Myles Garrett week-to-week with a hamstring strain",
+"url": "https://sports.yahoo.com/nfl/articles/myles-garrett-week-week-hamstring-225652331.html"
+},
+{
+"id": "YAHOO-broncosvsdolphinspracticeparticipationreportfriday",
+"t": "2026-12-05 06:54",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Broncos vs. Dolphins practice participation report: Friday",
+"url": "https://sports.yahoo.com/nfl/articles/broncos-vs-dolphins-practice-participation-225424828.html"
+},
+{
+"id": "ESPN-shouldyoustartsamdarnoldromeodunzeandkylepittssrinweek13",
+"t": "2026-12-05 06:47",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Should you start Sam Darnold, Rome Odunze and Kyle Pitts Sr. in Week 13?",
+"url": "https://www.espn.com/fantasy/football/story/_/id/50675534/fantasy-football-lineup-sit-start-nfl-week-13"
+},
+{
+"id": "YAHOO-mylesgarrettslatestinjurythreatenstoderailramsplayoffpush",
+"t": "2026-12-05 06:38",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Myles Garrett’s latest injury threatens to derail Rams’ playoff push",
+"url": "https://sports.yahoo.com/nfl/articles/myles-garrett-latest-injury-threatens-223800311.html"
+},
+{
+"id": "YAHOO-ramsaredowntobeinga1wroffense",
+"t": "2026-12-05 06:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams are down to being a 1-WR offense",
+"url": "https://sports.yahoo.com/nfl/articles/rams-down-being-1-wr-223000176.html"
+},
+{
+"id": "ROTO-tankdelllateadditiontoinjuryreport",
+"t": "2026-12-05 06:28",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Tank Dell: Late addition to injury report",
+"url": "https://www.rotowire.com/football/player/tank-dell-16935",
+"blurb": "Dell (shoulder) was added to Houston's injury report Friday, as he's listed as questionable for Sunday's game at Pittsburgh after logging a limited practice.",
+"status": "doubt"
+},
+{
+"id": "YAHOO-49erscouldmatchmarkthatwaslastreachednearly15yearsago",
+"t": "2026-12-05 06:27",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "49ers could match mark that was last reached nearly 15 years ago",
+"url": "https://sports.yahoo.com/nfl/articles/49ers-could-match-mark-last-222737597.html"
+},
+{
+"id": "ROTO-davidmontgomeryclearedforsundaynight",
+"t": "2026-12-05 06:25",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "David Montgomery: Cleared for Sunday night",
+"url": "https://www.rotowire.com/football/player/david-montgomery-13556",
+"blurb": "Montgomery (foot) was a full participant at Friday's practice and does not have an injury designation for Sunday's game against the Steelers.",
+"status": "in"
+},
+{
+"id": "YAHOO-nygiantsrostermovesnewlysignedreturnmantopracticesquadir",
+"t": "2026-12-05 06:23",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NY Giants roster moves: Newly-signed return man to practice squad IR",
+"url": "https://sports.yahoo.com/nfl/articles/ny-giants-roster-moves-newly-222300877.html"
+},
+{
+"id": "ROTO-devinsingletaryheadedforbigworkload",
+"t": "2026-12-05 06:22",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Devin Singletary: Headed for big workload",
+"url": "https://www.rotowire.com/football/player/devin-singletary-13449",
+"blurb": "Singletary figures to handle a large workload Sunday against the 49ers, after Cam Skattebo (calf) was ruled out and Tyrone Tracy (hamstring) was listed as doubtful, ESPN.com's Jordan Raanan reports.",
+"status": "out"
+},
+{
+"id": "ROTO-cadecunninghamruledoutforsaturday",
+"t": "2026-12-05 06:19",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Cade Cunningham: Ruled out for Saturday",
+"url": "https://www.rotowire.com/basketball/player/cade-cunningham-5336",
+"blurb": "Cunningham (knee) won't play Saturday against the Celtics.",
+"status": "out"
+},
+{
+"id": "YAHOO-clevelandbrownsvscincinnatibengalsweek13needtoknow",
+"t": "2026-12-05 06:17",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cleveland Browns vs. Cincinnati Bengals: Week 13 Need to Know",
+"url": "https://sports.yahoo.com/nfl/articles/cleveland-browns-vs-cincinnati-bengals-221719541.html"
+},
+{
+"id": "YAHOO-ramsmylesgarretthashamstringstrainisconsideredweektoweek",
+"t": "2026-12-05 06:16",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams' Myles Garrett has hamstring strain, is considered week to week",
+"url": "https://sports.yahoo.com/nfl/articles/rams-myles-garrett-hamstring-strain-221628416.html"
+},
+{
+"id": "YAHOO-ramsdodgeinjurycrisiswithsurprisingturnofeventsformatthewstafford",
+"t": "2026-12-05 06:15",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams dodge injury crisis with surprising turn of events for Matthew Stafford",
+"url": "https://sports.yahoo.com/nfl/articles/rams-dodge-injury-crisis-surprising-221509697.html"
+},
+{
+"id": "ROTO-romeodoubsquestionablefollowingfullpracticefriday",
+"t": "2026-12-05 06:13",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Romeo Doubs: Questionable following full practice Friday",
+"url": "https://www.rotowire.com/football/player/romeo-doubs-16027",
+"blurb": "Doubs (shoulder), who is listed as questionable for Sunday's game against the Bills, per Evan Lazar of the Patriots' official site, upgraded to full practice participation Friday.",
+"status": "doubt"
+},
+{
+"id": "YAHOO-lakersstartersinjurystatusforthundergamegetsclarityfromjjredick",
+"t": "2026-12-05 06:05",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Lakers starter’s injury status for Thunder game gets clarity from JJ Redick",
+"url": "https://sports.yahoo.com/nba/articles/lakers-starter-injury-status-thunder-220552902.html"
+},
+{
+"id": "YAHOO-jamescookreturnstopracticefridaysettoplaysunday",
+"t": "2026-12-05 06:03",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "James Cook returns to practice Friday, set to play Sunday",
+"url": "https://sports.yahoo.com/nfl/articles/james-cook-returns-practice-friday-220337351.html"
+},
+{
+"id": "ROTO-chrisrodriguezsetforleadroleagain",
+"t": "2026-12-05 06:02",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Chris Rodriguez: Set for lead role again",
+"url": "https://www.rotowire.com/football/player/chris-rodriguez-16933",
+"blurb": "Rodriguez is in line for another start with Bhayshul Tuten (ankle) ruled out for Sunday's game at Chicago.",
+"status": "out"
+},
+{
+"id": "YAHOO-panthersinjuryreporttransactionsweek13",
+"t": "2026-12-05 06:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Panthers Injury Report & Transactions – Week 13",
+"url": "https://sports.yahoo.com/nfl/articles/panthers-injury-report-transactions-week-220000427.html"
+},
+{
+"id": "ESPN-redzonekingshowthe49ersareonarecordpacefortdsfgsinsidethe20yardline",
+"t": "2026-12-05 05:58",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Red zone kings? How the 49ers are on a record pace for TDs, FGs inside the 20-yard line",
+"url": "https://www.espn.com/nfl/story/_/id/50677030/san-francisco-49ers-red-zone-offense-shanahan-purdy-kittle"
+},
+{
+"id": "ROTO-rjharveypracticesfullyagainquestionableforsunday",
+"t": "2026-12-05 05:56",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "RJ Harvey: Practices fully again, questionable for Sunday",
+"url": "https://www.rotowire.com/football/player/rj-harvey-18522",
+"blurb": "Harvey (knee), who was a full participant in Friday's practice, is listed as questionable for Sunday's game against the Dolphins.",
+"status": "doubt"
+},
+{
+"id": "ROTO-matthewstaffordavoidsshouldertesting",
+"t": "2026-12-05 05:45",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Matthew Stafford: Avoids shoulder testing",
+"url": "https://www.rotowire.com/football/player/matthew-stafford-5971",
+"blurb": "Stafford (shoulder) did not undergo any tests or evaluations on his shoulder after Thursday's loss to the Chiefs, Sarah Barshop of ESPN reports.",
+"status": ""
+},
+{
+"id": "YAHOO-eaglescardinalsfinalinjuryreportdevontasmithquestionable",
+"t": "2026-12-05 05:45",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Eagles-Cardinals Final Injury Report: DeVonta Smith questionable",
+"url": "https://sports.yahoo.com/nfl/articles/eagles-cardinals-final-injury-report-214526246.html"
+},
+{
+"id": "YAHOO-texansruleoutdedaniellehunterwrkayshonboutte",
+"t": "2026-12-05 05:45",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Texans rule out DE Danielle Hunter, WR Kayshon Boutte",
+"url": "https://sports.yahoo.com/nfl/articles/texans-rule-danielle-hunter-wr-214502371.html"
+},
+{
+"id": "YAHOO-10packersarequestionableforweek13gameagainstsaints",
+"t": "2026-12-05 05:39",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "10 Packers are questionable for Week 13 game against Saints",
+"url": "https://sports.yahoo.com/nfl/articles/10-packers-questionable-week-13-213927968.html"
+},
+{
+"id": "YAHOO-49ersruleoutstudreceiveranotherquestionableforgiantsgame",
+"t": "2026-12-05 05:38",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "49ers rule out stud receiver, another questionable for Giants game",
+"url": "https://sports.yahoo.com/nfl/articles/49ers-face-questions-receiver-ahead-213839466.html"
+},
+{
+"id": "ROTO-jakobimeyersclearedtoplaysunday",
+"t": "2026-12-05 05:36",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Jakobi Meyers: Cleared to play Sunday",
+"url": "https://www.rotowire.com/football/player/jakobi-meyers-13517",
+"blurb": "Meyers (ankle) doesn't carry an injury designation for Sunday's game against the Bears after practicing fully Friday.",
+"status": "in"
+},
+{
+"id": "YAHOO-cowboysolbmalachilawrencehasfullparticipationfriday",
+"t": "2026-12-05 05:36",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cowboys OLB Malachi Lawrence has full participation Friday",
+"url": "https://sports.yahoo.com/nfl/articles/cowboys-olb-malachi-lawrence-full-213651379.html"
+},
+{
+"id": "YAHOO-oneofthenewlakersownersspottedatpracticewithjjredickrobpelinka",
+"t": "2026-12-05 05:34",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "One of the new Lakers owners spotted at practice with JJ Redick, Rob Pelinka",
+"url": "https://sports.yahoo.com/nba/articles/one-lakers-owners-spotted-practice-213428867.html"
+},
+{
+"id": "YAHOO-onesteelerscoachwasinabsolutehellduringaaronrodgersmikemccarthydrama",
+"t": "2026-12-05 05:33",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "One Steelers coach was in absolute hell during Aaron Rodgers-Mike McCarthy drama",
+"url": "https://sports.yahoo.com/nfl/articles/one-steelers-coach-absolute-hell-213334920.html"
+},
+{
+"id": "YAHOO-joshjacobschristianwatsonmatthewgoldenamong10questionablepackers",
+"t": "2026-12-05 05:31",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Josh Jacobs, Christian Watson, Matthew Golden among 10 questionable Packers",
+"url": "https://sports.yahoo.com/nfl/articles/josh-jacobs-christian-watson-matthew-213125950.html"
+},
+{
+"id": "YAHOO-mmbetsgameoftheweekloserleavestowninthenbacup",
+"t": "2026-12-05 05:30",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "MMBets Game of the Week: Loser leaves town in the NBA Cup",
+"url": "https://sports.yahoo.com/betting/articles/mmbets-game-week-loser-leaves-213000879.html"
+},
+{
+"id": "YAHOO-cowboysinjurieskavontaeturpindnpthursdayoutvsseattle",
+"t": "2026-12-05 05:28",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cowboys injuries: Kavontae Turpin DNP Thursday, out vs. Seattle",
+"url": "https://sports.yahoo.com/nfl/articles/cowboys-injuries-kavontae-turpin-dnp-212848099.html"
+},
+{
+"id": "YAHOO-seahawksveteranqboutforseasonafterelbowinjuryinsiderssay",
+"t": "2026-12-05 05:24",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Seahawks veteran QB out for season after elbow injury, insiders say",
+"url": "https://sports.yahoo.com/nfl/articles/seahawks-veteran-qb-season-elbow-212446183.html"
+},
+{
+"id": "YAHOO-brockpurdygetsgoodnewsaheadofpivotalgiantsgame",
+"t": "2026-12-05 05:23",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Brock Purdy gets good news ahead of pivotal Giants game",
+"url": "https://sports.yahoo.com/nfl/articles/brock-purdy-gets-good-news-212330605.html"
+},
+{
+"id": "ROTO-camskattebowontplaysunday",
+"t": "2026-12-05 05:22",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Cam Skattebo: Won't play Sunday",
+"url": "https://www.rotowire.com/football/player/cam-skattebo-18514",
+"blurb": "Skattebo (calf) has been ruled out for Sunday's game against the 49ers, Dan Salomone of the Giants' official site reports.",
+"status": "out"
+},
+{
+"id": "ROTO-brentonstrangeruledoutforweek13",
+"t": "2026-12-05 05:20",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Brenton Strange: Ruled out for Week 13",
+"url": "https://www.rotowire.com/football/player/brenton-strange-17017",
+"blurb": "Strange (concussion) has been ruled out for Sunday's game against the Bears, SI.com's John Shipley reports.",
+"status": "out"
+},
+{
+"id": "YAHOO-sophiecunninghamturnsheadswithsimpletakeonlukadoncicsgame",
+"t": "2026-12-05 05:20",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Sophie Cunningham turns heads with ‘simple’ take on Luka Doncic’s game",
+"url": "https://sports.yahoo.com/wnba/articles/sophie-cunningham-turns-heads-simple-212010327.html"
+},
+{
+"id": "YAHOO-brockpurdytostartatqbforthe49ers",
+"t": "2026-12-05 05:19",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Brock Purdy to start at QB for the 49ers",
+"url": "https://sports.yahoo.com/nfl/articles/brock-purdy-start-qb-49ers-211928047.html"
+},
+{
+"id": "YAHOO-thecreditsplanestrainsandautomobiles",
+"t": "2026-12-05 05:19",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "The Credits: Planes, Trains and Automobiles",
+"url": "https://sports.yahoo.com/nba/articles/credits-planes-trains-automobiles-211908895.html"
+},
+{
+"id": "ROTO-devontasmithquestionableforsunday",
+"t": "2026-12-05 05:16",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "DeVonta Smith: Questionable for Sunday",
+"url": "https://www.rotowire.com/football/player/devonta-smith-15406",
+"blurb": "Smith (glute/elbow) is listed as questionable for Sunday's contest at Arizona.",
+"status": "doubt"
+},
+{
+"id": "YAHOO-jaguarsruleoutbhayshultutenparkerwashington",
+"t": "2026-12-05 05:16",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jaguars rule out Bhayshul Tuten, Parker Washington",
+"url": "https://sports.yahoo.com/nfl/articles/jaguars-rule-bhayshul-tuten-parker-211657675.html"
+},
+{
+"id": "ROTO-parkerwashingtonruledoutforweek13",
+"t": "2026-12-05 05:15",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Parker Washington: Ruled out for Week 13",
+"url": "https://www.rotowire.com/football/player/parker-washington-16690",
+"blurb": "Washington (shoulder) has been ruled out for Sunday's game against the Bears, SI.com's John Shipley reports.",
+"status": "out"
+},
+{
+"id": "ROTO-deebosamuelruledoutforsundaysgame",
+"t": "2026-12-05 05:12",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Deebo Samuel: Ruled out for Sunday's game",
+"url": "https://www.rotowire.com/football/player/deebo-samuel-13429",
+"blurb": "Samuel (shoulder) has been ruled out for Sunday's game against the Giants, Adam Schefter of ESPN reports.",
+"status": "out"
+},
+{
+"id": "YAHOO-commandersvstitansfridayinjuryreportlukemccaffreyamongfourruledout",
+"t": "2026-12-05 05:07",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Commanders vs. Titans Friday injury report: Luke McCaffrey among four ruled out",
+"url": "https://sports.yahoo.com/nfl/articles/commanders-vs-titans-friday-injury-183536948.html"
+},
+{
+"id": "YAHOO-qbcoachaaronrodgerswantedtoreplacemikemccarthydisappointedbysplit",
+"t": "2026-12-05 05:06",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "QB coach Aaron Rodgers wanted to replace Mike McCarthy 'disappointed' by split",
+"url": "https://sports.yahoo.com/nfl/articles/qb-coach-aaron-rodgers-wanted-210601916.html"
+},
+{
+"id": "YAHOO-chargersinjuryreportjustinherbertquestionablevsbuccaneers",
+"t": "2026-12-05 05:04",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Chargers Injury Report: Justin Herbert questionable vs. Buccaneers",
+"url": "https://sports.yahoo.com/nfl/articles/chargers-injury-report-justin-herbert-210420214.html"
+},
+{
+"id": "YAHOO-eagleswrdevontasmithisquestionable",
+"t": "2026-12-05 05:04",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Eagles WR DeVonta Smith is questionable",
+"url": "https://sports.yahoo.com/nfl/articles/eagles-wr-devonta-smith-questionable-210406356.html"
+},
+{
+"id": "YAHOO-buffalobillslisttwoasquestionableforweek13atpatriots",
+"t": "2026-12-05 05:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Buffalo Bills list two as questionable for Week 13 at Patriots",
+"url": "https://sports.yahoo.com/nfl/articles/buffalo-bills-list-two-questionable-210022082.html"
+},
+{
+"id": "YAHOO-becarefulwhatyouwishedforthejetsfinallyhaveaqbnowtheyneedadefense",
+"t": "2026-12-05 05:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Be Careful What You Wished For: The Jets Finally Have a QB. Now They Need a Defense.",
+"url": "https://sports.yahoo.com/nfl/articles/careful-wished-jets-finally-qb-210000407.html"
+},
+{
+"id": "YAHOO-jaguarsatbears3propstoplay",
+"t": "2026-12-05 05:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jaguars at Bears: 3 Props to Play",
+"url": "https://sports.yahoo.com/betting/articles/jaguars-bears-3-props-play-210000830.html"
+},
+{
+"id": "YAHOO-thejetsfinallygottheirquarterbacknowtheycantstoptherun",
+"t": "2026-12-05 05:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "The Jets Finally Got Their Quarterback. Now They Can’t Stop the Run.",
+"url": "https://sports.yahoo.com/nfl/articles/careful-wished-jets-finally-qb-210000407.html"
+},
+{
+"id": "YAHOO-phoenixsbiggestproblemisntsittingonthebench",
+"t": "2026-12-05 05:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Phoenix’s biggest problem isn’t sitting on the bench",
+"url": "https://sports.yahoo.com/nba/articles/phoenix-biggest-problem-isn-t-210000705.html"
+},
+{
+"id": "YAHOO-raidersbrownsaveraged20485milliononsundaynight",
+"t": "2026-12-05 04:58",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Raiders-Browns averaged 20.485 million on Sunday night",
+"url": "https://sports.yahoo.com/nfl/articles/raiders-browns-averaged-20-485-205837376.html"
+},
+{
+"id": "ROTO-fredvanvleetgoodtogoforsunday",
+"t": "2026-12-05 04:57",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Fred VanVleet: Good to go for Sunday",
+"url": "https://www.rotowire.com/basketball/player/fred-vanvleet-3935",
+"blurb": "VanVleet (rest) is available for Sunday's game against the Suns, per Varun Shankar of the Houston Chronicle.",
+"status": "in"
+},
+{
+"id": "YAHOO-eventssurroundingjalenhurtsbloodclotdiagnosistobereviewedbyindependent",
+"t": "2026-12-05 04:56",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Events surrounding Jalen Hurts blood clot diagnosis to be reviewed by independent investigators",
+"url": "https://sports.yahoo.com/nfl/articles/events-surrounding-jalen-hurts-blood-205620958.html"
+},
+{
+"id": "YAHOO-saintsofficiallyruleouttylershoughspencerrattlerwillstart",
+"t": "2026-12-05 04:50",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Saints officially rule out Tyler Shough; Spencer Rattler will start",
+"url": "https://sports.yahoo.com/nfl/articles/saints-officially-rule-tyler-shough-205049551.html"
+},
+{
+"id": "ESPN-thisishisteamwhyateamofchampionsandmvpsdeferstotyresemaxey",
+"t": "2026-12-05 04:49",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "'This is his team': Why a team of champions and MVPs defers to Tyrese Maxey",
+"url": "https://www.espn.com/nba/story/_/id/50666436/philadelphia-76ers-team-mvp-tyrese-maxey"
+},
+{
+"id": "YAHOO-joelembiidijustdidntwanttobearoundbasketballduetohealthissuesinpastyea",
+"t": "2026-12-05 04:48",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Joel Embiid: 'I just didn't want to be around basketball' due to health issues in past years",
+"url": "https://sports.yahoo.com/nba/articles/joel-embiid-just-didnt-want-204836304.html"
+},
+{
+"id": "YAHOO-chargersbuccaneersgamepreviewwilljustinherbertsreturnmakeadifference",
+"t": "2026-12-05 04:44",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Chargers-Buccaneers Game Preview: Will Justin Herbert’s return make a difference?",
+"url": "https://sports.yahoo.com/nfl/articles/chargers-buccaneers-game-preview-justin-204439946.html"
+},
+{
+"id": "ROTO-kawhileonardrampingupatpractice",
+"t": "2026-12-05 04:43",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Kawhi Leonard: Ramping up at practice",
+"url": "https://www.rotowire.com/basketball/player/kawhi-leonard-3195",
+"blurb": "Leonard (knee) is expected to return in the coming weeks, per Shams Charania of ESPN.",
+"status": "in"
+},
+{
+"id": "ESPN-bearsruleouttelovelandsayrtwrightcbgordonquestionable",
+"t": "2026-12-05 04:43",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Bears rule out TE Loveland, say RT Wright, CB Gordon questionable",
+"url": "https://www.espn.com/nfl/story/_/id/50686323/bears-te-loveland-rt-wright-cb-gordon-questionable"
+},
+{
+"id": "ESPN-nflpanfllaunchreviewofeventssurroundinghurtsbloodclotsdiagnosis",
+"t": "2026-12-05 04:43",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "NFLPA, NFL launch review of events surrounding Hurts' blood clots diagnosis",
+"url": "https://www.espn.com/nfl/story/_/id/50685354/nflpa-nfl-launch-review-jalen-hurts-medical-diagnosis"
+},
+{
+"id": "ESPN-tuckerhits3fgsindebutvsramssayshehopestowinoverchiefsfans",
+"t": "2026-12-05 04:43",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Tucker hits 3 FGs in debut vs. Rams, says he hopes to win over Chiefs fans",
+"url": "https://www.espn.com/nfl/story/_/id/50682463/justin-tucker-debuts-3-fgs-hopes-win-chiefs-fans"
+},
+{
+"id": "ESPN-ramsgarretttweaksbothhamstringsinlosssayshellbefine",
+"t": "2026-12-05 04:43",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Rams' Garrett tweaks both hamstrings in loss, says he'll be fine",
+"url": "https://www.espn.com/nfl/story/_/id/50682233/rams-myles-garrett-matthew-stafford-not-sweating-injuries"
+},
+{
+"id": "YAHOO-brianbranchisiahpachecoamonglionsquestionableforweek13",
+"t": "2026-12-05 04:42",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Brian Branch, Isiah Pacheco among Lions questionable for Week 13",
+"url": "https://sports.yahoo.com/nfl/articles/brian-branch-isiah-pacheco-among-204247555.html"
+},
+{
+"id": "YAHOO-chargershopeimprovingdespiteconstantlosing",
+"t": "2026-12-05 04:38",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Chargers hope improving despite constant losing",
+"url": "https://sports.yahoo.com/nfl/articles/chargers-hope-improving-despite-constant-203816042.html"
+},
+{
+"id": "YAHOO-7giantscontributingmorethancouldhavebeenexpectedthisseason",
+"t": "2026-12-05 04:36",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "7 Giants contributing more than could have been expected this season",
+"url": "https://sports.yahoo.com/nfl/articles/7-giants-contributing-more-could-203617870.html"
+},
+{
+"id": "YAHOO-lionsfalconsweek13injurydesignationsmalcolmrodriguezout5questionable",
+"t": "2026-12-05 04:35",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Lions, Falcons Week 13 injury designations: Malcolm Rodriguez OUT, 5 Questionable",
+"url": "https://sports.yahoo.com/nfl/articles/lions-falcons-week-13-injury-203510092.html"
+},
+{
+"id": "YAHOO-lionsfalconsinjuryreportrodriguezout5questionable",
+"t": "2026-12-05 04:35",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Lions, Falcons injury report: Rodriguez OUT, 5 questionable",
+"url": "https://sports.yahoo.com/nfl/articles/lions-falcons-week-13-injury-203510092.html"
+},
+{
+"id": "YAHOO-49ersgiantstheresplentyofplayoffhistorybetweentheseoldrivals",
+"t": "2026-12-05 04:31",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "49ers-Giants: There’s plenty of playoff history between these old rivals",
+"url": "https://sports.yahoo.com/nfl/articles/49ers-giants-plenty-playoff-history-203143263.html"
+},
+{
+"id": "YAHOO-alexhighsmithreturningtolineupforsteelersvstexans",
+"t": "2026-12-05 04:28",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Alex Highsmith returning to lineup for Steelers vs. Texans",
+"url": "https://sports.yahoo.com/nfl/articles/alex-highsmith-returning-lineup-steelers-202814020.html"
+},
+{
+"id": "ROTO-kcconcepcionclearedtoplaysunday",
+"t": "2026-12-05 04:20",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "KC Concepcion: Cleared to play Sunday",
+"url": "https://www.rotowire.com/football/player/kc-concepcion-19242",
+"blurb": "Concepcion (hamstring) doesn't carry an injury designation for Sunday's game against the Bengals, Charlie Goldsmith of Charlie's Chalkboard reports.",
+"status": "in"
+},
+{
+"id": "ROTO-dkmetcalfclearedforsunday",
+"t": "2026-12-05 04:15",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "DK Metcalf: Cleared for Sunday",
+"url": "https://www.rotowire.com/football/player/dk-metcalf-13424",
+"blurb": "Metcalf (groin) does not have an injury designation for Sunday's game against the Texans.",
+"status": "in"
+},
+{
+"id": "YAHOO-fantasybasketballweekendstreamersisaiahjoedominickbarlowworthstreaming",
+"t": "2026-12-05 04:14",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Fantasy Basketball Weekend Streamers: Isaiah Joe, Dominick Barlow worth streaming during NBA Cup",
+"url": "https://sports.yahoo.com/fantasy/articles/fantasy-basketball-weekend-streamers-isaiah-201428755.html"
+},
+{
+"id": "ROTO-teehigginsfullpracticedeemedquestionable",
+"t": "2026-12-05 04:10",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Tee Higgins: Full practice, deemed questionable",
+"url": "https://www.rotowire.com/football/player/tee-higgins-14506",
+"blurb": "Higgins (hamstring) is listed as questionable for Sunday's game against the Browns after upgrading to full practice participation Friday.",
+"status": "doubt"
+},
+{
+"id": "YAHOO-wadesuspensionpartofsecdealtoavertlsusexpulsionafterplayereligibilityd",
+"t": "2026-12-05 04:08",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Wade suspension part of SEC deal to avert LSU’s expulsion after player eligibility dispute",
+"url": "https://sports.yahoo.com/mens-college-basketball/articles/wade-suspension-part-sec-deal-200817643.html"
+},
+{
+"id": "YAHOO-patriotsvsbillsfridayinjuryreportromeodoubschristianellissquestionable",
+"t": "2026-12-05 04:07",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Patriots vs. Bills Friday injury report: Romeo Doubs, Christian Elliss questionable after three ruled out",
+"url": "https://sports.yahoo.com/nfl/articles/patriots-vs-bills-friday-injury-191837030.html"
+},
+{
+"id": "ROTO-joeburrowquestionableforsundaysgame",
+"t": "2026-12-05 04:06",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Joe Burrow: Questionable for Sunday's game",
+"url": "https://www.rotowire.com/football/player/joe-burrow-14442",
+"blurb": "Burrow (ankle) is listed as questionable for Sunday's game against the Browns.",
+"status": "doubt"
+},
+{
+"id": "YAHOO-drewlocksseasonandseahawkscareerisover",
+"t": "2026-12-05 04:03",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Drew Lock’s season (and Seahawks career?) is over",
+"url": "https://sports.yahoo.com/nfl/articles/drew-lock-season-seahawks-career-200314566.html"
+},
+{
+"id": "YAHOO-danquinnbrandonaiyukdyamibrownhadgoodweekofpractice",
+"t": "2026-12-05 04:02",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Dan Quinn: Brandon Aiyuk, Dyami Brown had good week of practice",
+"url": "https://sports.yahoo.com/nfl/articles/dan-quinn-brandon-aiyuk-dyami-200232762.html"
+},
+{
+"id": "YAHOO-examiningaweirdmavericksseasonearlymvpcheckindallaswingsoffseasonoutlo",
+"t": "2026-12-05 04:01",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Examining a weird Mavericks season, Early MVP Check-in + Dallas Wings Offseason Outlook",
+"url": "https://sports.yahoo.com/nba/article/examining-a-weird-mavericks-season-early-mvp-check-in--dallas-wings-offseason-outlook-200158622.html"
+},
+{
+"id": "YAHOO-bearsvsjaguarsinjuryreportkylergordondarnellwrightquestionable",
+"t": "2026-12-05 04:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bears vs Jaguars Injury Report: Kyler Gordon & Darnell Wright Questionable",
+"url": "https://sports.yahoo.com/nfl/articles/bears-vs-jaguars-injury-report-200000783.html"
+},
+{
+"id": "YAHOO-maliknaberscamskattebosettingoffgiantsinjuryalarmbellsatpractice",
+"t": "2026-12-05 04:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Malik Nabers, Cam Skattebo setting off Giants’ injury alarm bells at practice",
+"url": "https://sports.yahoo.com/nfl/articles/malik-nabers-cam-skattebo-setting-200006535.html"
+},
+{
+"id": "YAHOO-camskattebooutforgiantshuge49ersmatchupwithmaliknabersabdulcarterindou",
+"t": "2026-12-05 04:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cam Skattebo out for Giants’ huge 49ers matchup with Malik Nabers, Abdul Carter in doubt",
+"url": "https://sports.yahoo.com/nfl/articles/malik-nabers-cam-skattebo-setting-200006535.html"
+},
+{
+"id": "ROTO-mikeevansbackatpracticefriday",
+"t": "2026-12-05 03:59",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Mike Evans: Back at practice Friday",
+"url": "https://www.rotowire.com/football/player/mike-evans-9253",
+"blurb": "Evans (Achilles) practiced Friday, Cam Inman of The San Jose Mercury News reports.",
+"status": ""
+},
+{
+"id": "YAHOO-michaelpittmannothingreallydifferentbetweenmasonrudolphandaaronrodgers",
+"t": "2026-12-05 03:54",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Michael Pittman: Nothing really different between Mason Rudolph and Aaron Rodgers",
+"url": "https://sports.yahoo.com/nfl/articles/michael-pittman-nothing-really-different-195457594.html"
+},
+{
+"id": "YAHOO-tretuckerericstokes6lasvegasraiderswhoneedtostepupafterbyeweektomakepl",
+"t": "2026-12-05 03:48",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Tre Tucker, Eric Stokes, 6 Las Vegas Raiders who need to step up after bye week to make playoff push",
+"url": "https://sports.yahoo.com/nfl/articles/tre-tucker-eric-stokes-6-194800534.html"
+},
+{
+"id": "YAHOO-cooperflaggputupaninsanestatlineforthesecondtimethisseason",
+"t": "2026-12-05 03:47",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cooper Flagg put up an insane stat line for the second time this season",
+"url": "https://sports.yahoo.com/nba/articles/cooper-flagg-put-insane-stat-194751815.html"
+},
+{
+"id": "PFF-week13databackednflbetwhythelionsaresetuptosucceedontheroadagainstthef",
+"t": "2026-12-05 03:41",
+"sport": "NFL",
+"src": "PFF",
+"kind": "news",
+"title": "Week 13 data-backed NFL bet: Why the Lions are set up to succeed on the road against the Falcons",
+"url": "https://www.pff.com/news/week-13-data-backed-nfl-bet-why-the-lions-are-set-up-to-succeed-on-the-road-against-the-falcons/"
+},
+{
+"id": "YAHOO-drakepowelljoshuajeffersoncontributeaslongislandgetrevengevscapitalcit",
+"t": "2026-12-05 03:40",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Drake Powell, Joshua Jefferson contribute as Long Island get Revenge vs Capital City",
+"url": "https://sports.yahoo.com/nba/articles/drake-powell-joshua-jefferson-contribute-194041648.html"
+},
+{
+"id": "YAHOO-cowboystejakefergusontalksmycausemycleatsandtvandmovierecommendations",
+"t": "2026-12-05 03:39",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cowboys TE Jake Ferguson talks My Cause My Cleats, and TV and movie recommendations",
+"url": "https://sports.yahoo.com/nfl/articles/cowboys-te-jake-ferguson-talks-193931284.html"
+},
+{
+"id": "YAHOO-seahawksqbdrewlocktoreportedlyundergoseasonendingelbowsurgery",
+"t": "2026-12-05 03:38",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Seahawks QB Drew Lock to reportedly undergo season-ending elbow surgery",
+"url": "https://sports.yahoo.com/nfl/article/seahawks-qb-drew-lock-to-reportedly-undergo-season-ending-elbow-surgery-193817989.html"
+},
+{
+"id": "YAHOO-justinherbertlistedasquestionabletoplayforchargersvsbuccaneers",
+"t": "2026-12-05 03:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Justin Herbert listed as questionable to play for Chargers vs. Buccaneers",
+"url": "https://sports.yahoo.com/nfl/articles/justin-herbert-listed-questionable-play-193008616.html"
+},
+{
+"id": "YAHOO-nflpredictionslookingforacomfortablepackerswinoversaints",
+"t": "2026-12-05 03:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL predictions: Looking for a comfortable Packers win over Saints",
+"url": "https://sports.yahoo.com/betting/articles/nfl-predictions-looking-comfortable-packers-193000938.html"
+},
+{
+"id": "YAHOO-3manfastbreaksurvivingandthriving",
+"t": "2026-12-05 03:30",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "3-man Fastbreak: Surviving and thriving",
+"url": "https://sports.yahoo.com/nba/articles/3-man-fastbreak-surviving-thriving-193000136.html"
+},
+{
+"id": "YAHOO-ramshopeforplayoffsareover3timeprobowlsafetydropstruthbombwithstrongre",
+"t": "2026-12-05 03:28",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams hope for ‘playoffs are over:’ 3-time Pro Bowl safety drops truth bomb with strong reasoning",
+"url": "https://sports.yahoo.com/nfl/articles/rams-hope-playoffs-over-3-192815724.html"
+},
+{
+"id": "YAHOO-michaelpenixjrisofficiallyquestionableforfalconsvslionsinweek13",
+"t": "2026-12-05 03:25",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Michael Penix Jr. is officially questionable for Falcons vs. Lions in Week 13",
+"url": "https://sports.yahoo.com/nfl/articles/michael-penix-jr-officially-questionable-192532629.html"
+},
+{
+"id": "PFF-nflweek13matchupstotargetforbetting",
+"t": "2026-12-05 03:23",
+"sport": "NFL",
+"src": "PFF",
+"kind": "news",
+"title": "NFL Week 13: Matchups to target for betting",
+"url": "https://www.pff.com/news/nfl-week-13-matchups-to-target-for-betting/"
+},
+{
+"id": "ESPN-doncicmakesnbahistorywith45pointtripledoubleaslakersrallytowin",
+"t": "2026-12-05 03:23",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Doncic makes NBA history with 45-point triple-double as Lakers rally to win",
+"url": "https://www.espn.com/nba/story/_/id/50672733/luka-doncic-45-point-triple-double-fuels-lakers-comeback-win"
+},
+{
+"id": "ESPN-maxeyusesdustupwithnuggetsgordontojumpstartblowoutwin",
+"t": "2026-12-05 03:23",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Maxey uses dustup with Nuggets' Gordon to jumpstart blowout win",
+"url": "https://www.espn.com/nba/story/_/id/50672256/maxey-uses-dust-nuggets-gordon-key-blowout-win"
+},
+{
+"id": "ESPN-raptorsrajakovicfined25kforpostgamerantoverofficiating",
+"t": "2026-12-05 03:23",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Raptors' Rajakovic fined $25K for postgame rant over officiating",
+"url": "https://www.espn.com/nba/story/_/id/50668693/raptors-rajakovic-fined-25k-rant-officiating"
+},
+{
+"id": "ROTO-jordanaddisonquestionableforweek13",
+"t": "2026-12-05 03:16",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Jordan Addison: Questionable for Week 13",
+"url": "https://www.rotowire.com/football/player/jordan-addison-16895",
+"blurb": "Addison (thumb) is listed as questionable for Sunday's game against the Panthers.",
+"status": "doubt"
+},
+{
+"id": "YAHOO-michaelpittmanjrquicktopraiseqbmasonrudolph",
+"t": "2026-12-05 03:16",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Michael Pittman Jr. quick to praise QB Mason Rudolph",
+"url": "https://sports.yahoo.com/nfl/articles/michael-pittman-jr-quick-praise-191634168.html"
+},
+{
+"id": "ROTO-travisetiennereturnstopracticefriday",
+"t": "2026-12-05 03:12",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Travis Etienne: Returns to practice Friday",
+"url": "https://www.rotowire.com/football/player/travis-etienne-15385",
+"blurb": "Etienne (personal) participated in Friday's practice, Ross Jackson of WWL-TV reports.",
+"status": "in"
+},
+{
+"id": "PFF-nflweek13anytimetouchdownbets",
+"t": "2026-12-05 03:09",
+"sport": "NFL",
+"src": "PFF",
+"kind": "news",
+"title": "NFL Week 13: Anytime touchdown bets",
+"url": "https://www.pff.com/news/nfl-week-13-anytime-touchdown-bets/"
+},
+{
+"id": "YAHOO-hasmylesgarretttradegradeturnedsour",
+"t": "2026-12-05 03:03",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Has Myles Garrett trade grade turned sour?",
+"url": "https://sports.yahoo.com/nfl/articles/myles-garrett-trade-grade-turned-190337337.html"
+},
+{
+"id": "YAHOO-troyaikmansnextmoveafterbombshellespnexitwillbecomplicated",
+"t": "2026-12-05 03:03",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Troy Aikman’s next move after bombshell ESPN exit will be complicated",
+"url": "https://sports.yahoo.com/nfl/articles/troy-aikman-next-move-bombshell-190320355.html"
+},
+{
+"id": "YAHOO-betrpromocodeyahoobonusupto200backinbonusafree10pickforspursvsmaverick",
+"t": "2026-12-05 03:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Betr Promo Code YAHOOBONUS: Up to $200 Back in Bonus + a Free $10 Pick for Spurs vs. Mavericks",
+"url": "https://sports.yahoo.com/betting/promos/article/betr-promo-code-yahoobonus-up-to-200-back-in-bonus--a-free-10-pick-for-spurs-vs-mavericks-190000166.html"
+},
+{
+"id": "YAHOO-nflweek13bettingadviceeaglescardinalspickandprops",
+"t": "2026-12-05 03:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL Week 13 betting advice: Eagles-Cardinals pick and props",
+"url": "https://sports.yahoo.com/betting/articles/nfl-week-13-betting-advice-190015956.html"
+},
+{
+"id": "YAHOO-cowboysatseahawksmatchupstowatchinweek13",
+"t": "2026-12-05 03:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cowboys at Seahawks: Matchups to watch in Week 13",
+"url": "https://sports.yahoo.com/nfl/articles/cowboys-seahawks-matchups-watch-week-190000346.html"
+},
+{
+"id": "YAHOO-chiefsweek13snapcountanalysisjoshdownssnapsdialedup",
+"t": "2026-12-05 03:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Chiefs Week 13 snap count analysis: Josh Downs’ snaps dialed up",
+"url": "https://sports.yahoo.com/nfl/articles/chiefs-week-13-snap-count-190000095.html"
+},
+{
+"id": "ROTO-andydaltonchancetostartinweek13",
+"t": "2026-12-05 02:55",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Andy Dalton: Chance to start in Week 13",
+"url": "https://www.rotowire.com/football/player/andy-dalton-7355",
+"blurb": "Head coach Kevin Stefanski said Friday that Dalton will start Sunday's game versus the Lions if Michael Penix (back) can't play, Marc Raimondi of ESPN.com reports.",
+"status": "in"
+},
+{
+"id": "YAHOO-formernflallprocbweighsinoncoltscbsaucegardnerscontinued2026struggles",
+"t": "2026-12-05 02:47",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Former NFL All-Pro CB weighs in on Colts CB Sauce Gardner’s continued 2026 struggles",
+"url": "https://sports.yahoo.com/nfl/articles/former-nfl-pro-cb-weighs-184743606.html"
+},
+{
+"id": "YAHOO-thelakersaremoremultidimensionalthanwethought",
+"t": "2026-12-05 02:47",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "The Lakers are more multidimensional than we thought",
+"url": "https://sports.yahoo.com/nba/articles/lakers-more-multidimensional-thought-184758901.html"
+},
+{
+"id": "YAHOO-eaglesopposingplayertostopweek13edition",
+"t": "2026-12-05 02:46",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Eagles opposing player to stop, Week 13 edition",
+"url": "https://sports.yahoo.com/nfl/articles/eagles-opposing-player-stop-week-184642807.html"
+},
+{
+"id": "YAHOO-breakingdownanthonyrichardsonsfirststartof2026vsnewyorkgiants",
+"t": "2026-12-05 02:45",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Breaking Down Anthony Richardson’s First Start of 2026 vs. New York Giants",
+"url": "https://sports.yahoo.com/nfl/articles/breaking-down-anthony-richardson-first-184501866.html"
+},
+{
+"id": "ROTO-michaelpenixquestionableduetobackinjury",
+"t": "2026-12-05 02:44",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Michael Penix: Questionable due to back injury",
+"url": "https://www.rotowire.com/football/player/michael-penix-17700",
+"blurb": "Head coach Kevin Stefanski said Friday that Penix is questionable for Sunday's game against the Lions due to a back injury, Marc Raimondi of ESPN.com reports.",
+"status": "doubt"
+},
+{
+"id": "YAHOO-jalenbrunsononknicks1210startwehaventbeentheteamweknowwecouldbe",
+"t": "2026-12-05 02:42",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jalen Brunson on Knicks 12-10 start: 'We haven't been the team we know we could be'",
+"url": "https://sports.yahoo.com/nba/articles/jalen-brunson-knicks-12-10-184210055.html"
+},
+{
+"id": "YAHOO-brownslistdenzelbostonharoldfanninasquestionabletofacebengals",
+"t": "2026-12-05 02:39",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Browns list Denzel Boston, Harold Fannin as questionable to face Bengals",
+"url": "https://sports.yahoo.com/nfl/articles/browns-list-denzel-boston-harold-183900849.html"
+},
+{
+"id": "ROTO-haroldfanninquestionableforsundaysgame",
+"t": "2026-12-05 02:36",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Harold Fannin: Questionable for Sunday's game",
+"url": "https://www.rotowire.com/football/player/harold-fannin-18472",
+"blurb": "Fannin (concussion) is listed as questionable for Sunday's contest against the Bengals, Kelsey Russo of The Athletic reports.",
+"status": "doubt"
+},
+{
+"id": "YAHOO-whatsnextforbroncoscbjahdaebarron",
+"t": "2026-12-05 02:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "What’s next for Broncos CB Jahdae Barron?",
+"url": "https://sports.yahoo.com/nfl/articles/next-broncos-cb-jahdae-barron-183005748.html"
+},
+{
+"id": "YAHOO-jaguarsatbearsqahowsimilararethejaguarsandbears",
+"t": "2026-12-05 02:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jaguars at Bears Q&A: How similar are the Jaguars and Bears?",
+"url": "https://sports.yahoo.com/nfl/articles/jaguars-bears-q-similar-jaguars-183000367.html"
+},
+{
+"id": "YAHOO-shouldjahmyrgibbsbeinthemvpconversation",
+"t": "2026-12-05 02:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Should Jahmyr Gibbs be in the MVP conversation?",
+"url": "https://sports.yahoo.com/nfl/articles/jahmyr-gibbs-mvp-conversation-183000092.html"
+},
+{
+"id": "YAHOO-beingforcedtoplayshedeursandersmightclearupbrownsbiggestissuewhoisthei",
+"t": "2026-12-05 02:29",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Being forced to play Shedeur Sanders might clear up Browns' biggest issue: Who is their 2027 QB?",
+"url": "https://sports.yahoo.com/nfl/article/being-forced-to-play-shedeur-sanders-might-clear-up-browns-biggest-issue-who-is-their-2027-qb-182934454.html"
+},
+{
+"id": "YAHOO-averagefourfactorindexpowerrankings20262027nbaseasonweek7",
+"t": "2026-12-05 02:24",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Average Four Factor Index Power Rankings: 2026-2027 NBA Season Week 7",
+"url": "https://sports.yahoo.com/nba/articles/average-four-factor-index-power-182414085.html"
+},
+{
+"id": "YAHOO-danquinnwelldecidesaturdayifbrandonaiyukwillplayvstitans",
+"t": "2026-12-05 02:22",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Dan Quinn: We'll decide Saturday if Brandon Aiyuk will play vs. Titans",
+"url": "https://sports.yahoo.com/nfl/articles/dan-quinn-well-decide-saturday-182211356.html"
+},
+{
+"id": "YAHOO-patriotsruleoutchristianbarmorecarltondavis",
+"t": "2026-12-05 02:21",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Patriots rule out Christian Barmore, Carlton Davis",
+"url": "https://sports.yahoo.com/nfl/articles/patriots-rule-christian-barmore-carlton-182152711.html"
+},
+{
+"id": "YAHOO-nursewinsseasons1steasternconferencecoachofthemonthaward",
+"t": "2026-12-05 02:14",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Nurse wins season's 1st Eastern Conference Coach of the Month award",
+"url": "https://sports.yahoo.com/nba/articles/nurse-wins-seasons-1st-eastern-121123525.html"
+},
+{
+"id": "ESPN-insidethesacramentokingsmessoftheirowncreation",
+"t": "2026-12-05 02:12",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Inside the Sacramento Kings' mess of their own creation",
+"url": "https://www.espn.com/nba/story/_/id/50679190/inside-kings-doug-christie-fired-vivek"
+},
+{
+"id": "ESPN-nbacoachingcarouselwhatsnextforthekingsandwizards",
+"t": "2026-12-05 02:12",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "NBA coaching carousel: What's next for the Kings and Wizards?",
+"url": "https://www.espn.com/nba/story/_/id/50677209/coaching-firings-hirings-next-steps"
+},
+{
+"id": "ROTO-michaelpittmannosetbackswithfootinjury",
+"t": "2026-12-05 02:05",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Michael Pittman: No setbacks with foot injury",
+"url": "https://www.rotowire.com/football/player/michael-pittman-14378",
+"blurb": "Pittman (foot) said Friday that he was limited at practice Thursday because it was a rest day for him, Ray Fittipaldo of the Pittsburgh Post-Gazette reports.",
+"status": "doubt"
+},
+{
+"id": "YAHOO-raidersrostergettoknowchriswilliams",
+"t": "2026-12-05 02:01",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Raiders roster: Get to know Chris Williams",
+"url": "https://sports.yahoo.com/nfl/articles/raiders-roster-know-chris-williams-180100709.html"
+},
+{
+"id": "YAHOO-kingdomkeysrevisitedchiefsovercomemistakesagainstrams",
+"t": "2026-12-05 02:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Kingdom Keys revisited: Chiefs overcome mistakes against Rams",
+"url": "https://sports.yahoo.com/nfl/articles/kingdom-keys-revisited-chiefs-overcome-180000860.html"
+},
+{
+"id": "YAHOO-orangeinthenflweek12update",
+"t": "2026-12-05 02:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Orange in the NFL: Week 12 update",
+"url": "https://sports.yahoo.com/nfl/articles/orange-nfl-week-12-180000015.html"
+},
+{
+"id": "YAHOO-nflplayersassociationpartneringonreviewofjalenhurtsbloodclotmess",
+"t": "2026-12-05 01:58",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL, players association partnering on review of Jalen Hurts blood clot mess",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-players-association-partnering-review-175859519.html"
+},
+{
+"id": "ROTO-christianwatsonpracticingagainfriday",
+"t": "2026-12-05 01:55",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Christian Watson: Practicing again Friday",
+"url": "https://www.rotowire.com/football/player/christian-watson-15946",
+"blurb": "Watson (concussion/rib) is practicing Friday and appears on track to clear concussion protocol before Sunday's game at New Orleans, Rob Demovsky of ESPN.com reports.",
+"status": ""
+},
+{
+"id": "YAHOO-defenseistheonlythingthatmattersaftercavsplayeronlymeeting",
+"t": "2026-12-05 01:53",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Defense is ‘the only thing that matters’ after Cavs player-only meeting",
+"url": "https://sports.yahoo.com/nba/articles/defense-only-thing-matters-cavs-175327246.html"
+},
+{
+"id": "ROTO-teehigginscoachisoptimisticaboutwrsstatus",
+"t": "2026-12-05 01:45",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Tee Higgins: Coach is optimistic about WR's status",
+"url": "https://www.rotowire.com/football/player/tee-higgins-14506",
+"blurb": "Coach Zac Taylor indicated Friday that he feels good about the chances of Higgins (hamstring) playing in Sunday's game against the Browns, according to Jay Morrison of SI.com.",
+"status": ""
+},
+{
+"id": "YAHOO-kedonsloviswillbecomecardinalsfifthdifferentstartingqbthisseasononsund",
+"t": "2026-12-05 01:44",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Kedon Slovis will become Cardinals' fifth different starting QB this season on Sunday vs. Eagles",
+"url": "https://sports.yahoo.com/nfl/breaking-news/article/kedon-slovis-will-become-cardinals-fifth-different-starting-qb-this-season-on-sunday-vs-eagles-174459471.html"
+},
+{
+"id": "YAHOO-kedonsloviswillbecomecardinalsfifthstartingqbin6weeksonsundayvseagles",
+"t": "2026-12-05 01:44",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Kedon Slovis will become Cardinals' fifth starting QB in 6 weeks on Sunday vs. Eagles",
+"url": "https://sports.yahoo.com/nfl/breaking-news/article/kedon-slovis-will-become-cardinals-fifth-starting-qb-in-6-weeks-on-sunday-vs-eagles-191401541.html"
+},
+{
+"id": "ROTO-carsonbeckshouldreturnpostbye",
+"t": "2026-12-05 01:43",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Carson Beck: Should return post-bye",
+"url": "https://www.rotowire.com/football/player/carson-beck-19287",
+"blurb": "Beck (back) is ruled out for Sunday's game against Philadelphia, but he'll do some throwing Friday and is expected back after a Week 14 bye, Darren Urban of the Cardinals' official site reports.",
+"status": "out"
+},
+{
+"id": "YAHOO-kedonslovistostartforcardinalscarsonbeckruledout",
+"t": "2026-12-05 01:42",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Kedon Slovis to start for Cardinals, Carson Beck ruled out",
+"url": "https://sports.yahoo.com/nfl/articles/kedon-slovis-start-cardinals-carson-174209041.html"
+},
+{
+"id": "YAHOO-zactaylorjoeburrowteehigginsareexpectedtoplayvsbrowns",
+"t": "2026-12-05 01:40",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Zac Taylor: Joe Burrow, Tee Higgins are expected to play vs. Browns",
+"url": "https://sports.yahoo.com/nfl/articles/zac-taylor-joe-burrow-tee-174032410.html"
+},
+{
+"id": "YAHOO-nflnflpaannounceinvestigationintoeagleshandlingofjalenhurtsbloodclotdi",
+"t": "2026-12-05 01:38",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL, NFLPA announce investigation into Eagles’ handling of Jalen Hurts’ blood clot diagnosis",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-nflpa-announce-investigation-eagles-173831027.html"
+},
+{
+"id": "PFF-nflweek13statisticalreviewkansascitychiefsvslosangelesrams",
+"t": "2026-12-05 01:38",
+"sport": "NFL",
+"src": "PFF",
+"kind": "news",
+"title": "NFL Week 13 statistical review: Kansas City Chiefs vs. Los Angeles Rams",
+"url": "https://www.pff.com/news/nfl-week-13-statistical-review-kansas-city-chiefs-vs-los-angeles-rams/"
+},
+{
+"id": "ROTO-jamescookbackatpracticefriday",
+"t": "2026-12-05 01:37",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "James Cook: Back at practice Friday",
+"url": "https://www.rotowire.com/football/player/james-cook-15876",
+"blurb": "Cook (illness) returned to practice Friday, Matt Parrino of The Syracuse Post-Standard reports.",
+"status": ""
+},
+{
+"id": "YAHOO-yahooperfect5victorwembanyamaandjalenjohnsonleadmynbacupquarterfinalli",
+"t": "2026-12-05 01:35",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Yahoo Perfect 5: Victor Wembanyama and Jalen Johnson lead my NBA Cup quarterfinal lineup",
+"url": "https://sports.yahoo.com/fantasy/article/yahoo-perfect-5-victor-wembanyama-and-jalen-johnson-lead-my-nba-cup-quarterfinal-lineup-173528256.html"
+},
+{
+"id": "YAHOO-lukadončićonhismindsetinthefourthquartervspelicansgowinthegame",
+"t": "2026-12-05 01:34",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Luka Dončić on his mindset in the fourth quarter vs. Pelicans: ‘Go win the game’",
+"url": "https://sports.yahoo.com/nba/articles/luka-don-mindset-fourth-quarter-173429716.html"
+},
+{
+"id": "YAHOO-rookieexplosionshighlightpackersbestperformancesagainstsaints",
+"t": "2026-12-05 01:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rookie explosions highlight Packers’ best performances against Saints",
+"url": "https://sports.yahoo.com/nfl/articles/rookie-explosions-highlight-packers-best-173000288.html"
+},
+{
+"id": "YAHOO-lionslbbobbywagnernotexpectedtoplayvsfalcons",
+"t": "2026-12-05 01:28",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Lions LB Bobby Wagner not expected to play vs. Falcons",
+"url": "https://sports.yahoo.com/nfl/articles/lions-lb-bobby-wagner-not-172816331.html"
+},
+{
+"id": "ESPN-howchiefs340m2022draftclasshelpedbuildadynastyandwhygeorgekarlaftisist",
+"t": "2026-12-05 01:27",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "How Chiefs' $340M 2022 draft class helped build a dynasty -- and why George Karlaftis is the last man standing",
+"url": "https://www.espn.com/nfl/story/_/id/50666412/chiefs-dynasty-2022-nfl-draft-class-mcduffie-karlaftis"
+},
+{
+"id": "YAHOO-shedeursandersmustbespecialinadifficultspotforandwiththebrowns",
+"t": "2026-12-05 01:24",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Shedeur Sanders must be special in a difficult spot for, and with, the Browns",
+"url": "https://sports.yahoo.com/nfl/articles/shedeur-sanders-must-special-difficult-172426889.html"
+},
+{
+"id": "ESPN-thestrangecaseofthenflplayerwhoneverwas",
+"t": "2026-12-05 01:16",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "The strange case of the NFL player who never was",
+"url": "https://www.espn.com/nfl/story/_/id/50656073/uras-agee-iv-ruse-nfl-player-social-media"
+},
+{
+"id": "ROTO-paolobancheroremainswithouttimetable",
+"t": "2026-12-05 01:10",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Paolo Banchero: Remains without timetable",
+"url": "https://www.rotowire.com/basketball/player/paolo-banchero-5700",
+"blurb": "Banchero (ankle) is \"progressing well\" in his recovery and has done some on-court work, though head coach Sean Sweeney said Friday that he's still without a timetable to return, Jason Beede of the Orlando Sentinel reports.",
+"status": ""
+},
+{
+"id": "ESPN-nbapaystributetohinklefieldhousewith2026cupfinalcourtdesign",
+"t": "2026-12-05 01:10",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "NBA pays tribute to Hinkle Fieldhouse with 2026 Cup final court design",
+"url": "https://www.espn.com/nba/story/_/id/50678928/nba-cup-final-2026-court"
+},
+{
+"id": "ESPN-howjingleballcouldimpactthenbacupsemifinalschedule",
+"t": "2026-12-05 01:10",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "How Jingle Ball could impact the NBA Cup semifinal schedule",
+"url": "https://www.espn.com/nba/story/_/id/50679407/detroit-pistons-jingle-ball-nba-cup"
+},
+{
+"id": "YAHOO-observationsaftersixersstayperfectinclutchgamespulloutwinovergrizzlies",
+"t": "2026-12-05 01:07",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Observations after Sixers stay perfect in clutch games, pull out win over Grizzlies",
+"url": "https://sports.yahoo.com/nba/articles/observations-sixers-stay-perfect-clutch-172935151.html"
+},
+{
+"id": "YAHOO-sixers130clutchstartisanoutlierbutitsnotafluke",
+"t": "2026-12-05 01:07",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Sixers' 13-0 clutch start is an outlier, but it's not a fluke",
+"url": "https://sports.yahoo.com/nba/articles/sixers-13-0-clutch-start-111942169.html"
+},
+{
+"id": "YAHOO-athinsixersfrontcourtdrawsnikolajokićandthenuggets",
+"t": "2026-12-05 01:07",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "A thin Sixers frontcourt draws Nikola Jokić and the Nuggets",
+"url": "https://sports.yahoo.com/nba/articles/thin-sixers-frontcourt-draws-nikola-160323688.html"
+},
+{
+"id": "YAHOO-howbarlowstuffgivesstarladensixersanedge",
+"t": "2026-12-05 01:07",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "How ‘Barlow stuff' gives star-laden Sixers an edge",
+"url": "https://sports.yahoo.com/nba/articles/barlow-stuff-gives-star-laden-125000087.html"
+},
+{
+"id": "YAHOO-observationsafterdepletedsixerssteamrollnuggets",
+"t": "2026-12-05 01:07",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Observations after depleted Sixers steamroll Nuggets",
+"url": "https://sports.yahoo.com/nba/articles/observations-depleted-sixers-steamroll-nuggets-173048653.html"
+},
+{
+"id": "YAHOO-lebronlogno7thecapeahalfcourtlobandunclewarren",
+"t": "2026-12-05 01:07",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "LeBron Log No. 7: The cape, a half-court lob and Uncle Warren",
+"url": "https://sports.yahoo.com/nba/articles/lebron-log-no-7-cape-070000097.html"
+},
+{
+"id": "YAHOO-observationsaftersixersbeatbuckstomoveto30embiidpoststripledouble",
+"t": "2026-12-05 01:07",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Observations after Sixers beat Bucks to move to 3-0, Embiid posts triple-double",
+"url": "https://sports.yahoo.com/articles/observations-sixers-beat-bucks-move-220632710.html"
+},
+{
+"id": "YAHOO-whyjoelembiidisenjoyingbasketballagainwhilechasinghisoldform",
+"t": "2026-12-05 01:07",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Why Joel Embiid is enjoying basketball again while chasing his old form",
+"url": "https://sports.yahoo.com/nba/articles/why-joel-embiid-enjoying-basketball-151630439.html"
+},
+{
+"id": "YAHOO-howhawkspressurecoulddecidesixersnbacupquarterfinal",
+"t": "2026-12-05 01:07",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "How Hawks' pressure could decide Sixers' NBA Cup quarterfinal",
+"url": "https://sports.yahoo.com/nba/articles/hawks-pressure-could-decide-sixers-162506242.html"
+},
+{
+"id": "YAHOO-eaglescardinalsgamepreview5questionsandanswerswiththeweek13enemy",
+"t": "2026-12-05 01:07",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Eagles-Cardinals Game Preview: 5 questions and answers with the Week 13 enemy",
+"url": "https://sports.yahoo.com/nfl/articles/eagles-cardinals-game-preview-5-170700451.html"
+},
+{
+"id": "YAHOO-nbacupquarterfinalsbracketscheduleandhowtowatchgames",
+"t": "2026-12-05 01:07",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "NBA Cup quarterfinals: Bracket, schedule and how to watch games",
+"url": "https://sports.yahoo.com/nba/articles/nba-cup-quarterfinals-bracket-schedule-141012755.html"
+},
+{
+"id": "YAHOO-observationsaftersixersnbacuprunendswithlosstohawks",
+"t": "2026-12-05 01:07",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Observations after Sixers' NBA Cup run ends with loss to Hawks",
+"url": "https://sports.yahoo.com/nba/articles/observations-sixers-nba-cup-run-170752342.html"
+},
+{
+"id": "YAHOO-week13nfloddspickspredictionsourbestbetsforsundaysgames",
+"t": "2026-12-05 01:06",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Week 13 NFL odds, picks, predictions: Our best bets for Sunday's games",
+"url": "https://sports.yahoo.com/nfl/betting/article/week-13-nfl-odds-picks-predictions-our-best-bets-for-sundays-games-170642724.html"
+},
+{
+"id": "YAHOO-isittysimpsontimefortherams",
+"t": "2026-12-05 01:03",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Is it Ty Simpson time for the Rams?",
+"url": "https://sports.yahoo.com/nfl/articles/ty-simpson-time-rams-170323987.html"
+},
+{
+"id": "YAHOO-howthepatriotsdynastycollapsedunderitsownweight",
+"t": "2026-12-05 01:02",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "How the Patriots dynasty collapsed under its own weight",
+"url": "https://sports.yahoo.com/nfl/articles/patriots-dynasty-collapsed-under-own-170200702.html"
+},
+{
+"id": "YAHOO-jalenhurtsbloodclottreatmentinvestigationannouncedbynflnflpa",
+"t": "2026-12-05 01:01",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jalen Hurts' blood clot treatment investigation announced by NFL, NFLPA",
+"url": "https://sports.yahoo.com/nfl/articles/jalen-hurts-blood-clot-treatment-170153756.html"
+},
+{
+"id": "YAHOO-cowboysroundtablediscussionansweringsometoughquestions",
+"t": "2026-12-05 01:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cowboys roundtable discussion: Answering some tough questions",
+"url": "https://sports.yahoo.com/nfl/articles/cowboys-roundtable-discussion-answering-tough-170000044.html"
+},
+{
+"id": "YAHOO-canpenixbreakoutofhisslumpfalconsvslionsweek13previewftmikepayton",
+"t": "2026-12-05 01:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Can Penix break out of his slump? Falcons vs Lions Week 13 preview ft. Mike Payton",
+"url": "https://sports.yahoo.com/nfl/articles/penix-break-slump-falcons-vs-170000875.html"
+},
+{
+"id": "YAHOO-5billstowatchatpatriots",
+"t": "2026-12-05 01:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "5 Bills to watch at Patriots",
+"url": "https://sports.yahoo.com/nfl/articles/5-bills-watch-patriots-170000530.html"
+},
+{
+"id": "YAHOO-markellefultzisbackinmissisauga",
+"t": "2026-12-05 01:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Markelle Fultz Is Back In Missisauga",
+"url": "https://sports.yahoo.com/nba/articles/markelle-fultz-back-missisauga-170000862.html"
+},
+{
+"id": "ROTO-acebaileyanotherpoorshootingdisplay",
+"t": "2026-12-05 00:58",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Ace Bailey: Another poor shooting display",
+"url": "https://www.rotowire.com/basketball/player/ace-bailey-6551",
+"blurb": "Bailey amassed 13 points (5-12 FG, 1-4 3Pt, 2-2 FT), eight rebounds, four assists, one block and three steals in 38 minutes during Thursday's 118-109 loss to the Trail Blazers.",
+"status": ""
+},
+{
+"id": "ROTO-marvinharrisonmissespracticeagainfriday",
+"t": "2026-12-05 00:58",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Marvin Harrison: Misses practice again Friday",
+"url": "https://www.rotowire.com/football/player/marvin-harrison-17674",
+"blurb": "Harrison (hamstring) is not practicing Friday, Aaron Wilson of KPRC 2 Houston reports.",
+"status": ""
+},
+{
+"id": "ROTO-jaylenwarrenbackatpracticefriday",
+"t": "2026-12-05 00:58",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Jaylen Warren: Back at practice Friday",
+"url": "https://www.rotowire.com/football/player/jaylen-warren-15984",
+"blurb": "Warren (not injury-related/personal) was present for the portion of Friday's practice open to the media, Nick Farabaugh of Steelers Now reports.",
+"status": ""
+},
+{
+"id": "ROTO-dkmetcalfspottedatpracticefriday",
+"t": "2026-12-05 00:53",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "DK Metcalf: Spotted at practice Friday",
+"url": "https://www.rotowire.com/football/player/dk-metcalf-13424",
+"blurb": "Metcalf (groin) was on the field during the portion of Friday's practice open to the media, Nick Farabaugh of Steelers Now reports.",
+"status": ""
+},
+{
+"id": "YAHOO-scottperryaddresseskingsguardmalikmonksrefusaltocheckintogamemonday",
+"t": "2026-12-05 00:52",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Scott Perry addresses Kings guard Malik Monk's refusal to check into game Monday",
+"url": "https://sports.yahoo.com/nba/articles/scott-perry-addresses-kings-guard-165220447.html"
+},
+{
+"id": "YAHOO-seahawksvscowboysweek13previewamustwinonmondaynightfootball",
+"t": "2026-12-05 00:51",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Seahawks vs. Cowboys Week 13 preview: A must-win on ‘Monday Night Football’",
+"url": "https://sports.yahoo.com/nfl/articles/seahawks-vs-cowboys-week-13-165137952.html"
+},
+{
+"id": "YAHOO-dkmetcalfthrowsshadeatmasonrudolph",
+"t": "2026-12-05 00:50",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "DK Metcalf throws shade at Mason Rudolph",
+"url": "https://sports.yahoo.com/nfl/articles/dk-metcalf-throws-shade-mason-165028170.html"
+},
+{
+"id": "ROTO-chimeredikedoneforseasonwithshoulderinjury",
+"t": "2026-12-05 00:45",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Chimere Dike: Done for season with shoulder injury",
+"url": "https://www.rotowire.com/football/player/chimere-dike-18641",
+"blurb": "Dike is slated to be placed on injured reserve due to a shoulder injury, Turron Davenport of ESPN.com reports.",
+"status": "out"
+},
+{
+"id": "YAHOO-titanswrchimeredikeoutforseasonwithshoulderinjury",
+"t": "2026-12-05 00:43",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Titans WR Chimere Dike out for season with shoulder injury",
+"url": "https://sports.yahoo.com/nfl/articles/titans-wr-chimere-dike-season-164329227.html"
+},
+{
+"id": "YAHOO-fantasyfootballweek13matchupstoexploit",
+"t": "2026-12-05 00:36",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Fantasy Football Week 13 Matchups to Exploit",
+"url": "https://sports.yahoo.com/fantasy/article/fantasy-football-week-13-matchups-to-exploit-163618475.html"
+},
+{
+"id": "YAHOO-week13fantasyfootballboldpredictions",
+"t": "2026-12-05 00:36",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Week 13 Fantasy Football Bold Predictions",
+"url": "https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-bold-predictions-163632100.html"
+},
+{
+"id": "ROTO-malikwillisweek14andbeyondstatusremainstbd",
+"t": "2026-12-05 00:35",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Malik Willis: Week 14 and beyond status remains TBD",
+"url": "https://www.rotowire.com/football/player/malik-willis-15872",
+"blurb": "Head coach Jeff Hafley said Friday that Willis (groin/core) has had a good week, including a good day Thursday, but the Dolphins are still employing a wait-and-see approach with regard to the QB's chances of returning from IR when he's eligible to do so after Week 13, Travis Wingfield of the Dolphins' official site reports.",
+"status": ""
+},
+{
+"id": "YAHOO-whogetsyourgameballfromthechiefswinovertherams",
+"t": "2026-12-05 00:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Who gets your Game Ball from the Chiefs’ win over the Rams?",
+"url": "https://sports.yahoo.com/nfl/articles/gets-game-ball-chiefs-win-163000907.html"
+},
+{
+"id": "YAHOO-klaykubiakretainsconfidencein49ersolinedespitekeyinjuries",
+"t": "2026-12-05 00:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Klay Kubiak retains confidence in 49ers’ O-Line despite key injuries",
+"url": "https://sports.yahoo.com/nfl/articles/klay-kubiak-retains-confidence-49ers-163000391.html"
+},
+{
+"id": "YAHOO-watchklaythompsonpassrayallentomoveintothirdalltimeon3pointersmadelist",
+"t": "2026-12-05 00:23",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Watch Klay Thompson pass Ray Allen to move into third all-time on 3-pointers made list",
+"url": "https://sports.yahoo.com/nba/articles/watch-klay-thompson-pass-ray-162310480.html"
+},
+{
+"id": "YAHOO-nygiantssignpuntertopracticesquadwithjordanstoutailing",
+"t": "2026-12-05 00:21",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NY Giants sign punter to practice squad with Jordan Stout ailing",
+"url": "https://sports.yahoo.com/nfl/articles/ny-giants-sign-punter-practice-162136400.html"
+},
+{
+"id": "YAHOO-giantsaddpbrycebaringertopracticesquadduetojordanstoutinjury",
+"t": "2026-12-05 00:15",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Giants add P Bryce Baringer to practice squad due to Jordan Stout injury",
+"url": "https://sports.yahoo.com/nfl/articles/giants-add-p-bryce-baringer-161549074.html"
+},
+{
+"id": "YAHOO-deandreaytonsstrugglesarebecomingimpossibleforthewizardstoignore",
+"t": "2026-12-05 00:15",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Deandre Ayton’s struggles are becoming impossible for the Wizards to ignore",
+"url": "https://sports.yahoo.com/nba/articles/deandre-ayton-struggles-becoming-impossible-161500029.html"
+},
+{
+"id": "YAHOO-week13nflbettingbuzzoddswheresharpbettorsandthepublicarebettingthiswee",
+"t": "2026-12-05 00:12",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Week 13 NFL betting buzz, odds: Where sharp bettors and the public are betting this week",
+"url": "https://sports.yahoo.com/nfl/betting/article/week-13-nfl-betting-buzz-odds-where-sharp-bettors-and-the-public-are-betting-this-week-161210492.html"
+},
+{
+"id": "YAHOO-tracymorgangaveexpensivegifttoentireknickschampionshiprosterexceptonep",
+"t": "2026-12-05 00:07",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Tracy Morgan gave expensive gift to entire Knicks championship roster — except one player",
+"url": "https://sports.yahoo.com/nba/articles/tracy-morgan-gave-expensive-gift-160736879.html"
+},
+{
+"id": "YAHOO-lukadoncicsseparationfromdaughterstakesemotionaltolllakersstarmissesan",
+"t": "2026-12-05 00:07",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Luka Doncic’s separation from daughters takes emotional toll, Lakers star misses another milestone",
+"url": "https://sports.yahoo.com/nba/articles/luka-doncic-separation-daughters-takes-160734918.html"
+},
+{
+"id": "YAHOO-week13fantasyfootballstartemsitemlineupadvicefromjustinboone",
+"t": "2026-12-05 00:03",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Week 13 Fantasy Football Start 'Em, Sit 'Em: Lineup advice from Justin Boone",
+"url": "https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-start-em-sit-em-lineup-advice-from-justin-boone-160306816.html"
+},
+{
+"id": "YAHOO-dkmetcalfmakesitreallyawkwardwithcommentsonaaronrodgersreplacement",
+"t": "2026-12-05 00:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "DK Metcalf makes it really awkward with comments on Aaron Rodgers replacement",
+"url": "https://sports.yahoo.com/nfl/articles/dk-metcalf-makes-really-awkward-160007256.html"
+},
+{
+"id": "YAHOO-scoutingnewyorkjetsoffensivelinemannickdawkins",
+"t": "2026-12-05 00:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Scouting New York Jets offensive lineman Nick Dawkins",
+"url": "https://sports.yahoo.com/nfl/articles/scouting-york-jets-offensive-lineman-160000386.html"
+},
+{
+"id": "YAHOO-reunitedseahawksvscowboyscouldbeseattlefacingitsnextoffensivecoordinat",
+"t": "2026-12-05 00:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Reunited? Seahawks vs. Cowboys could be Seattle facing its next offensive coordinator",
+"url": "https://sports.yahoo.com/nfl/articles/reunited-seahawks-vs-cowboys-could-160000799.html"
+},
+{
+"id": "YAHOO-bengalsnewsreturnofjalendavis",
+"t": "2026-12-05 00:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bengals News: Return of Jalen Davis",
+"url": "https://sports.yahoo.com/nfl/articles/bengals-news-return-jalen-davis-160000121.html"
+},
+{
+"id": "YAHOO-patriotsnewsweek13patsbillsmatchupskeystothegame",
+"t": "2026-12-04 23:59",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Patriots News: Week 13 Pats-Bills matchups, keys to the game",
+"url": "https://sports.yahoo.com/nfl/articles/patriots-news-week-13-pats-155908198.html"
+},
+{
+"id": "YAHOO-giants49ers5questionsheroballcouldworkagainstsanfrancisco",
+"t": "2026-12-04 23:55",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Giants-49ers ‘5 questions’: ‘Hero ball’ could work against San Francisco",
+"url": "https://sports.yahoo.com/nfl/articles/giants-49ers-5-questions-hero-155520418.html"
+},
+{
+"id": "YAHOO-eaglesnewsjoemiltonsteammatesaregushingabouthim",
+"t": "2026-12-04 23:50",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Eagles News: Joe Milton’s teammates are gushing about him",
+"url": "https://sports.yahoo.com/nfl/articles/eagles-news-joe-milton-teammates-155024246.html"
+},
+{
+"id": "ROTO-klaythompsonscores18makeshistorythursday",
+"t": "2026-12-04 23:47",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Klay Thompson: Scores 18, makes history Thursday",
+"url": "https://www.rotowire.com/basketball/player/klay-thompson-3197",
+"blurb": "Thompson contributed 18 points (5-13 FG, 3-11 3Pt, 5-7 FT), four rebounds and one assist in 29 minutes during Thursday's 125-121 victory over the Wizards.",
+"status": ""
+},
+{
+"id": "YAHOO-midweekcheckindailynorsemanweek13roundtablewhathappenedwithjauanjennin",
+"t": "2026-12-04 23:47",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Midweek Check-in: Daily Norseman Week 13 Roundtable (What happened with Jauan Jennings?)",
+"url": "https://sports.yahoo.com/nfl/articles/midweek-check-daily-norseman-week-154757802.html"
+},
+{
+"id": "ROTO-davionmitchellhandsout12assiststhursday",
+"t": "2026-12-04 23:45",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Davion Mitchell: Hands out 12 assists Thursday",
+"url": "https://www.rotowire.com/basketball/player/davion-mitchell-5354",
+"blurb": "Mitchell chipped in 16 points (7-9 FG, 2-3 3Pt, 0-1 FT), two rebounds, 12 assists, one block and two steals in 37 minutes during Thursday's 125-121 win over Washington.",
+"status": "out"
+},
+{
+"id": "YAHOO-backupplanwhichweek13fantasyfootballstarscansurvivetheirnewqb",
+"t": "2026-12-04 23:44",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Backup Plan: Which Week 13 fantasy football stars can survive their new QB?",
+"url": "https://sports.yahoo.com/fantasy/article/backup-plan-which-week-13-fantasy-football-stars-can-survive-their-new-qb-154429960.html"
+},
+{
+"id": "ROTO-bamadebayofallsoneassistshyoftripledouble",
+"t": "2026-12-04 23:37",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Bam Adebayo: Falls one assist shy of triple-double",
+"url": "https://www.rotowire.com/basketball/player/bam-adebayo-4153",
+"blurb": "Adebayo closed with 23 points (8-17 FG, 2-5 3Pt, 5-12 FT), 13 rebounds, nine assists and one steal across 35 minutes during Thursday's 125-121 victory over the Wizards.",
+"status": ""
+},
+{
+"id": "YAHOO-commandersgmadampetersdiscussbrandonaiyukjaydendanielsdarontejonesandm",
+"t": "2026-12-04 23:36",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Commanders GM Adam Peters discuss Brandon Aiyuk, Jayden Daniels, Daronte Jones and more",
+"url": "https://sports.yahoo.com/nfl/articles/commanders-gm-adam-peters-discuss-153639370.html"
+},
+{
+"id": "YAHOO-knicksbulletinilltellyouwhat",
+"t": "2026-12-04 23:35",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Knicks Bulletin: ‘I’ll tell you what’",
+"url": "https://sports.yahoo.com/nba/articles/knicks-bulletin-ll-tell-153500526.html"
+},
+{
+"id": "ROTO-anthonydavispostsdoubledoublewiththreeblocks",
+"t": "2026-12-04 23:34",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Anthony Davis: Posts double-double with three blocks",
+"url": "https://www.rotowire.com/basketball/player/anthony-davis-3297",
+"blurb": "Davis chipped in 19 points (8-18 FG, 0-1 3Pt, 3-4 FT), 14 rebounds, four assists, three blocks and one steal in 37 minutes during Thursday's 125-121 loss to the Heat.",
+"status": ""
+},
+{
+"id": "YAHOO-bearsvsjaguarskeysforachicagovictory",
+"t": "2026-12-04 23:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bears vs. Jaguars – Keys for a Chicago victory",
+"url": "https://sports.yahoo.com/nfl/articles/bears-vs-jaguars-keys-chicago-153000627.html"
+},
+{
+"id": "YAHOO-interestingcowboysstreakisinjeopardyonmondaynight",
+"t": "2026-12-04 23:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Interesting Cowboys streak is in jeopardy on Monday night",
+"url": "https://sports.yahoo.com/nfl/articles/interesting-cowboys-streak-jeopardy-monday-153000417.html"
+},
+{
+"id": "YAHOO-week13fantasyfootballstartsitadvicewhattodowithtravisetiennejremekaegb",
+"t": "2026-12-04 23:27",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Week 13 Fantasy Football Start/Sit Advice: What to do with Travis Etienne Jr., Emeka Egbuka, more players",
+"url": "https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-startsit-advice-what-to-do-with-travis-etienne-jr-emeka-egbuka-more-players-152754575.html"
+},
+{
+"id": "YAHOO-brownsdraftstockramsweek13lossinjuriesfutureschedulecouldbehugefactors",
+"t": "2026-12-04 23:14",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Browns draft stock: Rams Week 13 loss, injuries, future schedule could be huge factors",
+"url": "https://sports.yahoo.com/nfl/articles/browns-draft-stock-rams-week-151414634.html"
+},
+{
+"id": "YAHOO-week13fantasyfootballfadesbustsdakprescottomarionhamptonamongplayersto",
+"t": "2026-12-04 23:06",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Week 13 Fantasy Football Fades & Busts: Dak Prescott, Omarion Hampton among players to avoid",
+"url": "https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-fades--busts-dak-prescott-omarion-hampton-among-players-to-avoid-150613180.html"
+},
+{
+"id": "YAHOO-raheemmorrissayssurprisingnameasmostconsistentdefensivelinemanthrougho",
+"t": "2026-12-04 23:06",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Raheem Morris says surprising name as ‘most consistent’ defensive lineman throughout year",
+"url": "https://sports.yahoo.com/nfl/articles/raheem-morris-says-surprising-name-150600335.html"
+},
+{
+"id": "YAHOO-couldithavebeendifferentforthecoltsin2026",
+"t": "2026-12-04 23:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Could it have been different for the Colts in 2026?",
+"url": "https://sports.yahoo.com/nfl/articles/could-different-colts-2026-150016923.html"
+},
+{
+"id": "YAHOO-whykeepaninjuredwidereceiveronthe53manrosterfor4or5weeksbecausewashing",
+"t": "2026-12-04 23:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Why keep an injured wide receiver on the 53-man roster for 4 or 5 weeks? Because Washington’s remaining IR reactivations are suddenly a scarce commodity",
+"url": "https://sports.yahoo.com/nfl/articles/why-keep-injured-wide-receiver-150000275.html"
+},
+{
+"id": "YAHOO-raidersnewsespnmovesfernandomendozaintotheirtoptenrookierankings",
+"t": "2026-12-04 23:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Raiders News: ESPN moves Fernando Mendoza into their top ten rookie rankings",
+"url": "https://sports.yahoo.com/nfl/articles/raiders-news-espn-moves-fernando-150000859.html"
+},
+{
+"id": "YAHOO-winnersandlosersfromthechiefswinovertherams",
+"t": "2026-12-04 23:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Winners and Losers from the Chiefs’ win over the Rams",
+"url": "https://sports.yahoo.com/nfl/articles/winners-losers-chiefs-win-over-150000912.html"
+},
+{
+"id": "YAHOO-lionsvsfalcons3keymatchupstocontrolthegame",
+"t": "2026-12-04 23:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Lions vs. Falcons: 3 key matchups to control the game",
+"url": "https://sports.yahoo.com/nfl/articles/lions-vs-falcons-3-key-150000579.html"
+},
+{
+"id": "YAHOO-5patriotstowatchvsbills",
+"t": "2026-12-04 23:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "5 Patriots to watch vs. Bills",
+"url": "https://sports.yahoo.com/nfl/articles/5-patriots-watch-vs-bills-150000827.html"
+},
+{
+"id": "YAHOO-ourdefensevstheiroffensegreenbaypackers",
+"t": "2026-12-04 23:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Our Defense vs. Their Offense: Green Bay Packers",
+"url": "https://sports.yahoo.com/nfl/articles/defense-vs-offense-green-bay-150000240.html"
+},
+{
+"id": "YAHOO-seventhstringlinebackercouldmakesurprisestartfortexansagainststeelers",
+"t": "2026-12-04 22:59",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Seventh-String Linebacker Could Make Surprise Start for Texans Against Steelers",
+"url": "https://sports.yahoo.com/nfl/articles/seventh-string-linebacker-could-surprise-145900267.html"
+},
+{
+"id": "YAHOO-stephcurryreturnstowarriorspracticefridayonestepclosertogameaction",
+"t": "2026-12-04 22:51",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Steph Curry returns to Warriors practice Friday, one step closer to game action",
+"url": "https://sports.yahoo.com/nba/articles/steph-curry-returns-warriors-practice-145155756.html"
+},
+{
+"id": "YAHOO-losangeleschargersnewschargersbucsfinalscorepredictions",
+"t": "2026-12-04 22:50",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Los Angeles Chargers news: Chargers-Bucs final score predictions",
+"url": "https://sports.yahoo.com/nfl/articles/los-angeles-chargers-news-chargers-145000908.html"
+},
+{
+"id": "YAHOO-brownsbengalsinjuriesalottotrackheadingintofridayofweek13",
+"t": "2026-12-04 22:47",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Browns, Bengals injuries: A lot to track heading into Friday of Week 13",
+"url": "https://sports.yahoo.com/nfl/articles/browns-bengals-injuries-lot-track-144725591.html"
+},
+{
+"id": "ROTO-traeyoungdoubledoublesthursday",
+"t": "2026-12-04 22:43",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Trae Young: Double-doubles Thursday",
+"url": "https://www.rotowire.com/basketball/player/trae-young-4369",
+"blurb": "Young ended with 12 points (4-9 FG, 3-6 3Pt, 1-1 FT), two rebounds and 10 assists across 30 minutes during Thursday's 125-121 loss to Miami.",
+"status": ""
+},
+{
+"id": "YAHOO-packers2026freeagentclassnotearningmuchpraise",
+"t": "2026-12-04 22:38",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Packers’ 2026 free agent class not earning much praise",
+"url": "https://sports.yahoo.com/nfl/articles/packers-2026-free-agent-class-143804189.html"
+},
+{
+"id": "YAHOO-ramschiefstakeawaysoffensivewoesstillexist",
+"t": "2026-12-04 22:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams-Chiefs takeaways: Offensive woes still exist",
+"url": "https://sports.yahoo.com/nfl/articles/rams-chiefs-takeaways-offensive-woes-143000841.html"
+},
+{
+"id": "YAHOO-4titansplayerstowatchvscommandersinweek13",
+"t": "2026-12-04 22:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "4 Titans players to watch vs. Commanders in Week 13",
+"url": "https://sports.yahoo.com/nfl/articles/4-titans-players-watch-vs-143000333.html"
+},
+{
+"id": "YAHOO-with67tdsin60careergamesjahmyrgibbsisofftothebeststartinnflhistory",
+"t": "2026-12-04 22:28",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "With 67 TDs in 60 career games, Jahmyr Gibbs is off to the best start in NFL history",
+"url": "https://sports.yahoo.com/nfl/articles/67-tds-60-career-games-142859011.html"
+},
+{
+"id": "YAHOO-cantheramsstillmaketheplayoffsafterlatestloss",
+"t": "2026-12-04 22:26",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Can the Rams still make the playoffs after latest loss?",
+"url": "https://sports.yahoo.com/nfl/articles/rams-still-playoffs-latest-loss-142636984.html"
+},
+{
+"id": "YAHOO-packershavetostartsomewhereiftheywanttogoonalateseasonrun",
+"t": "2026-12-04 22:15",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Packers have to start somewhere if they want to go on a late-season run",
+"url": "https://sports.yahoo.com/nfl/articles/packers-start-somewhere-want-season-141500761.html"
+},
+{
+"id": "YAHOO-3keystoacincinnatibengalsvictoryvsclevelandbrowns",
+"t": "2026-12-04 22:05",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "3 keys to a Cincinnati Bengals victory vs. Cleveland Browns",
+"url": "https://sports.yahoo.com/nfl/articles/3-keys-cincinnati-bengals-victory-140500803.html"
+},
+{
+"id": "YAHOO-thejaguarshavesliddownintheafcstandingsafterthechiefswin",
+"t": "2026-12-04 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "The Jaguars have slid down in the AFC standings after the Chiefs’ win",
+"url": "https://sports.yahoo.com/nfl/articles/jaguars-slid-down-afc-standings-140027646.html"
+},
+{
+"id": "YAHOO-broncosextendingtheirtremendouscornerbacktriolongtermwastherightmove",
+"t": "2026-12-04 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Broncos extending their tremendous cornerback trio long-term was the right move",
+"url": "https://sports.yahoo.com/nfl/articles/broncos-extending-tremendous-cornerback-trio-140000086.html"
+},
+{
+"id": "YAHOO-presnapreadswithlockoutwhostheseahawksqb2",
+"t": "2026-12-04 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Pre-Snap Reads: With Lock out, who’s the Seahawks’ QB2?",
+"url": "https://sports.yahoo.com/nfl/articles/pre-snap-reads-lock-seahawks-140000424.html"
+},
+{
+"id": "YAHOO-saintsvspackerspredictionsthebigeasygetscheesy",
+"t": "2026-12-04 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Saints vs. Packers Predictions: The Big Easy Gets Cheesy",
+"url": "https://sports.yahoo.com/nfl/articles/saints-vs-packers-predictions-big-140000721.html"
+},
+{
+"id": "YAHOO-steelerstexanspreviewwhattoexpectfromhoustonsoffensedefenseinweek13",
+"t": "2026-12-04 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Steelers-Texans preview: What to expect from Houston’s offense, defense in Week 13",
+"url": "https://sports.yahoo.com/nfl/articles/steelers-texans-preview-expect-houston-140000016.html"
+},
+{
+"id": "YAHOO-detroitlionsvsatlantafalconspreviewpredictiononpaper",
+"t": "2026-12-04 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Detroit Lions vs. Atlanta Falcons preview, prediction: On Paper",
+"url": "https://sports.yahoo.com/nfl/articles/detroit-lions-vs-atlanta-falcons-140000753.html"
+},
+{
+"id": "YAHOO-ravensnewsjusticehillnominatedfornflssportsmanshipaward",
+"t": "2026-12-04 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Ravens news: Justice Hill nominated for NFL’s sportsmanship award",
+"url": "https://sports.yahoo.com/nfl/articles/ravens-news-justice-hill-nominated-140000632.html"
+},
+{
+"id": "YAHOO-cowboysweek13opponentthe2026seattleseahawks",
+"t": "2026-12-04 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cowboys Week 13 opponent: The 2026 Seattle Seahawks",
+"url": "https://sports.yahoo.com/nfl/articles/cowboys-week-13-opponent-2026-140000715.html"
+},
+{
+"id": "ESPN-earlylookattheoffseasonsfreeagentclasswhoarethetop25playersthatcouldbe",
+"t": "2026-12-04 21:58",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Early look at the offseason's free agent class: Who are the top 25 players that could be available?",
+"url": "https://www.espn.com/nfl/story/_/id/50654092/2027-nfl-free-agents-ranking-top-25-predictions-buzz"
+},
+{
+"id": "YAHOO-giantsdcdennardwilsonnopreconceivedroleforvonmillerwellputhiminpositio",
+"t": "2026-12-04 21:57",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Giants DC Dennard Wilson: No preconceived role for Von Miller, we'll put him in position to succeed",
+"url": "https://sports.yahoo.com/nfl/articles/giants-dc-dennard-wilson-no-135702201.html"
+},
+{
+"id": "YAHOO-klaythompsonpassesrayallenfor3rdonnbascareer3pointerslist",
+"t": "2026-12-04 21:46",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Klay Thompson passes Ray Allen for 3rd on NBA's career 3-pointers list",
+"url": "https://sports.yahoo.com/nba/articles/klay-thompson-passes-ray-allen-220744596.html"
+},
+{
+"id": "ESPN-nflplayoffpictureupdatedprojectionschancestomakethepostseason",
+"t": "2026-12-04 21:43",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "NFL playoff picture: Updated projections, chances to make the postseason",
+"url": "https://www.espn.com/nfl/story/_/id/49745176/2026-nfl-playoff-predictions-afc-nfc-odds-super-bowl"
+},
+{
+"id": "ESPN-projectingthe2027nfldraftorderwhichteamscouldhaveanearlypick",
+"t": "2026-12-04 21:43",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Projecting the 2027 NFL draft order: Which teams could have an early pick?",
+"url": "https://www.espn.com/nfl/draft2027/story/_/id/49794361/2027-nfl-draft-order-projections-first-round-picks"
+},
+{
+"id": "ESPN-kiperupdateshis2027bigboardrankingthetop25nfldraftprospects",
+"t": "2026-12-04 21:40",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Kiper updates his 2027 Big Board: Ranking the top 25 NFL draft prospects",
+"url": "https://www.espn.com/nfl/draft2027/story/_/id/50182998/2027-nfl-draft-rankings-kiper-big-board-top-prospects"
+},
+{
+"id": "ESPN-reids2027nfldraftprospectrankingsreportsonthetop50playersintheclass",
+"t": "2026-12-04 21:40",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Reid's 2027 NFL draft prospect rankings: Reports on the top 50 players in the class",
+"url": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions"
+},
+{
+"id": "YAHOO-calebwilliamsbreaksbearsrecordwithfourthfedexnflplayeroftheweekaward",
+"t": "2026-12-04 21:36",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Caleb Williams Breaks Bears Record With Fourth FedEx NFL Player of the Week Award",
+"url": "https://sports.yahoo.com/nfl/articles/caleb-williams-breaks-bears-record-133600734.html"
+},
+{
+"id": "ESPN-letsrerankthetop10rookiesthrough12weeksincludingfernandomendoza",
+"t": "2026-12-04 21:21",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Let's rerank the top 10 rookies through 12 weeks -- including Fernando Mendoza",
+"url": "https://www.espn.com/nfl/story/_/id/50664405/2026-rookies-ranking-top-10-reese-bailey-styles-mendoza"
+},
+{
+"id": "YAHOO-wholetjameisouthowwinstonbecamegiantsdesignatedsneakerandwhyheskepttha",
+"t": "2026-12-04 21:15",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Who let Jameis out? How Winston became Giants' designated sneaker — and why he's kept that job from J.J. McCarthy",
+"url": "https://sports.yahoo.com/nfl/article/who-let-jameis-out-how-winston-became-giants-designated-sneaker--and-why-hes-kept-that-job-from-jj-mccarthy-131500742.html"
+},
+{
+"id": "YAHOO-2026fantasyfootballrookiereportemmettjohnsontakesadvantagejoshcamerone",
+"t": "2026-12-04 21:06",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "2026 Fantasy Football Rookie Report: Emmett Johnson takes advantage, Josh Cameron enters the fantasy scene",
+"url": "https://sports.yahoo.com/fantasy/articles/2026-fantasy-football-rookie-report-130638511.html"
+},
+{
+"id": "YAHOO-howsacramentokingsfellapartfrombeamteamtonbasworstteam",
+"t": "2026-12-04 21:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "How Sacramento Kings fell apart: From ‘Beam Team’ to NBA’s worst team",
+"url": "https://sports.yahoo.com/nba/articles/sacramento-kings-fell-apart-beam-130000287.html"
+},
+{
+"id": "YAHOO-5thingswelearnedfromthechiefsbigwinonthewestcoast",
+"t": "2026-12-04 21:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "5 things we learned from the Chiefs’ big win on the West Coast",
+"url": "https://sports.yahoo.com/nfl/articles/5-things-learned-chiefs-big-130000124.html"
+},
+{
+"id": "YAHOO-bengalsvsbrownsweek13picksclevelandbeingviewedaspushovers",
+"t": "2026-12-04 21:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bengals vs. Browns Week 13 picks: Cleveland being viewed as pushovers",
+"url": "https://sports.yahoo.com/nfl/articles/bengals-vs-browns-week-13-130000996.html"
+},
+{
+"id": "YAHOO-derrickhenryhonorsformercardinalsrbchrisjohnson",
+"t": "2026-12-04 21:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Derrick Henry honors former Cardinals RB Chris Johnson",
+"url": "https://sports.yahoo.com/nfl/articles/derrick-henry-honors-former-cardinals-130000126.html"
+},
+{
+"id": "YAHOO-whattoknowaboutfalconslionsinweek13",
+"t": "2026-12-04 21:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "What to know about Falcons – Lions in Week 13",
+"url": "https://sports.yahoo.com/nfl/articles/know-falcons-lions-week-13-130000270.html"
+},
+{
+"id": "YAHOO-receiverramsshouldhavetradedforcamebacktohaunttheminlosstochiefs",
+"t": "2026-12-04 21:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Receiver Rams should have traded for came back to haunt them in loss to Chiefs",
+"url": "https://sports.yahoo.com/nfl/articles/receiver-rams-traded-came-back-130000893.html"
+},
+{
+"id": "YAHOO-neworleanssaintsnewskoolaidmckinstryswolfmentality",
+"t": "2026-12-04 21:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "New Orleans Saints News: Kool-Aid McKinstry’s wolf mentality",
+"url": "https://sports.yahoo.com/nfl/articles/orleans-saints-news-kool-aid-130000055.html"
+},
+{
+"id": "YAHOO-carolinapanthers2026fanmailbagtoddwashjalencokerinjuryquestionsandmore",
+"t": "2026-12-04 21:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Carolina Panthers 2026 fan mailbag: Todd Wash, Jalen Coker, injury questions and more!",
+"url": "https://sports.yahoo.com/nfl/articles/carolina-panthers-2026-fan-mailbag-130000843.html"
+},
+{
+"id": "YAHOO-scoutingtheenemymiamidolphins",
+"t": "2026-12-04 21:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Scouting the Enemy: Miami Dolphins",
+"url": "https://sports.yahoo.com/nfl/articles/scouting-enemy-miami-dolphins-130000277.html"
+},
+{
+"id": "YAHOO-fawningorwarningspeedingticketsstandingtalltooearlytradetalk",
+"t": "2026-12-04 21:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Fawning or Warning? Speeding tickets, standing tall, & too-early trade talk",
+"url": "https://sports.yahoo.com/nba/articles/fawning-warning-speeding-tickets-standing-130000855.html"
+},
+{
+"id": "YAHOO-6picturesoftheraptorsthatsumupthe2000sdecade",
+"t": "2026-12-04 21:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "6 pictures of the Raptors that sum up the 2000s decade",
+"url": "https://sports.yahoo.com/nba/articles/6-pictures-raptors-sum-2000s-130000067.html"
+},
+{
+"id": "YAHOO-minnesotatimberwolves1stquarterreportcardsstarteredition",
+"t": "2026-12-04 21:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Minnesota Timberwolves 1st Quarter Report Cards: Starter Edition",
+"url": "https://sports.yahoo.com/nba/articles/minnesota-timberwolves-1st-quarter-report-130000430.html"
+},
+{
+"id": "YAHOO-miamidolphinsnewsrounduprostermoveskylemccordgrowingandjonericsullivan",
+"t": "2026-12-04 20:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Miami Dolphins news roundup: Roster moves, Kyle McCord growing, and Jon-Eric Sullivan talks draft",
+"url": "https://sports.yahoo.com/nfl/articles/miami-dolphins-news-roundup-roster-123000120.html"
+},
+{
+"id": "YAHOO-nflpredictions4keystoalionsvictoryoverthefalcons",
+"t": "2026-12-04 20:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL predictions: 4 keys to a Lions victory over the Falcons",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-predictions-4-keys-lions-123000335.html"
+},
+{
+"id": "YAHOO-laramsplayoffhopesbegintodwindlewithlosstochiefs",
+"t": "2026-12-04 20:28",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "LA Rams' playoff hopes begin to dwindle with loss to Chiefs",
+"url": "https://sports.yahoo.com/nfl/articles/la-rams-playoff-hopes-begin-122800610.html"
+},
+{
+"id": "YAHOO-laramsplayoffhopesdwindlewithlosstochiefswheretheystand",
+"t": "2026-12-04 20:28",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "LA Rams' playoff hopes dwindle with loss to Chiefs. Where they stand",
+"url": "https://sports.yahoo.com/nfl/articles/la-rams-playoff-hopes-begin-122800610.html"
+},
+{
+"id": "YAHOO-giantscoordinatorscouldbehotcommoditiesthisoffseason",
+"t": "2026-12-04 20:26",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Giants’ coordinators could be hot commodities this offseason",
+"url": "https://sports.yahoo.com/nfl/articles/giants-coordinators-could-hot-commodities-122655705.html"
+},
+{
+"id": "ESPN-mcdanielsdosunmuhavebeentwooffantasysbestbuthowlongwillitlast",
+"t": "2026-12-04 20:24",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "McDaniels, Dosunmu have been two of fantasy's best, but how long will it last?",
+"url": "https://www.espn.com/fantasy/basketball/story/_/id/50679084/fantasy-basketball-timberwolves-mcdaniels-dosunmu-trade"
+},
+{
+"id": "ESPN-whydejountemurraybenefitsinthepelicanssunstrade",
+"t": "2026-12-04 20:24",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Why Dejounte Murray benefits in the Pelicans-Suns trade",
+"url": "https://www.espn.com/fantasy/basketball/story/_/id/50676068/fantasy-basketball-trade-jalen-green-dejounte-murray"
+},
+{
+"id": "YAHOO-bengalsvsbrownsoddsexpertpicksandourpredictionforweek13matchup",
+"t": "2026-12-04 20:05",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bengals vs. Browns odds, expert picks, and our prediction for Week 13 matchup",
+"url": "https://sports.yahoo.com/betting/articles/bengals-vs-browns-odds-expert-120500556.html"
+},
+{
+"id": "YAHOO-postpulpitmailbagwhoremainsbeatableonthepatriotsschedule",
+"t": "2026-12-04 20:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "#PostPulpit mailbag: Who remains beatable on the Patriots schedule?",
+"url": "https://sports.yahoo.com/nfl/articles/postpulpit-mailbag-remains-beatable-patriots-120000767.html"
+},
+{
+"id": "YAHOO-newyorkjetsnewsbrutalfreeagentmisseshauntdefense",
+"t": "2026-12-04 20:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "New York Jets News: Brutal Free Agent Misses Haunt Defense",
+"url": "https://sports.yahoo.com/nfl/articles/york-jets-news-brutal-free-120000427.html"
+},
+{
+"id": "YAHOO-tennesseetitansnewsgettingreadytofacethecommanders",
+"t": "2026-12-04 20:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Tennessee Titans news: Getting ready to face the Commanders",
+"url": "https://sports.yahoo.com/nfl/articles/tennessee-titans-news-getting-ready-120000069.html"
+},
+{
+"id": "YAHOO-plaschkeramsthrewawaytheirseasonwhentheyfailedtoactattradedeadline",
+"t": "2026-12-04 20:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Plaschke: Rams threw away their season when they failed to act at trade deadline",
+"url": "https://sports.yahoo.com/nfl/articles/plaschke-rams-threw-away-season-120000801.html"
+},
+{
+"id": "YAHOO-nflrevealsitslasuperbowlplanshereseverythingyouneedtoknow",
+"t": "2026-12-04 20:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL reveals its L.A. Super Bowl plans: Here's everything you need to know",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-reveals-l-super-bowl-120000114.html"
+},
+{
+"id": "YAHOO-cowboysnewsjerryjonesdallasstilltryingfortheplayoffs",
+"t": "2026-12-04 20:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cowboys news: Jerry Jones, Dallas still trying for the playoffs",
+"url": "https://sports.yahoo.com/nfl/articles/cowboys-news-jerry-jones-dallas-120000087.html"
+},
+{
+"id": "PFF-the10bestnflplayermatchupstowatchinweek13",
+"t": "2026-12-04 20:00",
+"sport": "NFL",
+"src": "PFF",
+"kind": "news",
+"title": "The 10 best NFL player matchups to watch in Week 13",
+"url": "https://www.pff.com/news/the-10-best-nfl-player-matchups-to-watch-in-week-13-2/"
+}
+],
+"trending": {
+"NBA": [
+{
+"n": "Joan Beringer",
+"team": "MIN",
+"pos": "C",
+"adds": 16128
+},
+{
+"n": "Brice Sensabaugh",
+"team": "UTA",
+"pos": "SF",
+"adds": 11601
+},
+{
+"n": "Dominick Barlow",
+"team": "PHI",
+"pos": "PF",
+"adds": 10325
+},
+{
+"n": "Jamal Shead",
+"team": "TOR",
+"pos": "PG",
+"adds": 7280
+},
+{
+"n": "Scoot Henderson",
+"team": "POR",
+"pos": "PG",
+"adds": 7200
+},
+{
+"n": "Isaiah Joe",
+"team": "DET",
+"pos": "SG",
+"adds": 5776
+},
+{
+"n": "Cam Spencer",
+"team": "MEM",
+"pos": "SG",
+"adds": 3627
+},
+{
+"n": "Jaxson Hayes",
+"team": "UTA",
+"pos": "C",
+"adds": 3290
+},
+{
+"n": "Aaron Wiggins",
+"team": "ATL",
+"pos": "SF",
+"adds": 2664
+},
+{
+"n": "Kyle Kuzma",
+"team": "MIL",
+"pos": "PF",
+"adds": 2574
+},
+{
+"n": "Julian Champagnie",
+"team": "SAS",
+"pos": "SF",
+"adds": 2556
+},
+{
+"n": "Keaton Wagler",
+"team": "LAC",
+"pos": "PG",
+"adds": 1872
+}
+],
+"NFL": [
+{
+"n": "Devin Singletary",
+"team": "NYG",
+"pos": "RB",
+"adds": 1208943
+},
+{
+"n": "Sean Tucker",
+"team": "TB",
+"pos": "RB",
+"adds": 320247
+},
+{
+"n": "Treylon Burks",
+"team": "WAS",
+"pos": "WR",
+"adds": 125573
+},
+{
+"n": "Elic Ayomanor",
+"team": "TEN",
+"pos": "WR",
+"adds": 122640
+},
+{
+"n": "AJ Barner",
+"team": "SEA",
+"pos": "TE",
+"adds": 120504
+},
+{
+"n": "Chris Rodriguez Jr.",
+"team": "JAX",
+"pos": "RB",
+"adds": 119016
+},
+{
+"n": "Sam Roush",
+"team": "CHI",
+"pos": "TE",
+"adds": 115150
+},
+{
+"n": "Malachi Fields",
+"team": "NYG",
+"pos": "WR",
+"adds": 115070
+},
+{
+"n": "Devaughn Vele",
+"team": "NO",
+"pos": "WR",
+"adds": 93828
+},
+{
+"n": "Simi Fehoko",
+"team": "ARI",
+"pos": "WR",
+"adds": 70672
+},
+{
+"n": "Joe Milton",
+"team": "PHI",
+"pos": "QB",
+"adds": 69756
+},
+{
+"n": "Kyle Pitts Sr.",
+"team": "ATL",
+"pos": "TE",
+"adds": 62272
+}
+]
+},
+"names": {
+"nba:2050": {
+"n": "De'Andre Hunter",
+"team": "SAC",
+"pos": "PF"
+},
+"nba:4883": {
+"n": "Brayden Burries",
+"team": "MIL",
+"pos": "PG"
+},
+"nba:2265": {
+"n": "Charles Bassey",
+"team": "GSW",
+"pos": "C"
+},
+"nba:1907": {
+"n": "Svi Mykhailiuk",
+"team": "UTA",
+"pos": "SF"
+},
+"nba:2145": {
+"n": "Tre Jones",
+"team": "CHI",
+"pos": "SG"
+},
+"nba:2723": {
+"n": "Ja'Kobe Walter",
+"team": "TOR",
+"pos": "SG"
+},
+"nba:1265": {
+"n": "Jrue Holiday",
+"team": "POR",
+"pos": "PG"
+},
+"nba:2329": {
+"n": "Sam Hauser",
+"team": "BOS",
+"pos": "PF"
+},
+"nba:2582": {
+"n": "Taylor Hendricks",
+"team": "MEM",
+"pos": "C"
+},
+"nba:1972": {
+"n": "De'Anthony Melton",
+"team": "GSW",
+"pos": "SG"
+},
+"nba:2258": {
+"n": "Quentin Grimes",
+"team": "LAL",
+"pos": "SG"
+},
+"nba:2752": {
+"n": "Cam Spencer",
+"team": "MEM",
+"pos": "SG"
+},
+"nfl:10219": {
+"n": "Chris Rodriguez Jr.",
+"team": "JAX",
+"pos": "RB"
+},
+"nfl:5995": {
+"n": "Justice Hill",
+"team": "BAL",
+"pos": "RB"
+},
+"nfl:13269": {
+"n": "Fernando Mendoza",
+"team": "LV",
+"pos": "QB"
+},
+"nfl:12483": {
+"n": "Jack Bech",
+"team": "LV",
+"pos": "WR"
+},
+"nfl:12540": {
+"n": "Chimere Dike",
+"team": "TEN",
+"pos": "WR"
+},
+"nfl:WAS": {
+"n": "Washington Commanders",
+"team": "WAS",
+"pos": "DEF"
+},
+"nfl:12718": {
+"n": "Konata Mumpfield",
+"team": "LAR",
+"pos": "WR"
+},
+"nfl:13317": {
+"n": "Ted Hurst III",
+"team": "TB",
+"pos": "WR"
+},
+"nfl:8135": {
+"n": "Treylon Burks",
+"team": "WAS",
+"pos": "WR"
+},
+"nfl:4147": {
+"n": "Samaje Perine",
+"team": "CIN",
+"pos": "RB"
+},
+"nfl:4066": {
+"n": "Evan Engram",
+"team": "DEN",
+"pos": "TE"
+},
+"nfl:12533": {
+"n": "Jacory Croskey-Merritt",
+"team": "WAS",
+"pos": "RB"
+},
+"nba:4889": {
+"n": "Bennett Stirtz",
+"team": "OKC",
+"pos": "PG"
+},
+"nba:2156": {
+"n": "Jalen Smith",
+"team": "CHI",
+"pos": "C"
+},
+"nba:2065": {
+"n": "Keldon Johnson",
+"team": "SAS",
+"pos": "PF"
+},
+"nfl:NYG": {
+"n": "New York Giants",
+"team": "NYG",
+"pos": "DEF"
+},
+"nba:2457": {
+"n": "Christian Braun",
+"team": "DEN",
+"pos": "SG"
+},
+"nba:2494": {
+"n": "Julian Champagnie",
+"team": "SAS",
+"pos": "SF"
+},
+"nfl:3271": {
+"n": "Tyler Higbee",
+"team": "LAR",
+"pos": "TE"
+},
+"nfl:CLE": {
+"n": "Cleveland Browns",
+"team": "CLE",
+"pos": "DEF"
+},
+"nba:1759": {
+"n": "Luke Kornet",
+"team": "SAS",
+"pos": "C"
+},
+"nba:2091": {
+"n": "Cameron Johnson",
+"team": "DEN",
+"pos": "SF"
+},
+"nba:4871": {
+"n": "Mikel Brown Jr.",
+"team": "BKN",
+"pos": "PG"
+},
+"nba:2125": {
+"n": "Isaiah Joe",
+"team": "DET",
+"pos": "SG"
+},
+"nfl:4017": {
+"n": "Deshaun Watson",
+"team": "CLE",
+"pos": "QB"
+},
+"nba:2617": {
+"n": "Jalen Slawson",
+"team": "IND",
+"pos": "PF"
+},
+"nba:1964": {
+"n": "Donte DiVincenzo",
+"team": "MIN",
+"pos": "SG"
+},
+"nfl:12496": {
+"n": "Tai Felton",
+"team": "MIN",
+"pos": "WR"
+},
+"nba:2009": {
+"n": "Kevin Porter Jr.",
+"team": "",
+"pos": "PG"
+},
+"nba:1899": {
+"n": "Landry Shamet",
+"team": "NYK",
+"pos": "SG"
+},
+"nfl:4972": {
+"n": "Mason Rudolph",
+"team": "PIT",
+"pos": "QB"
+},
+"nfl:NE": {
+"n": "New England Patriots",
+"team": "NE",
+"pos": "DEF"
+},
+"nfl:1373": {
+"n": "Geno Smith",
+"team": "NYJ",
+"pos": "QB"
+},
+"nba:1801": {
+"n": "Alex Caruso",
+"team": "OKC",
+"pos": "PF"
+},
+"nba:1718": {
+"n": "Jakob Poeltl",
+"team": "TOR",
+"pos": "C"
+},
+"nba:2622": {
+"n": "Sidy Cissoko",
+"team": "POR",
+"pos": "PF"
+},
+"nfl:11557": {
+"n": "Joe Milton",
+"team": "PHI",
+"pos": "QB"
+},
+"nba:2776": {
+"n": "Daniss Jenkins",
+"team": "DET",
+"pos": "PG"
+},
+"nfl:13322": {
+"n": "Sam Roush",
+"team": "CHI",
+"pos": "TE"
+},
+"nba:4868": {
+"n": "Christian Anderson",
+"team": "CHA",
+"pos": "PG"
+},
+"nba:1583": {
+"n": "Jusuf Nurkić",
+"team": "UTA",
+"pos": "C"
+},
+"nfl:11631": {
+"n": "Brian Thomas Jr.",
+"team": "JAX",
+"pos": "WR"
+},
+"nfl:13394": {
+"n": "Josh Cameron",
+"team": "JAX",
+"pos": "WR"
+},
+"nfl:5947": {
+"n": "Jakobi Meyers",
+"team": "JAX",
+"pos": "WR"
+},
+"nfl:9480": {
+"n": "Brenton Strange",
+"team": "JAX",
+"pos": "TE"
+},
+"nba:1941": {
+"n": "Kevin Huerter",
+"team": "DET",
+"pos": "SG"
+},
+"nfl:12773": {
+"n": "DJ Uiagalelei",
+"team": "LAC",
+"pos": "QB"
+},
+"nfl:11565": {
+"n": "J.J. McCarthy",
+"team": "NYG",
+"pos": "QB"
+},
+"nba:2492": {
+"n": "Dominick Barlow",
+"team": "PHI",
+"pos": "PF"
+},
+"nba:2477": {
+"n": "Jabari Walker",
+"team": "PHI",
+"pos": "C"
+},
+"nba:2620": {
+"n": "Scoot Henderson",
+"team": "POR",
+"pos": "PG"
+},
+"nfl:12545": {
+"n": "Tyler Shough",
+"team": "NO",
+"pos": "QB"
+},
+"nba:1946": {
+"n": "Kenrich Williams",
+"team": "OKC",
+"pos": "PF"
+},
+"nba:2726": {
+"n": "Kel'el Ware",
+"team": "MIL",
+"pos": "C"
+},
+"nfl:2505": {
+"n": "Darren Waller",
+"team": "CAR",
+"pos": "TE"
+},
+"nfl:9482": {
+"n": "Michael Mayer",
+"team": "LV",
+"pos": "TE"
+},
+"nba:2482": {
+"n": "Ousmane Dieng",
+"team": "MIL",
+"pos": "SF"
+},
+"nba:2716": {
+"n": "Terrence Shannon Jr.",
+"team": "MIN",
+"pos": "SF"
+},
+"nfl:6783": {
+"n": "Jerry Jeudy",
+"team": "CLE",
+"pos": "WR"
+},
+"nba:2278": {
+"n": "Cam Thomas",
+"team": "UTA",
+"pos": "SG"
+},
+"nba:2255": {
+"n": "Ayo Dosunmu",
+"team": "MIN",
+"pos": "SG"
+},
+"nfl:13285": {
+"n": "Malachi Fields",
+"team": "NYG",
+"pos": "WR"
+},
+"nfl:12524": {
+"n": "Shedeur Sanders",
+"team": "CLE",
+"pos": "QB"
+},
+"nfl:8111": {
+"n": "Cade Otton",
+"team": "TB",
+"pos": "TE"
+},
+"nfl:4943": {
+"n": "Sam Darnold",
+"team": "SEA",
+"pos": "QB"
+},
+"nfl:11628": {
+"n": "Marvin Harrison Jr.",
+"team": "HOU",
+"pos": "WR"
+},
+"nba:4751": {
+"n": "Derik Queen",
+"team": "NOP",
+"pos": "C"
+},
+"nba:2040": {
+"n": "Ja Morant",
+"team": "POR",
+"pos": "PG"
+},
+"nba:2463": {
+"n": "Ryan Rollins",
+"team": "MIL",
+"pos": "PG"
+},
+"nfl:13294": {
+"n": "Makai Lemon",
+"team": "PHI",
+"pos": "WR"
+},
+"nfl:1433": {
+"n": "Brandon McManus",
+"team": "LAR",
+"pos": "K"
+},
+"nfl:TB": {
+"n": "Tampa Bay Buccaneers",
+"team": "TB",
+"pos": "DEF"
+},
+"nfl:11603": {
+"n": "AJ Barner",
+"team": "SEA",
+"pos": "TE"
+},
+"nfl:SF": {
+"n": "San Francisco 49ers",
+"team": "SF",
+"pos": "DEF"
+},
+"nfl:7553": {
+"n": "Kyle Pitts Sr.",
+"team": "ATL",
+"pos": "TE"
+},
+"nfl:11562": {
+"n": "Spencer Rattler",
+"team": "NO",
+"pos": "QB"
+},
+"nba:1604": {
+"n": "Kelly Oubre Jr.",
+"team": "IND",
+"pos": "PF"
+},
+"nba:2764": {
+"n": "Jamal Shead",
+"team": "TOR",
+"pos": "PG"
+},
+"nba:2587": {
+"n": "Kris Murray",
+"team": "MEM",
+"pos": "SF"
+},
+"nfl:1264": {
+"n": "Justin Tucker",
+"team": "KC",
+"pos": "K"
+},
+"nba:2152": {
+"n": "Precious Achiuwa",
+"team": "SAC",
+"pos": "PF"
+},
+"nba:4747": {
+"n": "Joan Beringer",
+"team": "MIN",
+"pos": "C"
+},
+"nba:2581": {
+"n": "Brice Sensabaugh",
+"team": "UTA",
+"pos": "SF"
+},
+"nba:1713": {
+"n": "Dejounte Murray",
+"team": "PHX",
+"pos": "PG"
+},
+"nfl:9506": {
+"n": "Sean Tucker",
+"team": "TB",
+"pos": "RB"
+},
+"nba:2309": {
+"n": "Jalen Green",
+"team": "NOP",
+"pos": "SG"
+},
+"nfl:4039": {
+"n": "Cooper Kupp",
+"team": "SEA",
+"pos": "WR"
+},
+"nfl:DET": {
+"n": "Detroit Lions",
+"team": "DET",
+"pos": "DEF"
+},
+"nba:1799": {
+"n": "Kyle Kuzma",
+"team": "MIL",
+"pos": "PF"
+},
+"nba:4761": {
+"n": "Khaman Maluach",
+"team": "PHX",
+"pos": "C"
+},
+"nba:2053": {
+"n": "Jaxson Hayes",
+"team": "UTA",
+"pos": "C"
+},
+"nfl:6650": {
+"n": "Chase McLaughlin",
+"team": "TB",
+"pos": "K"
+},
+"nfl:6130": {
+"n": "Devin Singletary",
+"team": "NYG",
+"pos": "RB"
+},
+"nba:2299": {
+"n": "Aaron Wiggins",
+"team": "ATL",
+"pos": "SF"
+},
+"nfl:11834": {
+"n": "Devaughn Vele",
+"team": "NO",
+"pos": "WR"
+},
+"nfl:12499": {
+"n": "Elic Ayomanor",
+"team": "TEN",
+"pos": "WR"
+},
+"nfl:7812": {
+"n": "Simi Fehoko",
+"team": "ARI",
+"pos": "WR"
+},
+"nba:4881": {
+"n": "Keaton Wagler",
+"team": "LAC",
+"pos": "PG"
+}
+}
+}

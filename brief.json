@@ -1,0 +1,50 @@
+{
+"v": 3,
+"asof": "2026-12-04",
+"label": "NY close Fri 04 Dec",
+"made": "2026-12-05 07:25",
+"tone": "Risk-off: stocks sold off, yields lower, dollar steady, oil lower; kiwi led G10 losses; gold up sharply.",
+"items": [
+{
+"k": "cb",
+"label": "Central banks",
+"e": "🏛",
+"t": "ECB May Lift Rates to Level That Squeezes Growth, Nagel Says",
+"src": "BBG",
+"url": "https://www.bloomberg.com/news/articles/2026-12-04/ecb-may-lift-rates-to-level-that-squeezes-growth-nagel-says"
+},
+{
+"k": "rates",
+"label": "Rates",
+"e": "📉",
+"t": "U.S. Treasury yields fall after shock payrolls contraction",
+"src": "INV",
+"url": "https://www.investing.com/news/forex-news/german-bunds-rally-toward-3rd-weekly-gain-on-ai-selloff-payrolls-caution-5066502"
+},
+{
+"k": "fx",
+"label": "FX",
+"e": "💱",
+"t": "Little dollar threats, everywhere",
+"src": "FT",
+"url": "https://www.ft.com/content/d2306392-30dc-44fa-bdcf-1968484b0249"
+},
+{
+"k": "eq",
+"label": "Equities",
+"e": "📈",
+"t": "Nvidia Slides 8% on Filing Concerns as Anthropic Surges Ahead of Nasdaq 100 Debut | Closing Bell",
+"src": "BBG",
+"url": "https://www.bloomberg.com/news/videos/2026-12-04/nvidia-slides-as-anthropic-surges-closing-bell-video"
+},
+{
+"k": "cmd",
+"label": "Commodities",
+"e": "🛢",
+"t": "Trump Loses Bid to Sell Seized Oil Tanker in Sanctions Blow",
+"src": "BBG",
+"url": "https://www.bloomberg.com/news/articles/2026-12-04/trump-loses-bid-to-sell-seized-oil-tanker-in-sanctions-blow"
+}
+],
+"note": "Headlines from the NY session (6pm–7am SGT). Tone from the day's moves."
+}
