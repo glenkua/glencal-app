@@ -1804,15 +1804,28 @@
     var all = allEntries();
     all.forEach(function (i) { var c = catOf(i); counts[c] = (counts[c] || 0) + 1; });
     counts.finance = financeItems().filter(function (x) { return x.date >= todayISO; }).length;
-    var html = '<button class="chip" type="button" data-cat="all" aria-pressed="' + allOn() + '">All<span class="n">' + all.length + '</span></button>';
-    chipOrder().forEach(function (id) {
-      if (!counts[id] && !ALWAYS[id]) return;
-      var on = id === 'finance' ? econMode : (!econMode && !hiddenCats[id]);
-      html += '<button class="chip' + (id === 'finance' ? ' fin' : '') + (on ? '' : ' off') + '" type="button" data-cat="' + id + '" aria-pressed="' + on + '">' +
-        esc(chipLabel(id)) + '<span class="n">' + (counts[id] || 0) + '</span></button>';
-    });
-    $('chips').innerHTML = html;
+    // three buttons: ALL, ECON, and FILTER (pick categories in a list, like a spreadsheet filter)
+    renderChips.counts = counts;
+    var off = Object.keys(hiddenCats).filter(function (id) { return GC.CAT_BY_ID[id] && id !== 'finance'; }).length;
+    var shown = all.filter(function (i) { return !hiddenCats[catOf(i)]; }).length;
+    $('chips').innerHTML = '<button class="chip" type="button" data-cat="all" aria-pressed="' + allOn() + '">All<span class="n">' + all.length + '</span></button>' +
+      '<button class="chip fin" type="button" data-cat="finance" aria-pressed="' + econMode + '">' + esc(chipLabel('finance')) + '<span class="n">' + (counts.finance || 0) + '</span></button>' +
+      '<button class="chip' + (off ? ' filt' : '') + '" type="button" data-cat="filter" aria-pressed="' + (!econMode && off > 0) + '">Filter' +
+        (off ? '<span class="n">' + shown + ' · ' + off + ' off</span>' : ' ▾') + '</button>';
   }
+  function showFilter() {   // tick the categories to show; "Select all" ticks or clears them all
+    var counts = renderChips.counts || {}, ids = chipOrder().filter(function (id) { return id !== 'finance' && (counts[id] || ALWAYS[id] || hiddenCats[id]); });
+    openSheet('<h2>Show in Calendar</h2><div class="f cfl">' +
+      '<label class="chk cfrow cfall"><input type="checkbox" id="cf-all"' + (ids.every(function (id) { return !hiddenCats[id]; }) ? ' checked' : '') + '><span>Select all</span></label>' +
+      ids.map(function (id) {
+        return '<label class="chk cfrow"><input type="checkbox" class="cfx" data-cf="' + id + '"' + (hiddenCats[id] ? '' : ' checked') + '><span>' + esc(chipLabel(id)) + '</span><span class="n">' + (counts[id] || 0) + '</span></label>';
+      }).join('') + '</div>' +
+      '<div class="actions"><button class="btn link grow" type="button" data-act="arrange">Change order</button><button class="btn" type="button" data-act="close">Cancel</button><button class="btn primary" type="button" data-act="cf-apply">Apply</button></div>');
+  }
+  $('sheet').addEventListener('change', function (e) {
+    if (e.target.id === 'cf-all') $('sheet').querySelectorAll('.cfx').forEach(function (c) { c.checked = e.target.checked; });
+    else if (e.target.classList && e.target.classList.contains('cfx')) { var cs = $('sheet').querySelectorAll('.cfx'); $('cf-all').checked = [].every.call(cs, function (c) { return c.checked; }); }
+  });
 
   // ---- hold any category to rearrange the order ----
   function showArrange() {
@@ -1994,7 +2007,9 @@
     return '<div class="f">' +
       '<label>What<textarea id="title-' + n + '" class="ttl" rows="2" placeholder="e.g. Meet Sarah">' + esc(i.title) + '</textarea></label>' +
       '<label>Date<input id="date-' + n + '" type="date" value="' + esc(i.date) + '"></label>' +
-      '<label>Time (optional)<input id="time-' + n + '" value="' + esc(GC.fmtTime(i.time)) + '" placeholder="3pm"></label>' +
+      '<label>Time (optional)<span class="tmrow"><input id="time-' + n + '" value="' + esc(GC.fmtTime(i.time)) + '" placeholder="3pm, or tap 🕐">' +
+        '<span class="btn tbtn" aria-label="Pick start time">🕐<input type="time" class="tpick" id="tps-' + n + '" data-tp="' + n + ':s" value="' + esc(timeParts(i.time)[0]) + '"></span>' +
+        '<span class="btn tbtn" aria-label="Pick end time">→🕐<input type="time" class="tpick" id="tpe-' + n + '" data-tp="' + n + ':e" value="' + esc(timeParts(i.time)[1]) + '"></span></span></label>' +
       '<label>Place (optional)<span class="plrow"><input id="place-' + n + '" value="' + esc(i.place) + '" placeholder="e.g. Jumbo Seafood Riverside"' +
         (i.geo ? ' data-lat="' + i.geo.lat + '" data-lng="' + i.geo.lng + '" data-picked="' + esc(i.place) + '"' : '') + ' enterkeyhint="search">' +
         '<button type="button" class="btn plbtn" data-plsearch="' + n + '" aria-label="Search maps">🔎</button></span></label>' +
@@ -2085,28 +2100,65 @@
     };
     document.head.appendChild(sc);
   }
-  function apFind(q) {
-    q = q.trim().toLowerCase(); if (!q || !AP) return [];
+  // terminals of busy airports (others: type the terminal yourself)
+  var TERMINALS = { SIN: ['T1', 'T2', 'T3', 'T4'], HND: ['T1', 'T2', 'T3'], NRT: ['T1', 'T2', 'T3'], KIX: ['T1', 'T2'], HKG: ['T1', 'T2'], ICN: ['T1', 'T2'],
+    TPE: ['T1', 'T2'], PVG: ['T1', 'T2'], PEK: ['T2', 'T3'], CAN: ['T1', 'T2'], KUL: ['T1', 'T2'], CGK: ['T1', 'T2', 'T3'], MNL: ['T1', 'T2', 'T3'], DMK: ['T1', 'T2'],
+    DEL: ['T1', 'T2', 'T3'], BOM: ['T1', 'T2'], DXB: ['T1', 'T2', 'T3'], LHR: ['T2', 'T3', 'T4', 'T5'], LGW: ['North', 'South'], FRA: ['T1', 'T2'], MUC: ['T1', 'T2'],
+    SYD: ['T1', 'T2', 'T3'], MEL: ['T1', 'T2', 'T3', 'T4'], PER: ['T1', 'T2', 'T3', 'T4'], AKL: ['International', 'Domestic'], JFK: ['T1', 'T4', 'T5', 'T7', 'T8'], SFO: ['T1', 'T2', 'T3', 'International'] };
+  function termName(t) { return /^T\d+$/i.test(t) ? 'Terminal ' + t.slice(1) : /^(north|south)$/i.test(t) ? t + ' Terminal' : t + ' Terminal'; }
+  function apFind(q) {   // [{a: airport, term: 'T3' or ''}]
+    q = q.trim().toLowerCase().replace(/\s+/g, ' '); if (!q || !AP) return [];
+    var term = '', m = q.match(/^(.*?)[\s,]*\b(?:terminal|term|t)\s*(\d{1,2}[a-z]?)$/) || q.match(/^(.*?)[\s,]*\b(north|south|international|domestic)(?:\s+terminal)?$/);
+    var m2 = !m && q.match(/^(?:terminal|t)\s*(\d{1,2})\s+(.+)$/);
+    if (m && m[1]) { q = m[1].trim(); term = m[2]; } else if (m2) { q = m2[2].trim(); term = m2[1]; }
+    var toks = q.split(' ').filter(function (w) { return w && w !== 'airport' && w !== 'intl' && w !== 'international'; });
+    if (!toks.length) toks = q.split(' ');
     var res = [];
     AP.list.forEach(function (a, i) {
-      var c = a.code.toLowerCase(), sc = c === q ? 0 : c.indexOf(q) === 0 && q.length <= 3 ? 1 : a.city.toLowerCase().indexOf(q) === 0 ? 2 : (' ' + a.hay).indexOf(' ' + q) >= 0 ? 3 : a.hay.indexOf(q) >= 0 ? 4 : -1;
+      var c = a.code.toLowerCase(), hay = ' ' + a.hay, sc = -1;
+      if (toks.length === 1) {
+        var w = toks[0];
+        sc = c === w ? 0 : c.indexOf(w) === 0 && w.length <= 3 ? 1 : a.city.toLowerCase().indexOf(w) === 0 ? 2 : hay.indexOf(' ' + w) >= 0 ? 3 : a.hay.indexOf(w) >= 0 ? 4 : -1;
+      } else if (toks.every(function (w) { return hay.indexOf(' ' + w) >= 0 || c === w; })) sc = 3;
+      else if (toks.every(function (w) { return a.hay.indexOf(w) >= 0; })) sc = 4;
       if (sc >= 0) res.push([sc, i, a]);
     });
-    return res.sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; }).slice(0, 6).map(function (x) { return x[2]; });
+    res.sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; });
+    var out = [];
+    if (term) {   // "changi t3": that terminal first (or all terminals of the airport if that one isn't listed)
+      res.slice(0, 3).forEach(function (r) {
+        var ts = TERMINALS[r[2].code] || [], want = term.toLowerCase().replace(/^t/, '');
+        var hit = ts.filter(function (t) { return t.toLowerCase().replace(/^t/, '') === want || t.toLowerCase().indexOf(term.toLowerCase()) === 0; });
+        (hit.length ? hit : ts).forEach(function (t) { out.push({ a: r[2], term: t }); });
+        if (!ts.length) out.push({ a: r[2], term: /^\d/.test(term) ? 'T' + term.toUpperCase() : term.charAt(0).toUpperCase() + term.slice(1) });
+      });
+    }
+    res.slice(0, 6).forEach(function (r) { if (!out.some(function (o) { return o.a === r[2] && !o.term; })) out.push({ a: r[2], term: '' }); });
+    return out.slice(0, 7);
+  }
+  function termChips(side) {   // under a terminal box: the terminals of the airport in the box next to it
+    var k = side.split('-'), code = ($('f-' + k[0] + '-' + k[1]) || {}).value, box = $('tc-' + side); if (!box) return;
+    var ts = TERMINALS[String(code || '').trim().toUpperCase()] || [];
+    box.innerHTML = ts.map(function (t) { return '<button type="button" class="chip" data-term="' + side + ':' + t + '">' + esc(t) + '</button>'; }).join('');
+    box.hidden = !ts.length;
   }
   function apSuggest(id) {
-    var inp = $(id), box = $('ap-' + id.slice(2)); if (!inp || !box) return;
+    var inp = $(id), side = id.slice(2), box = $('ap-' + side); if (!inp || !box) return;
+    termChips(side);
     var list = apFind(inp.value);
-    if (!list.length || (list[0].code === inp.value.trim().toUpperCase() && list.length === 1)) { box.hidden = true; return; }
+    if (!list.length || (list.length === 1 && !list[0].term && list[0].a.code === inp.value.trim().toUpperCase())) { box.hidden = true; return; }
     box.hidden = false; box.dataset.shown = Date.now();
-    box.innerHTML = list.map(function (a) {
-      return '<button type="button" class="plhit aphit" data-ap="' + id + ':' + a.code + '"><b><i class="apc">' + a.code + '</i>' + esc(a.name) + '</b><span>' + esc([a.city, a.country].filter(Boolean).join(', ')) + '</span></button>';
+    box.innerHTML = list.map(function (o) {
+      var a = o.a;
+      return '<button type="button" class="plhit aphit" data-ap="' + id + ':' + a.code + ':' + esc(o.term) + '"><b><i class="apc">' + a.code + (o.term ? ' ' + esc(o.term) : '') + '</i>' +
+        esc(o.term ? a.name.replace(/ (International )?Airport$/, '') + ' · ' + termName(o.term) : a.name) + '</b><span>' + esc([a.city, a.country].filter(Boolean).join(', ')) + '</span></button>';
     }).join('');
   }
   function apLabel(code) { var a = AP && AP.by[code]; return a ? a.city || a.name : ''; }
-  function apLink(code) {
-    var a = AP && AP.by[code]; if (!a) return esc(code || '?');
-    return '<a href="https://maps.apple.com/?ll=' + a.lat + ',' + a.lng + '&q=' + encodeURIComponent(a.name) + '" target="_blank" rel="noopener noreferrer">' + esc(code) + '</a>';
+  function apText(code, term) { return (code || '?') + (term ? ' ' + term : ''); }
+  function apLink(code, term) {
+    var a = AP && AP.by[code]; if (!a) return esc(apText(code, term));
+    return '<a href="https://maps.apple.com/?' + (term ? '' : 'll=' + a.lat + ',' + a.lng + '&') + 'q=' + encodeURIComponent(a.name + (term ? ' ' + termName(term) : '')) + '" target="_blank" rel="noopener noreferrer">' + esc(apText(code, term)) + '</a>';
   }
   $('sheet').addEventListener('input', function (e) {
     var id = e.target.id || '';
@@ -2121,7 +2173,14 @@
   });
   $('sheet').addEventListener('click', function (e) {
     var b = e.target.closest('[data-plsearch]'); if (b) { placeSearch(b.getAttribute('data-plsearch'), 'tap'); return; }
-    var ap = e.target.closest('[data-ap]'); if (ap) { var kk = ap.getAttribute('data-ap').split(':'); $(kk[0]).value = kk[1]; $('ap-' + kk[0].slice(2)).hidden = true; return; }
+    var ap = e.target.closest('[data-ap]');
+    if (ap) {
+      var kk = ap.getAttribute('data-ap').split(':'), side = kk[0].slice(2), tp = side.split('-');
+      $(kk[0]).value = kk[1]; $('ap-' + side).hidden = true;
+      var tb = $('f-' + tp[0] + 'T-' + tp[1]); if (tb && (kk[2] || TERMINALS[kk[1]])) tb.value = kk[2] || (tb.value && (TERMINALS[kk[1]] || []).indexOf(tb.value) >= 0 ? tb.value : '');
+      termChips(side); return;
+    }
+    var tc = e.target.closest('[data-term]'); if (tc) { var tt = tc.getAttribute('data-term').split(':'), ts = tt[0].split('-'); $('f-' + ts[0] + 'T-' + ts[1]).value = tt[1]; return; }
     var h = e.target.closest('[data-plpick]'); if (h) { var k = h.getAttribute('data-plpick').split(':'); placePick(k[0], +k[1]); }
   });
   $('sheet').addEventListener('click', function (e) {
@@ -2135,11 +2194,33 @@
   });
   $('sheet').addEventListener('change', function (e) {
     var id = e.target.id || '';
+    var hm = id.match(/^h-in-(\d+)$/);
+    if (hm && GC.fromISOok(e.target.value)) {   // check-out moves to at least the next day
+      var ho = $('h-out-' + hm[1]); if (ho && (!GC.fromISOok(ho.value) || ho.value <= e.target.value)) ho.value = dayAfter(e.target.value);
+      tripDateLimits();
+    }
+    if (id === 'tr-start' && GC.fromISOok(e.target.value)) {   // the last day moves to at least the first day
+      var te = $('tr-end'); if (te && (!GC.fromISOok(te.value) || te.value < e.target.value)) te.value = e.target.value;
+      tripDateLimits();
+    }
     if (id.indexOf('rep-') === 0) {   // repeat extras: "every N …" for Custom, and an end date for any repeat
       var n = id.slice(4), v = e.target.value;
       if ($('repx-' + n)) $('repx-' + n).hidden = v === 'none';
       if ($('repc-' + n)) $('repc-' + n).hidden = v !== 'custom';
     }
+  });
+  // ---- time wheels: the phone's own picker, written into the time box as "10:30pm" or "10:30pm–11:15pm" ----
+  function timeParts(t) {   // "22:30–23:15" -> ["22:30", "23:15"]
+    var v = GC.normTime(t || ''), m = /^(\d{2}:\d{2})(?:–(\d{2}:\d{2}))?$/.exec(v);
+    return m ? [m[1], m[2] || ''] : ['', ''];
+  }
+  $('sheet').addEventListener('change', function (e) {
+    var tp = e.target.getAttribute && e.target.getAttribute('data-tp'); if (!tp || !e.target.value) return;
+    var k = tp.split(':'), n = k[0], box = $('time-' + n), pr = timeParts(box.value), st = pr[0], en = pr[1];
+    if (k[1] === 's') { st = e.target.value; if (en && en <= st) en = ''; }
+    else if (!st) st = e.target.value; else en = e.target.value > st ? e.target.value : '';
+    box.value = GC.fmtTime(st + (en ? '–' + en : ''));
+    $('tps-' + n).value = st; $('tpe-' + n).value = en;
   });
   function readFields(n) {
     return { title: $('title-' + n).value.replace(/\s*\n\s*/g, ' ').trim(), date: $('date-' + n).value, time: GC.normTime($('time-' + n).value),
@@ -2259,7 +2340,7 @@
         if (!GC.fromISOok(f.date)) return;
         var arr = flightArr(f);
         out.push({ id: 'tripf-' + t.id + '-' + f.id, tripId: t.id, date: f.date, time: f.dep || '', place: '', cat: 'trips', emoji: '🛫',
-          title: (f.no || 'Flight') + (f.from || f.to ? ' ' + (f.from || '?') + ' → ' + (f.to || '?') : ''),
+          title: (f.no || 'Flight') + (f.from || f.to ? ' ' + apText(f.from, f.fromT) + ' → ' + apText(f.to, f.toT) : ''),
           note: [f.arr ? 'lands ' + GC.fmtTime(f.arr) + (arr !== f.date ? ' (+1)' : '') : '', f.ref ? 'ref ' + f.ref : ''].filter(Boolean).join(' · ') });
       });
     });
@@ -2275,9 +2356,9 @@
     while (d <= end && k < 120) {
       var iso = GC.iso(d), l = dLabel(iso), lines = [];
       (t.flights || []).forEach(function (f) {
-        if (f.date === iso) lines.push([f.dep || '', row(f.dep ? esc(GC.fmtTime(f.dep)) : '', '🛫', '<span><b>' + esc(f.no || 'Flight') + '</b> ' + apLink(f.from) + ' → ' + apLink(f.to) + '</span>' +
+        if (f.date === iso) lines.push([f.dep || '', row(f.dep ? esc(GC.fmtTime(f.dep)) : '', '🛫', '<span><b>' + esc(f.no || 'Flight') + '</b> ' + apLink(f.from, f.fromT) + ' → ' + apLink(f.to, f.toT) + '</span>' +
           '<span class="pl2">' + (apLabel(f.from) && apLabel(f.to) ? esc(apLabel(f.from) + ' → ' + apLabel(f.to)) + ' · ' : '') + (f.arr ? 'lands ' + esc(GC.fmtTime(f.arr)) + (flightArr(f) !== f.date ? ' (+1)' : '') : '') + (f.ref ? ' · ref ' + esc(f.ref) : '') + '</span>')]);
-        else if (flightArr(f) === iso && f.arr) lines.push([f.arr, row(esc(GC.fmtTime(f.arr)), '🛬', '<span>Land · ' + esc(f.no || 'Flight') + ' at ' + apLink(f.to) + (apLabel(f.to) ? ' (' + esc(apLabel(f.to)) + ')' : '') + '</span>')]);
+        else if (flightArr(f) === iso && f.arr) lines.push([f.arr, row(esc(GC.fmtTime(f.arr)), '🛬', '<span>Land · ' + esc(f.no || 'Flight') + ' at ' + apLink(f.to, f.toT) + (apLabel(f.to) ? ' (' + esc(apLabel(f.to)) + ')' : '') + '</span>')]);
       });
       (t.stays || []).forEach(function (h) {
         if (h.out === iso) lines.push(['11:00', row('', '🧳', '<span>Check out · ' + hotelLinks(h) + '</span>')]);
@@ -2322,6 +2403,8 @@
       if (!$('f-no-' + i)) return;
       f.no = v('f-no-' + i).trim().toUpperCase(); f.date = v('f-date-' + i); f.dep = GC.normTime(v('f-dep-' + i)); f.arr = GC.normTime(v('f-arr-' + i));
       f.from = v('f-from-' + i).trim().toUpperCase(); f.to = v('f-to-' + i).trim().toUpperCase(); f.ref = v('f-ref-' + i).trim();
+      var normT = function (x) { x = x.trim(); return /^\d{1,2}[a-z]?$/i.test(x) ? 'T' + x.toUpperCase() : /^t\d/i.test(x) ? x.toUpperCase() : x; };
+      f.fromT = normT(v('f-fromT-' + i)); f.toT = normT(v('f-toT-' + i));
     });
   }
   function tripForm(t, keepDraft) {
@@ -2340,7 +2423,9 @@
         '<div class="two"><label>Flight<input id="f-no-' + i + '" value="' + esc(f.no || '') + '" placeholder="SQ636" autocomplete="off"></label><label>Date<input id="f-date-' + i + '" type="date" value="' + esc(f.date || '') + '"></label></div>' +
         '<div class="two"><label>From<input id="f-from-' + i + '" value="' + esc(f.from || '') + '" placeholder="city or code" autocomplete="off" autocapitalize="characters"></label><label>To<input id="f-to-' + i + '" value="' + esc(f.to || '') + '" placeholder="city or code" autocomplete="off" autocapitalize="characters"></label></div>' +
         '<div class="plres" id="ap-from-' + i + '" hidden></div><div class="plres" id="ap-to-' + i + '" hidden></div>' +
-        '<div class="two"><label>Departs<input id="f-dep-' + i + '" value="' + esc(f.dep ? GC.fmtTime(f.dep) : '') + '" placeholder="11:55pm"></label><label>Lands (local)<input id="f-arr-' + i + '" value="' + esc(f.arr ? GC.fmtTime(f.arr) : '') + '" placeholder="7:30am"></label></div>' +
+        '<div class="two"><label>From terminal<input id="f-fromT-' + i + '" value="' + esc(f.fromT || '') + '" placeholder="e.g. T3" autocomplete="off" autocapitalize="characters"><div class="tchips" id="tc-from-' + i + '" hidden></div></label>' +
+        '<label>To terminal<input id="f-toT-' + i + '" value="' + esc(f.toT || '') + '" placeholder="e.g. T3" autocomplete="off" autocapitalize="characters"><div class="tchips" id="tc-to-' + i + '" hidden></div></label></div>' +
+        '<div class="two"><label>Departs<input id="f-dep-' + i + '" type="time" value="' + esc(f.dep || '') + '"></label><label>Lands (local)<input id="f-arr-' + i + '" type="time" value="' + esc(f.arr || '') + '"></label></div>' +
         '<label>Booking ref (optional)<input id="f-ref-' + i + '" value="' + esc(f.ref || '') + '" autocomplete="off"></label></div>';
     }).join('');
     loadAirports();   // ready before the first letter is typed
@@ -2355,12 +2440,20 @@
       '<div id="tr-err" class="err" hidden></div>' +
       '<div class="actions">' + (t.id ? '<button class="btn danger grow" type="button" data-act="trip-del">Delete</button>' : '') +
       '<button class="btn' + (t.id ? '' : ' grow') + '" type="button" data-act="' + (t.id ? 'trip-view' : 'trips') + '" data-tid="' + esc(t.id) + '">Cancel</button><button class="btn primary" type="button" data-act="trip-save">Save</button></div>');
+    t.flights.forEach(function (f, i) { termChips('from-' + i); termChips('to-' + i); });
+    tripDateLimits();
+  }
+  function dayAfter(iso, n) { return GC.iso(GC.addDays(GC.fromISO(iso), n == null ? 1 : n)); }
+  function tripDateLimits() {   // the date pickers don't offer a last day before the first, or a check-out before the check-in
+    if ($('tr-end')) $('tr-end').min = GC.fromISOok($('tr-start').value) ? $('tr-start').value : '';
+    for (var i = 0; $('h-in-' + i); i++) $('h-out-' + i).min = GC.fromISOok($('h-in-' + i).value) ? dayAfter($('h-in-' + i).value) : '';
   }
   function tripAdd(kind) {
     tripCollect(); var t = tripEd;
     if (kind === 'h') {   // the next hotel starts where the last one ends
       var last = t.stays[t.stays.length - 1];
-      t.stays.push({ id: 'h' + uid(), name: '', in: last ? last.out : t.start, out: t.end, ref: '' });
+      var hin = last ? last.out : t.start, hout = t.end && hin && t.end > hin ? t.end : GC.fromISOok(hin) ? dayAfter(hin) : t.end;
+      t.stays.push({ id: 'h' + uid(), name: '', in: hin, out: hout, ref: '' });
     } else {
       var lf = t.flights[t.flights.length - 1];
       t.flights.push({ id: 'f' + uid(), no: '', date: lf ? t.end : t.start, dep: '', arr: '', from: lf ? lf.to : '', to: lf ? lf.from : '', ref: '' });
@@ -2386,7 +2479,7 @@
     t.stays.sort(function (a, b) { return a.in < b.in ? -1 : 1; }); t.flights.sort(function (a, b) { return (a.date + a.dep) < (b.date + b.dep) ? -1 : 1; });
     var rec = { id: t.id || 't' + uid(), name: t.name.slice(0, 60), dest: t.dest, start: t.start, end: t.end, note: t.note,
       stays: t.stays.map(function (h) { var o = { id: h.id || 'h' + uid(), name: h.name.slice(0, 80), in: h.in, out: h.out, ref: h.ref || '' }; if (h.geo) { o.geo = h.geo; if (h.addr) o.addr = h.addr; } return o; }),
-      flights: t.flights.map(function (f) { return { id: f.id || 'f' + uid(), no: f.no, date: f.date, dep: f.dep || '', arr: f.arr || '', from: f.from || '', to: f.to || '', ref: f.ref || '' }; }) };
+      flights: t.flights.map(function (f) { return { id: f.id || 'f' + uid(), no: f.no, date: f.date, dep: f.dep || '', arr: f.arr || '', from: f.from || '', to: f.to || '', fromT: f.fromT || '', toT: f.toT || '', ref: f.ref || '' }; }) };
     if (t.geo) rec.geo = t.geo;
     trips = trips.filter(function (x) { return x.id !== rec.id; }).concat([rec]);
     persist(); refresh(); showTrip(rec.id); if (tab === 'brief') renderBrief();
@@ -2397,13 +2490,13 @@
     if (t.dest) L.push('📍 ' + t.dest);
     if ((t.stays || []).length) { L.push('', 'Hotels'); t.stays.forEach(function (h) { L.push('• ' + h.name + (h.addr ? ', ' + h.addr : '') + ' · ' + dl(h.in) + ' – ' + dl(h.out) + ' (' + nightsOf(h) + ' night' + (nightsOf(h) === 1 ? '' : 's') + ')' + (h.ref ? ' · ref ' + h.ref : '')); }); }
     if ((t.flights || []).length) { L.push('', 'Flights'); t.flights.forEach(function (f) {
-      L.push('• ' + (f.no || 'Flight') + ' ' + (f.from || '?') + ' → ' + (f.to || '?') + ' · ' + dl(f.date) + (f.dep ? ' ' + GC.fmtTime(f.dep) : '') + (f.arr ? ', lands ' + GC.fmtTime(f.arr) + (flightArr(f) !== f.date ? ' (+1)' : '') : '') + (f.ref ? ' · ref ' + f.ref : ''));
+      L.push('• ' + (f.no || 'Flight') + ' ' + apText(f.from, f.fromT) + ' → ' + apText(f.to, f.toT) + ' · ' + dl(f.date) + (f.dep ? ' ' + GC.fmtTime(f.dep) : '') + (f.arr ? ', lands ' + GC.fmtTime(f.arr) + (flightArr(f) !== f.date ? ' (+1)' : '') : '') + (f.ref ? ' · ref ' + f.ref : ''));
     }); }
     var all = allEntries().filter(function (e) { return e.date >= t.start && e.date <= t.end && !e.finance && !e.tripId && !(e.bill && !e.isDue); });
     var d = GC.fromISO(t.start), end = GC.fromISO(t.end), k = 1;
     while (d <= end && k < 120) {
       var iso = GC.iso(d), day = all.filter(function (e) { return e.date === iso; }).sort(function (a, b) { return (a.time || '') < (b.time || '') ? -1 : 1; }), lines = [];
-      (t.flights || []).forEach(function (f) { if (f.date === iso) lines.push((f.dep ? GC.fmtTime(f.dep) + ' ' : '') + 'Flight ' + (f.no || '') + ' ' + (f.from || '?') + ' → ' + (f.to || '?')); else if (f.arr && flightArr(f) === iso) lines.push(GC.fmtTime(f.arr) + ' Land at ' + (f.to || '?')); });
+      (t.flights || []).forEach(function (f) { if (f.date === iso) lines.push((f.dep ? GC.fmtTime(f.dep) + ' ' : '') + 'Flight ' + (f.no || '') + ' ' + apText(f.from, f.fromT) + ' → ' + apText(f.to, f.toT)); else if (f.arr && flightArr(f) === iso) lines.push(GC.fmtTime(f.arr) + ' Land at ' + apText(f.to, f.toT)); });
       (t.stays || []).forEach(function (h) { if (h.out === iso) lines.push('Check out ' + h.name); if (h.in === iso) lines.push('Check in ' + h.name); });
       day.forEach(function (e) { lines.push((e.time ? GC.fmtTime(e.time) + ' ' : '') + e.title + (e.place ? ' @ ' + e.place.split(',')[0] : '')); });
       L.push('', 'Day ' + k + ' · ' + dl(iso)); lines.length ? lines.forEach(function (x) { L.push('  ' + x); }) : L.push('  Free day');
@@ -2726,7 +2819,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 91b99cd1a3c8</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 8d10e6045988</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {
@@ -2878,11 +2971,8 @@
     var b = e.target.closest('[data-cat]'); if (!b) return;
     if (held) { held = false; return; }
     var cat = b.getAttribute('data-cat');
-    if (cat === 'all') {                                                // ALL: everything on; tap again: everything off
-      if (allOn()) { hiddenCats = {}; GC.CATS.forEach(function (c) { if (c.id !== 'finance') hiddenCats[c.id] = 1; }); }
-      else hiddenCats = {};
-      econMode = false;
-    }
+    if (cat === 'filter') { showFilter(); return; }
+    if (cat === 'all') { hiddenCats = {}; econMode = false; }          // ALL: everything on
     else if (cat === 'finance') econMode = !econMode;                   // ECON: its own view, on/off
     else if (econMode) econMode = false;                                // leaving ECON returns to your filter
     else { if (hiddenCats[cat]) delete hiddenCats[cat]; else hiddenCats[cat] = 1; }   // switch one category off/on
@@ -2918,6 +3008,12 @@
     else if (act === 'drop') { var n = +b.getAttribute('data-n'); drafts[n].dropped = true; $('row-' + n).hidden = true; }
     else if (act === 'save-all') saveAll();
     else if (act === 'save-one') saveOne();
+    else if (act === 'cf-apply') {
+      var none = true; hiddenCats = {};
+      $('sheet').querySelectorAll('.cfx').forEach(function (c) { if (!c.checked) hiddenCats[c.getAttribute('data-cf')] = 1; else none = false; });
+      econMode = false; saveHidden(); closeSheet(); refresh(); jumpToday(false);
+    }
+    else if (act === 'arrange') showArrange();
     else if (act === 'trips') showTrips();
     else if (act === 'trip-new') tripForm({});
     else if (act === 'trip-edit') tripForm(trips.filter(function (x) { return x.id === b.getAttribute('data-tid'); })[0] || {});

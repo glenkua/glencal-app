@@ -345,6 +345,8 @@ div.trev { cursor: default; }
 .plhit span { font-size: 0.78rem; color: var(--muted); }
 .plmaps a { color: var(--cyan); }
 .plhit .plr { font-style: normal; margin-right: 0.35rem; }
+.tchips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+.tchips .chip { font-size: 0.75rem; padding: 0.3rem 0.55rem; }
 .aphit .apc { font-style: normal; font-family: var(--mono); color: var(--amber); margin-right: 0.45rem; }
 .evmaps { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin-top: 0.35rem; }
 .evmaps .chip { text-decoration: none; font-size: 0.75rem; }
@@ -565,6 +567,18 @@ textarea, .f input, .f select, .pw { display: block; font-size: 16px; width: 100
 .f input::-webkit-date-and-time-value { text-align: left; }
 textarea:focus, .f input:focus, .f select:focus, .pw:focus { outline: none; border-color: var(--amber); }
 /* tick boxes: a small square, not a full-width text box */
+/* Calendar filter list */
+.cfl { gap: 0; }
+.f label.chk.cfrow { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; padding: 0.55rem 0.1rem; border-bottom: 1px solid var(--line); font-size: 0.98rem; }
+.f label.chk.cfrow .n { color: var(--muted); font-size: 0.85rem; }
+.f label.chk.cfall { font-weight: 700; border-bottom: 1px solid var(--amber); }
+.chip.filt { border-color: var(--amber); color: var(--amber); }
+/* time wheels: a clear time input over a small button opens the phone's own picker */
+.tmrow { display: flex; gap: 0.35rem; }
+.tmrow > input { flex: 1; min-width: 0; }
+.f .tbtn { position: relative; overflow: hidden; flex: none; display: flex; align-items: center; justify-content: center; padding: 0 0.55rem; font-size: 0.95rem; text-transform: none; letter-spacing: 0; }
+.f .tbtn input.tpick { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; opacity: 0; padding: 0; border: 0; font-size: 16px; }
+.f input[type=time] { text-align: left; }
 .f input[type=checkbox] { flex: none; width: 1.3rem; height: 1.3rem; min-height: 0; padding: 0; margin: 0; border: 1px solid var(--muted); border-radius: 3px; background: var(--bg); position: relative; }
 .f input[type=checkbox]:checked { background: var(--amber); border-color: var(--amber); }
 .f input[type=checkbox]:checked::after { content: ''; position: absolute; left: 0.4rem; top: 0.15rem; width: 0.3rem; height: 0.65rem; border: solid #000; border-width: 0 2px 2px 0; transform: rotate(45deg); }

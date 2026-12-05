@@ -1,6 +1,6 @@
 // Offline support: the app's own files are cached on the phone.
 // A new version installs in the background and waits; it takes over after "Install update" or the next full restart.
-const VERSION = '91b99cd1a3c8';
+const VERSION = '8d10e6045988';
 const CACHE = 'glencal-' + VERSION;
 const FILES = ['./', 'index.html', 'app.js', 'parser.js', 'vault.js', 'holidays.js', 'finance.js', 'push-key.js', 'daily.js', 'gmail.js', 'tools.js', 'manifest.webmanifest',
   'icon-180.png', 'icon-192.png', 'icon-512.png', 'airports.js'];
