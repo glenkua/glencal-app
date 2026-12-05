@@ -1,16 +1,17 @@
-// Offline support: the app's own files are cached on the phone. AI model files are cached separately by web-llm.
+// Offline support: the app's own files are cached on the phone.
 // A new version installs in the background and waits; it takes over after "Install update" or the next full restart.
-const VERSION = '28dbd8584da9';
+const VERSION = 'd168606ef8a6';
 const CACHE = 'glencal-' + VERSION;
 const FILES = ['./', 'index.html', 'app.js', 'parser.js', 'vault.js', 'holidays.js', 'finance.js', 'push-key.js', 'daily.js', 'gmail.js', 'tools.js', 'manifest.webmanifest',
-  'icon-180.png', 'icon-192.png', 'icon-512.png', 'vendor/web-llm-0.2.87.js'];
+  'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('glencal-') && k !== CACHE).map((k) => caches.delete(k))))
+    // old app versions, and the on-device AI files from before AI was removed (several hundred MB on some phones)
+    .then((keys) => Promise.all(keys.filter((k) => (k.startsWith('glencal-') && k !== CACHE) || k.startsWith('webllm')).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('message', (e) => { if (e.data === 'skip-waiting') self.skipWaiting(); });
