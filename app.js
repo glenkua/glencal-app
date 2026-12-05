@@ -680,7 +680,7 @@
       var days = Math.round((GC.fromISO(e.date) - GC.fromISO(todayISO)) / 86400000);
       var title = e.finance ? (e.kind === 'cb' ? '<span class="star">★</span> ' : '') + '<b class="ccy">' + esc(e.ccy) + '</b> ' + esc(e.raw)
         : '<span class="tt">' + esc(e.title) + (e.age ? ' (' + e.age + ')' : '') + (e.isDue ? '<span class="due">' + (e.paid ? 'PAID' : 'DUE') + '</span>' : '') + '</span>';
-      return '<button type="button" class="brow' + (e.finance && e.kind === 'cb' ? ' cb' : '') + (dayLab != null && idx === 0 ? ' dfirst' : '') + '" data-bid="' + esc(e.id) + '">' +
+      return '<button type="button" class="brow' + (e.finance && e.kind === 'cb' ? ' cb' : '') + (e.subId ? ' bsub' : '') + (dayLab != null && idx === 0 ? ' dfirst' : '') + '" data-bid="' + esc(e.id) + '">' +
         (dayLab != null ? '<span class="dl">' + (idx === 0 ? dayLab : '') + '</span>' : '') +
         '<span class="tm">' + (e.time ? esc(GC.fmtTime(e.time)) : '') + '</span><span class="emo" aria-hidden="true">' + (e.emoji || c.emoji) + '</span>' +
         '<span class="t">' + title + (e.place ? (e.finance ? '<span class="pl"> @ ' + esc(e.place) + '</span>' : '<span class="pl2">@ ' + esc(e.place) + '</span>') : '') +
@@ -1884,7 +1884,7 @@
           list.map(function (i, k) {
             var c = GC.CAT_BY_ID[catOf(i)];
             var days = Math.round((GC.fromISO(d) - GC.fromISO(todayISO)) / 86400000);
-            return '<li' + (i.holiday ? ' class="hol"' : i.finance ? ' class="fin' + (i.kind === 'cb' ? ' cb' : '') + '"' : i.bill ? ' class="bill' + (i.paid ? ' paid' : '') + '"' : '') + '>' +
+            return '<li' + (i.holiday ? ' class="hol"' : i.finance ? ' class="fin' + (i.kind === 'cb' ? ' cb' : '') + '"' : i.bill ? ' class="bill' + (i.paid ? ' paid' : '') + '"' : i.subId ? ' class="bill"' : '') + '>' +
               (i.holiday || i.finance || i.bill || i.subId || i.tripId ? '' : '<div class="swipe-del"><button type="button" data-del="' + esc(i.id) + '">DELETE</button></div>') +
               '<button class="item" type="button" data-id="' + esc(i.id) + '">' +
               '<span class="dc">' + (k === 0 ? l.day + ' <span class="w">' + l.dow + '</span>' : '') + '</span>' +
@@ -2355,39 +2355,61 @@
   function showTrip(id) {
     var t = trips.filter(function (x) { return x.id === id; })[0]; if (!t) return showTrips();
     if (!AP && (t.flights || []).length) loadAirports(function () { if (!$('scrim').hidden && $('sheet').querySelector('.trdays[data-tid="' + id + '"]')) showTrip(id); });
-    var st = tripState(t), byDay = {}, all = allEntries().filter(function (e) { return e.date >= t.start && e.date <= t.end && !e.finance && !e.tripId && !(e.bill && !e.isDue); });
+    var st = tripState(t), cap = function (m) { return m.charAt(0) + m.slice(1).toLowerCase(); };
+    var dl = function (iso) { var l = dLabel(iso); return cap(l.dow) + ' ' + l.day + ' ' + cap(l.mon); };
+    var city = function (code) { return apLabel(code) || code || '?'; };
+    // summary: flights and hotels, one line each (booking refs only here)
+    var sum = '';
+    if ((t.flights || []).length) sum += '<div class="tsh">Flights</div>' + t.flights.map(function (f) {
+      return '<div class="tsr"><span class="tsd">' + dl(f.date) + '</span><span><span><b>' + esc(f.no || 'Flight') + '</b> ' + apLink(f.from, f.fromT) + ' → ' + apLink(f.to, f.toT) + '</span>' +
+        '<span class="tss">' + [f.dep ? GC.fmtTime(f.dep) + (f.arr ? ' – ' + GC.fmtTime(f.arr) + (flightArr(f) !== f.date ? ' (+1)' : '') : '') : '', f.ref ? 'ref ' + esc(f.ref) : ''].filter(Boolean).join(' · ') + '</span></span></div>';
+    }).join('');
+    if ((t.stays || []).length) sum += '<div class="tsh">Hotels</div>' + t.stays.map(function (h) {
+      var n = nightsOf(h), a = dLabel(h.in), b2 = dLabel(h.out);
+      return '<div class="tsr"><span class="tsd">' + a.day + (a.mon !== b2.mon ? ' ' + cap(a.mon) : '') + '–' + b2.day + ' ' + cap(b2.mon) + '</span><span>' + hotelLinks(h) +
+        '<span class="tss">' + n + ' night' + (n === 1 ? '' : 's') + (h.ref ? ' · ref ' + esc(h.ref) : '') + '</span></span></div>';
+    }).join('');
+    if ((t.stays || []).length) {   // nights with no hotel (not counting nights on a plane)
+      var gaps = [], g = GC.fromISO(t.start), last = GC.fromISO(t.end);
+      while (g < last) {
+        var gi = GC.iso(g);
+        if (!stayOn(t, gi) && !(t.flights || []).some(function (f) { return f.date === gi && flightArr(f) > gi; })) gaps.push(dl(gi));
+        g = GC.addDays(g, 1);
+      }
+      if (gaps.length) sum += '<div class="tsgap">No hotel yet for ' + gaps.length + ' night' + (gaps.length === 1 ? '' : 's') + ': ' + gaps.join(', ') + '</div>';
+    }
+    // day by day: times on the left, plain text, hotels only when you check in or out
+    var byDay = {}, all = allEntries().filter(function (e) { return e.date >= t.start && e.date <= t.end && !e.finance && !e.tripId && !(e.bill && !e.isDue); });
     all.forEach(function (e) { (byDay[e.date] = byDay[e.date] || []).push(e); });
+    var row = function (tm, html, sub) { return '<div class="trev"><span class="tm">' + tm + '</span><span class="tt"><span>' + html + '</span>' + (sub ? '<span class="pl2">' + sub + '</span>' : '') + '</span></div>'; };
     var days = '', d = GC.fromISO(t.start), end = GC.fromISO(t.end), k = 1;
-    var row = function (tm, emo, html, attr) { return '<div class="trev"' + (attr || '') + '><span class="tm">' + tm + '</span><span class="emo">' + emo + '</span><span class="tt">' + html + '</span></div>'; };
     while (d <= end && k < 120) {
-      var iso = GC.iso(d), l = dLabel(iso), lines = [];
+      var iso = GC.iso(d), lines = [];
       (t.flights || []).forEach(function (f) {
-        if (f.date === iso) lines.push([f.dep || '', row(f.dep ? esc(GC.fmtTime(f.dep)) : '', '🛫', '<span><b>' + esc(f.no || 'Flight') + '</b> ' + apLink(f.from, f.fromT) + ' → ' + apLink(f.to, f.toT) + '</span>' +
-          '<span class="pl2">' + (apLabel(f.from) && apLabel(f.to) ? esc(apLabel(f.from) + ' → ' + apLabel(f.to)) + ' · ' : '') + (f.arr ? 'lands ' + esc(GC.fmtTime(f.arr)) + (flightArr(f) !== f.date ? ' (+1)' : '') : '') + (f.ref ? ' · ref ' + esc(f.ref) : '') + '</span>')]);
-        else if (flightArr(f) === iso && f.arr) lines.push([f.arr, row(esc(GC.fmtTime(f.arr)), '🛬', '<span>Land · ' + esc(f.no || 'Flight') + ' at ' + apLink(f.to, f.toT) + (apLabel(f.to) ? ' (' + esc(apLabel(f.to)) + ')' : '') + '</span>')]);
+        if (f.date === iso) lines.push([f.dep || '00:00', row(f.dep ? esc(GC.fmtTime(f.dep)) : '', 'Fly to ' + esc(city(f.to)) + ' · ' + esc(f.no || 'flight'),
+          esc(apText(f.from, f.fromT) + ' → ' + apText(f.to, f.toT)) + (f.arr && flightArr(f) === f.date ? ' · lands ' + esc(GC.fmtTime(f.arr)) : ''))]);
+        else if (f.arr && flightArr(f) === iso) lines.push([f.arr, row(esc(GC.fmtTime(f.arr)), 'Land in ' + esc(city(f.to)), esc(f.no || '') + ' · ' + esc(apText(f.to, f.toT)))]);
       });
       (t.stays || []).forEach(function (h) {
-        if (h.out === iso) lines.push(['11:00', row('', '🧳', '<span>Check out · ' + hotelLinks(h) + '</span>')]);
-        if (h.in === iso) lines.push(['15:00', row('', '🏨', '<span>Check in · ' + hotelLinks(h) + '</span><span class="pl2">' + nightsOf(h) + ' night' + (nightsOf(h) === 1 ? '' : 's') + (h.ref ? ' · ref ' + esc(h.ref) : '') + '</span>')]);
+        if (h.out === iso) lines.push(['11:00', row('', 'Check out · ' + esc(h.name))]);
+        if (h.in === iso) lines.push(['15:00', row('', 'Check in · ' + hotelLinks(h))]);
       });
       (byDay[iso] || []).forEach(function (e) {
-        var c = GC.CAT_BY_ID[catOf(e)] || GC.CAT_BY_ID.other;
-        lines.push([e.time || '', '<button type="button" class="trev" data-bid="' + esc(e.id) + '"><span class="tm">' + (e.time ? esc(GC.fmtTime(e.time)) : '') + '</span><span class="emo">' + (e.emoji || c.emoji) + '</span>' +
-          '<span class="tt">' + esc(e.title) + (e.place ? '<span class="pl2">@ ' + esc(e.place.split(',')[0]) + '</span>' : '') + '</span></button>']);
+        lines.push([e.time || '', '<button type="button" class="trev" data-bid="' + esc(e.id) + '"><span class="tm">' + (e.time ? esc(GC.fmtTime(e.time)) : '') + '</span>' +
+          '<span class="tt"><span>' + esc(e.title) + '</span>' + (e.place ? '<span class="pl2">' + esc(e.place.split(',')[0]) + '</span>' : '') + '</span></button>']);
       });
-      lines.sort(function (a, b) { return (a[0] || '') < (b[0] || '') ? -1 : (a[0] || '') > (b[0] || '') ? 1 : 0; });
-      var night = stayOn(t, iso), redeye = (t.flights || []).filter(function (f) { return f.date === iso && flightArr(f) > iso; })[0];
-      days += '<div class="trday' + (iso === todayISO ? ' today' : '') + '"><div class="trdh"><b>DAY ' + k + '</b> · ' + l.dow + ' ' + l.day + ' ' + l.mon + '</div>' +
-        (lines.length ? lines.map(function (x) { return x[1]; }).join('') : '<div class="trfree">Free day</div>') +
-        (night ? '<div class="trnight">🌙 ' + esc(night.name) + '</div>' : redeye ? '<div class="trnight">🌙 On ' + esc(redeye.no || 'the flight') + ' overnight</div>' : iso !== t.end ? '<div class="trnight none">🌙 no hotel added</div>' : '') + '</div>';
+      lines.sort(function (x, y) { return x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0; });
+      days += '<div class="trday' + (iso === todayISO ? ' today' : '') + (lines.length ? '' : ' free') + '"><div class="trdh"><b>Day ' + k + '</b> ' + dl(iso) + (lines.length ? '' : ' · free') + '</div>' +
+        lines.map(function (x) { return x[1]; }).join('') + '</div>';
       d = GC.addDays(d, 1); k++;
     }
-    openSheet('<div class="ev"><div class="evcat">✈️ Trip</div><div class="evt">' + esc(t.name) + '</div>' +
-      '<div class="trhead"><span>' + tripRange(t) + ' · ' + st.len + ' day' + (st.len === 1 ? '' : 's') + '</span><span class="evrel' + (st.when === 'past' ? ' past' : ' soon') + '">' + st.label + '</span></div>' +
-      (t.dest ? '<div class="evl"><span class="evi">📍</span><span><a href="' + (t.geo ? 'https://maps.apple.com/?ll=' + t.geo.lat + ',' + t.geo.lng + '&q=' + encodeURIComponent(t.dest.split(',')[0]) : 'https://maps.apple.com/?q=' + encodeURIComponent(t.dest)) + '" target="_blank" rel="noopener noreferrer">' + esc(t.dest) + '</a></span></div>' : '') +
-      ((t.stays || []).length ? '<div class="evl"><span class="evi">🏨</span><span>' + t.stays.map(function (h) { var a = dLabel(h.in), b = dLabel(h.out); return hotelLinks(h) + ' <span class="small">' + a.day + ' ' + a.mon + ' – ' + b.day + ' ' + b.mon + '</span>'; }).join('<br>') + '</span></div>' : '') +
+    var destUrl = t.dest ? (t.geo ? 'https://maps.apple.com/?ll=' + t.geo.lat + ',' + t.geo.lng + '&q=' + encodeURIComponent(t.dest.split(',')[0]) : 'https://maps.apple.com/?q=' + encodeURIComponent(t.dest)) : '';
+    openSheet('<div class="ev trv"><div class="evt">' + esc(t.name) + '</div>' +
+      '<div class="trhead"><span>' + tripRange(t) + ' · ' + st.len + ' day' + (st.len === 1 ? '' : 's') + (t.dest ? ' · <a href="' + destUrl + '" target="_blank" rel="noopener noreferrer">' + esc(t.dest.split(',')[0]) + '</a>' : '') + '</span>' +
+        '<span class="evrel' + (st.when === 'past' ? ' past' : ' soon') + '">' + st.label + '</span></div>' +
+      (sum ? '<div class="trsum">' + sum + '</div>' : '') +
       (t.note ? '<div class="evnote">' + linkify(t.note) + '</div>' : '') +
-      '<div class="trdays" data-tid="' + esc(t.id) + '">' + days + '</div></div>' +
+      '<div class="tsh">Day by day</div><div class="trdays" data-tid="' + esc(t.id) + '">' + days + '</div></div>' +
       '<div class="actions"><button class="btn primary grow" type="button" data-act="trip-edit" data-tid="' + esc(t.id) + '">Edit</button>' +
       '<button class="btn" type="button" data-act="trip-share" data-tid="' + esc(t.id) + '">Share</button><button class="btn" type="button" data-act="trips">All trips</button><button class="btn" type="button" data-act="close">Close</button></div>');
   }
@@ -2823,7 +2845,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 1f5bfd256ba6</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 6b8165b49963</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {

@@ -324,6 +324,25 @@ main { overflow-x: hidden; max-width: 100vw; }
 .trev .tt { display: flex; flex-direction: column; min-width: 0; }
 .trev .pl2 { font-size: 0.78rem; color: var(--muted); }
 .trfree { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+/* trip card: summary + plain day-by-day */
+.trv { gap: 0.6rem; }
+.tsh { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 0.5rem; padding-bottom: 0.2rem; border-bottom: 1px solid var(--line); }
+.trsum { display: flex; flex-direction: column; }
+.tsr { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 0.6rem; padding: 0.4rem 0; border-bottom: 1px solid var(--line); font-family: var(--sans); font-size: 0.95rem; align-items: baseline; }
+.tsr .tsd { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.tsr > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.tsr .tss { font-size: 0.8rem; color: var(--muted); }
+.tsr a, .trhead a, .trev a { color: var(--cyan); }
+.tsgap { font-size: 0.82rem; color: var(--amber); padding-top: 0.4rem; }
+.trv .trdays { gap: 0.2rem; }
+.trv .trday { border-left: 0; padding: 0.45rem 0 0.35rem; border-bottom: 1px solid var(--line); }
+.trv .trday.today .trdh b { background: var(--amber); color: #000; padding: 0 0.3rem; }
+.trv .trday.free .trdh { color: var(--muted); }
+.trv .trdh { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--fg); margin-bottom: 0.15rem; }
+.trv .trdh b { color: var(--amber); margin-right: 0.35rem; }
+.trv .trev { grid-template-columns: 4.6em minmax(0, 1fr); font-family: var(--sans); font-size: 0.95rem; padding: 0.2rem 0; }
+.trv .trev .tm { font-family: var(--mono); }
+.trv .trev .tt > span:first-child { color: var(--fg); }
 .trnight { font-size: 0.78rem; color: var(--cyan); margin-top: 0.15rem; }
 .trnight.none { color: var(--muted); }
 div.trev { cursor: default; }
@@ -531,6 +550,8 @@ div.trev { cursor: default; }
 .dgrp li.bill .t, .dgrp li.bill .tm { color: var(--muted); }
 .dgrp li.bill .note { font-size: 0.8rem; opacity: 0.8; }
 .dgrp li.bill .emo { opacity: 0.6; }
+.brow.bsub .tt, .brow.bsub .tm { color: var(--muted); }
+.brow.bsub .emo { opacity: 0.6; }
 /* bills: a faintly lighter band so they read as separate from your own entries */
 .dgrp li.bill .item { background: color-mix(in srgb, var(--card) 93%, #ffffff); }
 .dgrp li.paid .t { color: var(--muted); text-decoration: line-through; }
