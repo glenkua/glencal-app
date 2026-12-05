@@ -1,9 +1,9 @@
 // Offline support: the app's own files are cached on the phone.
 // A new version installs in the background and waits; it takes over after "Install update" or the next full restart.
-const VERSION = 'd8d4a78faff8';
+const VERSION = '91b99cd1a3c8';
 const CACHE = 'glencal-' + VERSION;
 const FILES = ['./', 'index.html', 'app.js', 'parser.js', 'vault.js', 'holidays.js', 'finance.js', 'push-key.js', 'daily.js', 'gmail.js', 'tools.js', 'manifest.webmanifest',
-  'icon-180.png', 'icon-192.png', 'icon-512.png'];
+  'icon-180.png', 'icon-192.png', 'icon-512.png', 'airports.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));

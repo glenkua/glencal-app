@@ -2017,32 +2017,111 @@
     var area = pr.countrycode === 'SG' ? ['Singapore', pr.postcode].filter(Boolean).join(' ') : [pr.city || pr.county || pr.state, pr.country].filter(Boolean).join(', ');
     return { name: pr.name || street || pr.postcode || '', addr: [pr.name && street ? street : '', pr.district && !street ? pr.district : '', area].filter(Boolean).join(', ') };
   }
-  function placeSearch(n) {
-    var inp = $('place-' + n), box = $('plres-' + n), q = inp.value.trim();
-    if (!q) { inp.focus(); return; }
-    box.hidden = false; box.innerHTML = '<p class="small">Searching…</p>';
-    fetch('https://photon.komoot.io/api/?q=' + encodeURIComponent(q) + '&limit=7&lang=en&lat=1.3521&lon=103.8198', { referrerPolicy: 'no-referrer', credentials: 'omit' })
+  function recentPlaces() {   // places already in your events and trips (with their pins), newest first
+    var seen = {}, out = [];
+    var add = function (full, geo, addr) {
+      full = String(full || '').trim(); var k = full.toLowerCase(); if (!full || seen[k]) return; seen[k] = 1;
+      var i = full.indexOf(',');
+      out.push({ name: i > 0 ? full.slice(0, i) : full, addr: addr || (i > 0 ? full.slice(i + 1).trim() : ''), full: full, lat: geo ? geo.lat : null, lng: geo ? geo.lng : null, recent: true });
+    };
+    items.slice().reverse().forEach(function (it) { if (it.place) add(it.place, it.geo); });
+    trips.forEach(function (t) { if (t.dest) add(t.dest, t.geo); (t.stays || []).forEach(function (h) { add(h.name + (h.addr ? ', ' + h.addr : ''), h.geo, h.addr); }); });
+    return out;
+  }
+  var plTimer = null, plSeq = 0, plCtl = null;
+  // mode: 'local' (as you type: only places used before), 'auto' (after a pause: map search too), 'tap' (🔎 or return)
+  function placeSearch(n, mode) {
+    var inp = $('place-' + n), box = $('plres-' + n); if (!inp || !box) return;
+    var q = inp.value.trim(), ql = q.toLowerCase();
+    if (inp.dataset.picked && q === inp.dataset.picked) { box.hidden = true; return; }   // just picked from the list
+    if (!q) { box.hidden = true; if (mode === 'tap') inp.focus(); return; }
+    var local = q.length >= 2 ? recentPlaces().filter(function (x) { return x.full.toLowerCase().indexOf(ql) >= 0; }).slice(0, 3) : [];
+    var maps = '<div class="plmaps small">Not there? Look it up in <a href="https://maps.apple.com/?q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener noreferrer">Apple Maps</a> or <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '" target="_blank" rel="noopener noreferrer">Google Maps</a>, then type the name here.</div>';
+    var draw = function (remote, state) {
+      var seen = {}, list = local.concat(remote || []).filter(function (x) { var k = (x.name + '|' + x.addr).toLowerCase(); if (!x.name || seen[k]) return false; seen[k] = 1; return true; });
+      plHits[n] = list;
+      if (!list.length && !state) { box.hidden = true; return; }
+      box.hidden = false; box.dataset.shown = Date.now();
+      box.innerHTML = list.map(function (x, i) {
+        return '<button type="button" class="plhit" data-plpick="' + n + ':' + i + '"><b>' + (x.recent ? '<i class="plr">🕘</i>' : '') + esc(x.name) + '</b><span>' + esc(x.addr || (x.recent ? 'used before' : '')) + '</span></button>';
+      }).join('') +
+        (state === 'busy' ? '<p class="small">Searching maps…</p>' : state === 'none' ? '<p class="small">No map matches for “' + esc(q) + '”.</p>' + maps
+          : state === 'err' ? '<p class="small">Couldn\u2019t reach the map search (offline?). You can still type the place.</p>' : state === 'done' ? maps : '');
+    };
+    if (mode === 'local' || (mode === 'auto' && q.length < 3)) { draw([], ''); return; }
+    draw([], 'busy');
+    var seq = ++plSeq; if (plCtl && plCtl.abort) plCtl.abort(); plCtl = window.AbortController ? new AbortController() : null;
+    fetch('https://photon.komoot.io/api/?q=' + encodeURIComponent(q) + '&limit=7&lang=en&lat=1.3521&lon=103.8198', { referrerPolicy: 'no-referrer', credentials: 'omit', signal: plCtl ? plCtl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
-        var seen = {}, list = (d.features || []).filter(function (f) { var l = placeLabel(f), k = l.name + '|' + l.addr; if (!l.name || seen[k]) return false; seen[k] = 1; return true; });
-        plHits[n] = list;
-        var maps = '<div class="plmaps small">Not there? Look it up in <a href="https://maps.apple.com/?q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener noreferrer">Apple Maps</a> or <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '" target="_blank" rel="noopener noreferrer">Google Maps</a>, then type the name here.</div>';
-        box.innerHTML = (list.length ? list.map(function (f, i) {
-          var l = placeLabel(f);
-          return '<button type="button" class="plhit" data-plpick="' + n + ':' + i + '"><b>' + esc(l.name) + '</b><span>' + esc(l.addr) + '</span></button>';
-        }).join('') : '<p class="small">No matches for “' + esc(q) + '”.</p>') + maps;
+        if (seq !== plSeq) return;   // a newer search has started
+        var remote = (d.features || []).map(function (f) { var l = placeLabel(f), c = f.geometry && f.geometry.coordinates; return { name: l.name, addr: l.addr, lat: c ? +c[1] : null, lng: c ? +c[0] : null }; });
+        draw(remote, remote.length ? 'done' : 'none');
       })
-      .catch(function () { box.innerHTML = '<p class="small">Couldn\u2019t search right now (offline?). You can still type the place.</p>'; });
+      .catch(function (e) { if (seq === plSeq && !(e && e.name === 'AbortError')) draw([], 'err'); });
   }
   function placePick(n, i) {
-    var f = (plHits[n] || [])[i]; if (!f) return;
-    var l = placeLabel(f), inp = $('place-' + n), c = f.geometry && f.geometry.coordinates;
-    inp.value = l.name + (l.addr ? ', ' + l.addr : '');
-    if (c) { inp.dataset.lat = (+c[1]).toFixed(6); inp.dataset.lng = (+c[0]).toFixed(6); inp.dataset.picked = inp.value; inp.dataset.addr = l.addr; }
-    $('plres-' + n).hidden = true;
+    var x = (plHits[n] || [])[i]; if (!x) return;
+    var inp = $('place-' + n), hotel = /^h\d+$/.test(n);   // a hotel keeps just its name; the address goes with the pin
+    inp.value = hotel ? x.name : (x.full || x.name + (x.addr ? ', ' + x.addr : ''));
+    if (x.lat != null) { inp.dataset.lat = (+x.lat).toFixed(6); inp.dataset.lng = (+x.lng).toFixed(6); inp.dataset.picked = inp.value; inp.dataset.addr = x.addr || ''; }
+    else { delete inp.dataset.lat; delete inp.dataset.lng; delete inp.dataset.picked; delete inp.dataset.addr; }
+    $('plres-' + n).hidden = true; plSeq++;
   }
+  // ---------- airports: suggested from a built-in list as you type (works offline, nothing sent) ----------
+  var AP = null, apWait = [];
+  function loadAirports(cb) {
+    if (AP) { if (cb) cb(); return; }
+    if (cb) apWait.push(cb);
+    if (apWait.length > 1 || document.getElementById('apjs')) return;
+    var sc = document.createElement('script'); sc.id = 'apjs'; sc.src = 'airports.js';
+    sc.onload = function () {
+      var by = {}, list = String(window.AIRPORTS || '').split('\n').map(function (l) {
+        var p = l.split('|'), ll = (p[4] || '').split(',');
+        var a = { code: p[0], name: p[1], city: p[2], country: p[3], lat: +ll[0], lng: +ll[1], hay: (p[0] + ' ' + p[1] + ' ' + p[2] + ' ' + p[3] + ' ' + (p[5] || '').replace(/,/g, ' ')).toLowerCase() };
+        by[a.code] = a; return a;
+      });
+      AP = { list: list, by: by }; var w = apWait; apWait = []; w.forEach(function (f) { f(); });
+    };
+    document.head.appendChild(sc);
+  }
+  function apFind(q) {
+    q = q.trim().toLowerCase(); if (!q || !AP) return [];
+    var res = [];
+    AP.list.forEach(function (a, i) {
+      var c = a.code.toLowerCase(), sc = c === q ? 0 : c.indexOf(q) === 0 && q.length <= 3 ? 1 : a.city.toLowerCase().indexOf(q) === 0 ? 2 : (' ' + a.hay).indexOf(' ' + q) >= 0 ? 3 : a.hay.indexOf(q) >= 0 ? 4 : -1;
+      if (sc >= 0) res.push([sc, i, a]);
+    });
+    return res.sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; }).slice(0, 6).map(function (x) { return x[2]; });
+  }
+  function apSuggest(id) {
+    var inp = $(id), box = $('ap-' + id.slice(2)); if (!inp || !box) return;
+    var list = apFind(inp.value);
+    if (!list.length || (list[0].code === inp.value.trim().toUpperCase() && list.length === 1)) { box.hidden = true; return; }
+    box.hidden = false; box.dataset.shown = Date.now();
+    box.innerHTML = list.map(function (a) {
+      return '<button type="button" class="plhit aphit" data-ap="' + id + ':' + a.code + '"><b><i class="apc">' + a.code + '</i>' + esc(a.name) + '</b><span>' + esc([a.city, a.country].filter(Boolean).join(', ')) + '</span></button>';
+    }).join('');
+  }
+  function apLabel(code) { var a = AP && AP.by[code]; return a ? a.city || a.name : ''; }
+  function apLink(code) {
+    var a = AP && AP.by[code]; if (!a) return esc(code || '?');
+    return '<a href="https://maps.apple.com/?ll=' + a.lat + ',' + a.lng + '&q=' + encodeURIComponent(a.name) + '" target="_blank" rel="noopener noreferrer">' + esc(code) + '</a>';
+  }
+  $('sheet').addEventListener('input', function (e) {
+    var id = e.target.id || '';
+    if (id.indexOf('place-') === 0) {
+      var n = id.slice(6); delete e.target.dataset.picked;
+      placeSearch(n, 'local'); clearTimeout(plTimer); plTimer = setTimeout(function () { placeSearch(n, 'auto'); }, 450);
+    } else if (/^f-(from|to)-\d+$/.test(id)) loadAirports(function () { apSuggest(id); });
+  });
+  $('sheet').addEventListener('focusout', function (e) {   // hide the list when you leave the box (unless it has just been redrawn)
+    var id = e.target.id || '', box = id.indexOf('place-') === 0 ? $('plres-' + id.slice(6)) : /^f-(from|to)-\d+$/.test(id) ? $('ap-' + id.slice(2)) : null;
+    if (box) setTimeout(function () { if (Date.now() - (+box.dataset.shown || 0) > 400 && !box.contains(document.activeElement)) box.hidden = true; }, 300);
+  });
   $('sheet').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-plsearch]'); if (b) { placeSearch(b.getAttribute('data-plsearch')); return; }
+    var b = e.target.closest('[data-plsearch]'); if (b) { placeSearch(b.getAttribute('data-plsearch'), 'tap'); return; }
+    var ap = e.target.closest('[data-ap]'); if (ap) { var kk = ap.getAttribute('data-ap').split(':'); $(kk[0]).value = kk[1]; $('ap-' + kk[0].slice(2)).hidden = true; return; }
     var h = e.target.closest('[data-plpick]'); if (h) { var k = h.getAttribute('data-plpick').split(':'); placePick(k[0], +k[1]); }
   });
   $('sheet').addEventListener('click', function (e) {
@@ -2052,7 +2131,7 @@
     var g = e.target.closest('[data-gs]'); if (g) { gsOpen(g.getAttribute('data-gs'), g.getAttribute('data-gid')); }
   });
   $('sheet').addEventListener('keydown', function (e) {   // return in the place box searches
-    if (e.key === 'Enter' && e.target.id && e.target.id.indexOf('place-') === 0) { e.preventDefault(); placeSearch(e.target.id.slice(6)); }
+    if (e.key === 'Enter' && e.target.id && e.target.id.indexOf('place-') === 0) { e.preventDefault(); clearTimeout(plTimer); placeSearch(e.target.id.slice(6), 'tap'); }
   });
   $('sheet').addEventListener('change', function (e) {
     var id = e.target.id || '';
@@ -2188,6 +2267,7 @@
   }
   function showTrip(id) {
     var t = trips.filter(function (x) { return x.id === id; })[0]; if (!t) return showTrips();
+    if (!AP && (t.flights || []).length) loadAirports(function () { if (!$('scrim').hidden && $('sheet').querySelector('.trdays[data-tid="' + id + '"]')) showTrip(id); });
     var st = tripState(t), byDay = {}, all = allEntries().filter(function (e) { return e.date >= t.start && e.date <= t.end && !e.finance && !e.tripId && !(e.bill && !e.isDue); });
     all.forEach(function (e) { (byDay[e.date] = byDay[e.date] || []).push(e); });
     var days = '', d = GC.fromISO(t.start), end = GC.fromISO(t.end), k = 1;
@@ -2195,9 +2275,9 @@
     while (d <= end && k < 120) {
       var iso = GC.iso(d), l = dLabel(iso), lines = [];
       (t.flights || []).forEach(function (f) {
-        if (f.date === iso) lines.push([f.dep || '', row(f.dep ? esc(GC.fmtTime(f.dep)) : '', '🛫', '<span><b>' + esc(f.no || 'Flight') + '</b> ' + esc((f.from || '?') + ' → ' + (f.to || '?')) + '</span>' +
-          '<span class="pl2">' + (f.arr ? 'lands ' + esc(GC.fmtTime(f.arr)) + (flightArr(f) !== f.date ? ' (+1)' : '') : '') + (f.ref ? ' · ref ' + esc(f.ref) : '') + '</span>')]);
-        else if (flightArr(f) === iso && f.arr) lines.push([f.arr, row(esc(GC.fmtTime(f.arr)), '🛬', 'Land · ' + esc(f.no || 'Flight') + ' at ' + esc(f.to || '?'))]);
+        if (f.date === iso) lines.push([f.dep || '', row(f.dep ? esc(GC.fmtTime(f.dep)) : '', '🛫', '<span><b>' + esc(f.no || 'Flight') + '</b> ' + apLink(f.from) + ' → ' + apLink(f.to) + '</span>' +
+          '<span class="pl2">' + (apLabel(f.from) && apLabel(f.to) ? esc(apLabel(f.from) + ' → ' + apLabel(f.to)) + ' · ' : '') + (f.arr ? 'lands ' + esc(GC.fmtTime(f.arr)) + (flightArr(f) !== f.date ? ' (+1)' : '') : '') + (f.ref ? ' · ref ' + esc(f.ref) : '') + '</span>')]);
+        else if (flightArr(f) === iso && f.arr) lines.push([f.arr, row(esc(GC.fmtTime(f.arr)), '🛬', '<span>Land · ' + esc(f.no || 'Flight') + ' at ' + apLink(f.to) + (apLabel(f.to) ? ' (' + esc(apLabel(f.to)) + ')' : '') + '</span>')]);
       });
       (t.stays || []).forEach(function (h) {
         if (h.out === iso) lines.push(['11:00', row('', '🧳', '<span>Check out · ' + hotelLinks(h) + '</span>')]);
@@ -2220,8 +2300,9 @@
       (t.dest ? '<div class="evl"><span class="evi">📍</span><span><a href="' + (t.geo ? 'https://maps.apple.com/?ll=' + t.geo.lat + ',' + t.geo.lng + '&q=' + encodeURIComponent(t.dest.split(',')[0]) : 'https://maps.apple.com/?q=' + encodeURIComponent(t.dest)) + '" target="_blank" rel="noopener noreferrer">' + esc(t.dest) + '</a></span></div>' : '') +
       ((t.stays || []).length ? '<div class="evl"><span class="evi">🏨</span><span>' + t.stays.map(function (h) { var a = dLabel(h.in), b = dLabel(h.out); return hotelLinks(h) + ' <span class="small">' + a.day + ' ' + a.mon + ' – ' + b.day + ' ' + b.mon + '</span>'; }).join('<br>') + '</span></div>' : '') +
       (t.note ? '<div class="evnote">' + linkify(t.note) + '</div>' : '') +
-      '<div class="trdays">' + days + '</div></div>' +
-      '<div class="actions"><button class="btn primary grow" type="button" data-act="trip-edit" data-tid="' + esc(t.id) + '">Edit</button><button class="btn" type="button" data-act="trips">All trips</button><button class="btn" type="button" data-act="close">Close</button></div>');
+      '<div class="trdays" data-tid="' + esc(t.id) + '">' + days + '</div></div>' +
+      '<div class="actions"><button class="btn primary grow" type="button" data-act="trip-edit" data-tid="' + esc(t.id) + '">Edit</button>' +
+      '<button class="btn" type="button" data-act="trip-share" data-tid="' + esc(t.id) + '">Share</button><button class="btn" type="button" data-act="trips">All trips</button><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   // ---- the trip form: name, place, dates, hotels, flights ----
   function tripDraft(t) {   // a working copy, so Cancel leaves the saved trip alone
@@ -2257,15 +2338,17 @@
     var flights = t.flights.map(function (f, i) {
       return '<div class="trbox"><div class="trboxh">Flight ' + (i + 1) + '<button type="button" class="px" data-trrm="f' + i + '" aria-label="Remove flight">✕</button></div>' +
         '<div class="two"><label>Flight<input id="f-no-' + i + '" value="' + esc(f.no || '') + '" placeholder="SQ636" autocomplete="off"></label><label>Date<input id="f-date-' + i + '" type="date" value="' + esc(f.date || '') + '"></label></div>' +
-        '<div class="two"><label>From<input id="f-from-' + i + '" value="' + esc(f.from || '') + '" placeholder="SIN" autocomplete="off"></label><label>To<input id="f-to-' + i + '" value="' + esc(f.to || '') + '" placeholder="HND" autocomplete="off"></label></div>' +
+        '<div class="two"><label>From<input id="f-from-' + i + '" value="' + esc(f.from || '') + '" placeholder="city or code" autocomplete="off" autocapitalize="characters"></label><label>To<input id="f-to-' + i + '" value="' + esc(f.to || '') + '" placeholder="city or code" autocomplete="off" autocapitalize="characters"></label></div>' +
+        '<div class="plres" id="ap-from-' + i + '" hidden></div><div class="plres" id="ap-to-' + i + '" hidden></div>' +
         '<div class="two"><label>Departs<input id="f-dep-' + i + '" value="' + esc(f.dep ? GC.fmtTime(f.dep) : '') + '" placeholder="11:55pm"></label><label>Lands (local)<input id="f-arr-' + i + '" value="' + esc(f.arr ? GC.fmtTime(f.arr) : '') + '" placeholder="7:30am"></label></div>' +
         '<label>Booking ref (optional)<input id="f-ref-' + i + '" value="' + esc(f.ref || '') + '" autocomplete="off"></label></div>';
     }).join('');
+    loadAirports();   // ready before the first letter is typed
     openSheet('<h2>' + (t.id ? 'Edit trip' : 'New trip') + '</h2><div class="f">' +
       '<label>Name<input id="tr-name" value="' + esc(t.name) + '" placeholder="e.g. Tokyo"></label>' +
       '<label>Destination (optional)<span class="plrow"><input id="place-tr" value="' + esc(t.dest) + '" placeholder="e.g. Tokyo, Japan"' + geoAttrs(t.geo, t.dest) + '>' +
         '<button type="button" class="btn plbtn" data-plsearch="tr" aria-label="Search maps">🔎</button></span></label><div class="plres" id="plres-tr" hidden></div>' +
-      '<div class="two"><label>From<input id="tr-start" type="date" value="' + esc(t.start) + '"></label><label>To<input id="tr-end" type="date" value="' + esc(t.end) + '"></label></div>' +
+      '<div class="two"><label>First day<input id="tr-start" type="date" value="' + esc(t.start) + '"></label><label>Last day<input id="tr-end" type="date" value="' + esc(t.end) + '"></label></div>' +
       '<div class="trsec">🏨 Hotels</div>' + hotels + '<button type="button" class="btn" data-act="trip-addh">+ Add hotel</button>' +
       '<div class="trsec">🛫 Flights</div>' + flights + '<button type="button" class="btn" data-act="trip-addf">+ Add flight</button>' +
       '<label>Note (optional)<textarea id="tr-note" class="nte" rows="3" placeholder="e.g. who is going, visa, insurance">' + esc(t.note) + '</textarea></label></div>' +
@@ -2307,6 +2390,33 @@
     if (t.geo) rec.geo = t.geo;
     trips = trips.filter(function (x) { return x.id !== rec.id; }).concat([rec]);
     persist(); refresh(); showTrip(rec.id); if (tab === 'brief') renderBrief();
+  }
+  function tripText(t) {
+    var cap = function (m) { return m.charAt(0) + m.slice(1).toLowerCase(); }, dl = function (iso) { var l = dLabel(iso); return cap(l.dow) + ' ' + l.day + ' ' + cap(l.mon); };
+    var st = tripState(t), L = ['✈️ ' + t.name, tripRange(t) + ' · ' + st.len + ' day' + (st.len === 1 ? '' : 's')];
+    if (t.dest) L.push('📍 ' + t.dest);
+    if ((t.stays || []).length) { L.push('', 'Hotels'); t.stays.forEach(function (h) { L.push('• ' + h.name + (h.addr ? ', ' + h.addr : '') + ' · ' + dl(h.in) + ' – ' + dl(h.out) + ' (' + nightsOf(h) + ' night' + (nightsOf(h) === 1 ? '' : 's') + ')' + (h.ref ? ' · ref ' + h.ref : '')); }); }
+    if ((t.flights || []).length) { L.push('', 'Flights'); t.flights.forEach(function (f) {
+      L.push('• ' + (f.no || 'Flight') + ' ' + (f.from || '?') + ' → ' + (f.to || '?') + ' · ' + dl(f.date) + (f.dep ? ' ' + GC.fmtTime(f.dep) : '') + (f.arr ? ', lands ' + GC.fmtTime(f.arr) + (flightArr(f) !== f.date ? ' (+1)' : '') : '') + (f.ref ? ' · ref ' + f.ref : ''));
+    }); }
+    var all = allEntries().filter(function (e) { return e.date >= t.start && e.date <= t.end && !e.finance && !e.tripId && !(e.bill && !e.isDue); });
+    var d = GC.fromISO(t.start), end = GC.fromISO(t.end), k = 1;
+    while (d <= end && k < 120) {
+      var iso = GC.iso(d), day = all.filter(function (e) { return e.date === iso; }).sort(function (a, b) { return (a.time || '') < (b.time || '') ? -1 : 1; }), lines = [];
+      (t.flights || []).forEach(function (f) { if (f.date === iso) lines.push((f.dep ? GC.fmtTime(f.dep) + ' ' : '') + 'Flight ' + (f.no || '') + ' ' + (f.from || '?') + ' → ' + (f.to || '?')); else if (f.arr && flightArr(f) === iso) lines.push(GC.fmtTime(f.arr) + ' Land at ' + (f.to || '?')); });
+      (t.stays || []).forEach(function (h) { if (h.out === iso) lines.push('Check out ' + h.name); if (h.in === iso) lines.push('Check in ' + h.name); });
+      day.forEach(function (e) { lines.push((e.time ? GC.fmtTime(e.time) + ' ' : '') + e.title + (e.place ? ' @ ' + e.place.split(',')[0] : '')); });
+      L.push('', 'Day ' + k + ' · ' + dl(iso)); lines.length ? lines.forEach(function (x) { L.push('  ' + x); }) : L.push('  Free day');
+      d = GC.addDays(d, 1); k++;
+    }
+    if (t.note) L.push('', t.note);
+    return L.join('\n');
+  }
+  function shareTrip(id) {
+    var t = trips.filter(function (x) { return x.id === id; })[0]; if (!t) return;
+    var text = tripText(t);
+    if (navigator.share) navigator.share({ title: t.name, text: text }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { flashToast('Trip copied'); });
   }
   function nextTrip() {   // the trip under way, or the next one within 60 days
     return sortedTrips().filter(function (t) { var s = tripState(t); return s.when === 'now' || (s.when === 'soon' && s.days <= 60); })[0] || null;
@@ -2616,7 +2726,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version d8d4a78faff8</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 91b99cd1a3c8</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {
@@ -2812,6 +2922,7 @@
     else if (act === 'trip-new') tripForm({});
     else if (act === 'trip-edit') tripForm(trips.filter(function (x) { return x.id === b.getAttribute('data-tid'); })[0] || {});
     else if (act === 'trip-addh') tripAdd('h');
+    else if (act === 'trip-share') shareTrip(b.getAttribute('data-tid'));
     else if (act === 'trip-addf') tripAdd('f');
     else if (act === 'trip-view') showTrip(b.getAttribute('data-tid'));
     else if (act === 'trip-save') tripSave();
