@@ -1939,14 +1939,58 @@
       '<label>What<textarea id="title-' + n + '" class="ttl" rows="2" placeholder="e.g. Meet Sarah">' + esc(i.title) + '</textarea></label>' +
       '<label>Date<input id="date-' + n + '" type="date" value="' + esc(i.date) + '"></label>' +
       '<label>Time (optional)<input id="time-' + n + '" value="' + esc(GC.fmtTime(i.time)) + '" placeholder="3pm"></label>' +
-      '<label>Place (optional)<input id="place-' + n + '" value="' + esc(i.place) + '"></label>' +
+      '<label>Place (optional)<span class="plrow"><input id="place-' + n + '" value="' + esc(i.place) + '" placeholder="e.g. Jumbo Seafood Riverside"' +
+        (i.geo ? ' data-lat="' + i.geo.lat + '" data-lng="' + i.geo.lng + '" data-picked="' + esc(i.place) + '"' : '') + ' enterkeyhint="search">' +
+        '<button type="button" class="btn plbtn" data-plsearch="' + n + '" aria-label="Search maps">🔎</button></span></label>' +
+      '<div class="plres" id="plres-' + n + '" hidden></div>' +
       '<label>Note (optional)<textarea id="note-' + n + '" class="nte" rows="3" placeholder="e.g. bring passport">' + esc(i.note) + '</textarea></label>' +
       '<label>Category<select id="cat-' + n + '">' + catOptions(catOf(i)) + '</select></label>' +
       '<label>Repeats<select id="rep-' + n + '">' + opts(REPEAT_NAMES, i.repeat || 'none') + '</select></label></div>';
   }
+  // ---- place search (OpenStreetMap via Photon: free, no key). Only what you type is sent, and only when you tap 🔎. ----
+  function geoOf(el) {   // the picked pin, unless the place text was changed by hand afterwards
+    return el && el.dataset.lat && el.value.trim() === el.dataset.picked ? { lat: +el.dataset.lat, lng: +el.dataset.lng } : null;
+  }
+  var plHits = {};
+  function placeLabel(p) {
+    var pr = p.properties || {}, street = [pr.housenumber, pr.street].filter(Boolean).join(' ');
+    var area = pr.countrycode === 'SG' ? ['Singapore', pr.postcode].filter(Boolean).join(' ') : [pr.city || pr.county || pr.state, pr.country].filter(Boolean).join(', ');
+    return { name: pr.name || street || pr.postcode || '', addr: [pr.name && street ? street : '', pr.district && !street ? pr.district : '', area].filter(Boolean).join(', ') };
+  }
+  function placeSearch(n) {
+    var inp = $('place-' + n), box = $('plres-' + n), q = inp.value.trim();
+    if (!q) { inp.focus(); return; }
+    box.hidden = false; box.innerHTML = '<p class="small">Searching…</p>';
+    fetch('https://photon.komoot.io/api/?q=' + encodeURIComponent(q) + '&limit=7&lang=en&lat=1.3521&lon=103.8198', { referrerPolicy: 'no-referrer', credentials: 'omit' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var seen = {}, list = (d.features || []).filter(function (f) { var l = placeLabel(f), k = l.name + '|' + l.addr; if (!l.name || seen[k]) return false; seen[k] = 1; return true; });
+        plHits[n] = list;
+        var maps = '<div class="plmaps small">Not there? Look it up in <a href="https://maps.apple.com/?q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener noreferrer">Apple Maps</a> or <a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '" target="_blank" rel="noopener noreferrer">Google Maps</a>, then type the name here.</div>';
+        box.innerHTML = (list.length ? list.map(function (f, i) {
+          var l = placeLabel(f);
+          return '<button type="button" class="plhit" data-plpick="' + n + ':' + i + '"><b>' + esc(l.name) + '</b><span>' + esc(l.addr) + '</span></button>';
+        }).join('') : '<p class="small">No matches for “' + esc(q) + '”.</p>') + maps;
+      })
+      .catch(function () { box.innerHTML = '<p class="small">Couldn\u2019t search right now (offline?). You can still type the place.</p>'; });
+  }
+  function placePick(n, i) {
+    var f = (plHits[n] || [])[i]; if (!f) return;
+    var l = placeLabel(f), inp = $('place-' + n), c = f.geometry && f.geometry.coordinates;
+    inp.value = l.name + (l.addr ? ', ' + l.addr : '');
+    if (c) { inp.dataset.lat = (+c[1]).toFixed(6); inp.dataset.lng = (+c[0]).toFixed(6); inp.dataset.picked = inp.value; }
+    $('plres-' + n).hidden = true;
+  }
+  $('sheet').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-plsearch]'); if (b) { placeSearch(b.getAttribute('data-plsearch')); return; }
+    var h = e.target.closest('[data-plpick]'); if (h) { var k = h.getAttribute('data-plpick').split(':'); placePick(k[0], +k[1]); }
+  });
+  $('sheet').addEventListener('keydown', function (e) {   // return in the place box searches
+    if (e.key === 'Enter' && e.target.id && e.target.id.indexOf('place-') === 0) { e.preventDefault(); placeSearch(e.target.id.slice(6)); }
+  });
   function readFields(n) {
     return { title: $('title-' + n).value.replace(/\s*\n\s*/g, ' ').trim(), date: $('date-' + n).value, time: GC.normTime($('time-' + n).value),
-      place: $('place-' + n).value.trim(), note: $('note-' + n).value.trim(), cat: $('cat-' + n).value, repeat: $('rep-' + n).value };
+      place: $('place-' + n).value.trim(), geo: geoOf($('place-' + n)), note: $('note-' + n).value.trim(), cat: $('cat-' + n).value, repeat: $('rep-' + n).value };
   }
 
   var lastPaste = '';
@@ -1994,7 +2038,9 @@
       var f = readFields(n), ok = f.title && f.date;
       $('row-' + n).classList.toggle('bad', !ok);
       if (!ok) { bad++; return; }
-      out.push({ id: d.id, title: f.title, date: f.date, time: f.time, place: f.place, note: f.note, cat: f.cat, repeat: f.repeat, src: d.src, added: now });
+      var row = { id: d.id, title: f.title, date: f.date, time: f.time, place: f.place, note: f.note, cat: f.cat, repeat: f.repeat, src: d.src, added: now };
+      if (f.geo) row.geo = f.geo;
+      out.push(row);
     });
     if (bad) { $('cerr').hidden = false; $('cerr').textContent = bad + (bad === 1 ? ' entry needs' : ' entries need') + ' a description and a date.'; return; }
     if (!out.length) { closeSheet(); return; }
@@ -2025,7 +2071,14 @@
         '<div class="evw"><div class="evwd">' + wd + (d.getFullYear() !== new Date().getFullYear() ? ' · ' + d.getFullYear() : '') + '</div>' +
         '<div class="evtm">' + (e.time ? esc(GC.fmtTime(e.time)) : 'All day') + '</div>' +
         '<div class="evrel' + (days < 0 ? ' past' : days <= 1 ? ' soon' : '') + '">' + when + '</div></div></div>' +
-      (e.place ? line('📍', '<a href="https://maps.apple.com/?q=' + encodeURIComponent(e.place) + '" target="_blank" rel="noopener noreferrer">' + esc(e.place) + '</a>') : '') +
+      (e.place ? (function () {
+        var g = base.geo, nm = e.place.split(',')[0];
+        var apple = g ? 'https://maps.apple.com/?ll=' + g.lat + ',' + g.lng + '&q=' + encodeURIComponent(nm) : 'https://maps.apple.com/?q=' + encodeURIComponent(e.place);
+        var goo = 'https://www.google.com/maps/search/?api=1&query=' + (g ? g.lat + ',' + g.lng : encodeURIComponent(e.place));
+        return line('📍', '<a href="' + apple + '" target="_blank" rel="noopener noreferrer">' + esc(e.place) + '</a>' +
+          '<span class="evmaps"><a class="chip" href="' + apple + '" target="_blank" rel="noopener noreferrer">Apple Maps</a><a class="chip" href="' + goo + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' +
+          (g ? '' : '<span class="small">no pin: tap Edit → 🔎 to pick the exact place</span>') + '</span>', 'evplace');
+      })() : '') +
       (base.repeat && base.repeat !== 'none' ? line('🔁', esc(REPEAT_NAMES[base.repeat]) + (base.date !== e.date ? ' <span class="small">· since ' + esc(dLabel(base.date).day + ' ' + dLabel(base.date).mon + ' ' + base.date.slice(0, 4)) + '</span>' : '')) : '') +
       (e.note ? '<div class="evnote">' + linkify(e.note) + '</div>' : '') +
       (base.src && base.src !== e.title ? '<details class="evsrc"><summary>Original text</summary><div class="src">' + esc(base.src) + '</div></details>' : '') +
@@ -2175,7 +2228,7 @@
   function saveOne() {
     var f = readFields('e');
     if (!f.title || !f.date) { $('eerr').hidden = false; $('eerr').textContent = 'Add a description and a date before saving.'; return; }
-    Object.assign(editing, f); persist();
+    Object.assign(editing, f); if (!f.geo) delete editing.geo; persist();
     refresh();
     if (viewingId) { var back = editing.repeat && editing.repeat !== 'none' ? viewingId : editing.id; if (!items.some(function (i) { return i.id === String(back).split('@')[0]; })) back = null; if (back && back.indexOf('@') > 0 && !expandAll([editing]).some(function (x) { return x.id === back; })) back = editing.id; if (back) { showView(back); return; } }
     closeSheet();
@@ -2252,7 +2305,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 444a812ccbce</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 1436d0f791b5</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {
@@ -2283,7 +2336,8 @@
     } catch (e) {}
     if (!Array.isArray(list) || (!list.length && !newRules.length)) return showImport('That isn\'t a GlenCal backup. Paste the whole text, starting with [ or {.');
     var clean = list.filter(function (x) { return x && x.title && GC.fromISOok(x.date); }).map(function (x) {
-      return { id: x.id || uid(), date: x.date, title: String(x.title), time: x.time || '', place: x.place || '', note: x.note || '', cat: x.cat || '', repeat: REPEAT_NAMES[x.repeat] ? x.repeat : 'none', src: x.src || '', added: x.added || '' };
+      return { id: x.id || uid(), date: x.date, title: String(x.title), time: x.time || '', place: x.place || '', note: x.note || '', cat: x.cat || '', repeat: REPEAT_NAMES[x.repeat] ? x.repeat : 'none', src: x.src || '', added: x.added || '',
+        geo: x.geo && isFinite(x.geo.lat) && isFinite(x.geo.lng) ? { lat: +x.geo.lat, lng: +x.geo.lng } : undefined };
     });
     var byId = {}; clean.forEach(function (x) { byId[x.id] = x; });
     items = items.filter(function (i) { return !byId[i.id]; }).concat(clean);
