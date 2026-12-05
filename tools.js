@@ -1072,6 +1072,22 @@ var Tools = (function () {
     chips: chipsHTML,
     rates: function () { return usdValues().u; },
     onTool: function (fn) { onTool = fn; },
+    weekOut: function (lo, hi) {   // payments due from lo to hi: your cash, other sources (CPF…), count
+      var out = { n: 0, cash: 0, other: 0, byWho: {}, missing: 0 }; subs.forEach(syncLoan);
+      subs.forEach(function (s) {
+        var r = renewals(s, lo, hi); if (!r.length) return;
+        var sr = sources(s), c = toSGD(sr.cash, s.ccy);
+        if (!isFinite(c)) { out.missing += r.length; return; }
+        out.n += r.length; out.cash += c * r.length;
+        sr.list.forEach(function (y) { var v = toSGD(y.amt, s.ccy) * r.length; out.other += v; out.byWho[y.name] = (out.byWho[y.name] || 0) + v; });
+      });
+      return out;
+    },
+    find: function (q) {   // subscriptions whose name, category or note contain q
+      q = String(q || '').toLowerCase(); if (!q) return [];
+      return subs.filter(function (s) { return [s.name, s.cat, s.note].join(' ').toLowerCase().indexOf(q) >= 0; })
+        .map(function (s) { return { id: s.id, name: s.name, cat: s.cat || '', price: money(+s.amt, s.ccy) + shortOf(s.every), note: s.note || '', loan: !!s.loan }; });
+    },
     setCats: function (getter, adder) { getCats = getter; addCat = adder || null; },
     setSubs: function (list, saver) { subs = (list || []).filter(function (s) { return s && s.id && s.name; }); if (saver) onSubs = saver; sd = null; },
     subRenewals: function (lo, hi) {   // [{id, date, sub}] for the Calendar

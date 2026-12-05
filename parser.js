@@ -82,10 +82,12 @@ var GC = (function () {
       x = addDays(ref, diff);
     }
     if (!m || !x) return { date: null, rest: s, flag: '' };
-    var rest = s.replace(m[0], ' ');
-    // drop a weekday word sitting next to an explicit date, e.g. "Mon 23 Nov"
-    rest = rest.replace(new RegExp('^[\\s,(]*(' + DOW_WORDS + ')\\b\\.?[\\s,)]*', 'i'), ' ')
-               .replace(new RegExp('[\\s,(]*\\b(' + DOW_WORDS + ')\\b\\.?[\\s,)]*$', 'i'), ' ');
+    // drop a weekday word right next to the date ("Mon 23 Nov", "23 Nov (Mon)") but not one further away,
+    // so place names such as "Lau Pa Sat" survive
+    var before = s.slice(0, m.index), after = s.slice(m.index + m[0].length);
+    before = before.replace(new RegExp('\\b(' + DOW_WORDS + ')\\b\\.?[\\s,(]*$', 'i'), ' ');
+    after = after.replace(new RegExp('^[\\s,(]*\\b(' + DOW_WORDS + ')\\b\\.?\\)?', 'i'), ' ');
+    var rest = before + ' ' + after;
     return { date: x, rest: rest, flag: flag };
   }
 
@@ -237,7 +239,7 @@ var GC = (function () {
   }
 
   return { parseText: parseText, normTime: normTime, fmtTime: fmtTime, iso: iso, fromISO: fromISO, fromISOok: fromISOok, addDays: addDays,
-           CATS: CATS, CAT_BY_ID: CAT_BY_ID, inferCat: inferCat };
+           CATS: CATS, CAT_BY_ID: CAT_BY_ID, inferCat: inferCat, fromOK: function (v) { return fromISOok(v) ? fromISO(v) : null; } };
 })();
 
 if (typeof module !== 'undefined') module.exports = GC;

@@ -289,6 +289,42 @@ main { overflow-x: hidden; max-width: 100vw; }
 .solve.every { margin-top: 0.3rem; align-items: center; gap: 0.35rem; }
 .solve.every .small { text-transform: none; letter-spacing: 0; font-weight: 400; }
 .solve.every input { width: 3.5em; flex: none; }
+/* Brief: search button, nudges, money out */
+.bhb { display: flex; gap: 0.35rem; }
+.bnudges { display: flex; flex-direction: column; gap: 0.3rem; margin: 0.5rem 0 0.2rem; }
+.bnudge { display: flex; gap: 0.5rem; align-items: baseline; text-align: left; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: 2px; padding: 0.4rem 0.55rem; color: inherit; font: inherit; font-size: 0.9rem; }
+.bnudge .small { font-size: 0.75rem; }
+.bmoney { display: flex; flex-direction: column; gap: 0.1rem; width: 100%; text-align: left; margin-top: 0.5rem; background: var(--panel); border: 1px solid var(--line); border-radius: 2px; padding: 0.4rem 0.55rem; color: inherit; font: inherit; font-size: 0.88rem; }
+.bmoney .k { font-size: 0.7rem; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+/* search everything */
+.gsres { display: flex; flex-direction: column; margin-top: 0.4rem; max-height: 60vh; overflow-y: auto; }
+.gsh { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); border-bottom: 1px solid var(--amber); padding: 0.6rem 0 0.2rem; }
+.gsh span { color: var(--muted); }
+.gsr { display: flex; flex-direction: column; gap: 0.1rem; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); color: inherit; padding: 0.5rem 0.1rem; font: inherit; }
+.gsr b { font-family: var(--sans); font-size: 0.98rem; }
+.gsr span { font-size: 0.78rem; color: var(--muted); }
+.gsr mark { background: var(--amber); color: #000; padding: 0 1px; }
+/* repeats */
+.repx { display: flex; flex-direction: column; gap: 0.45rem; }
+/* trips */
+.trlist { display: flex; flex-direction: column; }
+.trrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 0.5rem; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); color: inherit; padding: 0.55rem 0.1rem; font: inherit; }
+.trrow .trn { font-family: var(--sans); font-weight: 700; font-size: 1rem; }
+.trrow .trs { color: var(--amber); font-size: 0.8rem; }
+.trrow.past .trs, .trrow.past .trn { color: var(--muted); }
+.trrow .trd { grid-column: 1 / -1; font-size: 0.78rem; color: var(--muted); }
+.trhead { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; font-size: 0.9rem; }
+.trdays { display: flex; flex-direction: column; gap: 0.6rem; }
+.trday { border-left: 2px solid var(--line); padding-left: 0.6rem; }
+.trday.today { border-left-color: var(--amber); }
+.trdh { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+.trdh b { color: var(--amber); }
+.trev { display: grid; grid-template-columns: 4.2em 1.5em minmax(0, 1fr); gap: 0.3rem; align-items: baseline; width: 100%; text-align: left; background: none; border: 0; color: inherit; padding: 0.25rem 0; font: inherit; font-size: 0.92rem; }
+.trev .tm { color: var(--cyan); font-size: 0.85rem; }
+.trev .tt { display: flex; flex-direction: column; min-width: 0; }
+.trev .pl2 { font-size: 0.78rem; color: var(--muted); }
+.trfree { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+.evsec { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 /* place search */
 .plrow { display: flex; gap: 0.35rem; }
 .plrow input { flex: 1; min-width: 0; }
@@ -569,6 +605,7 @@ textarea { min-height: 9rem; resize: vertical; }
       <span class="brand" id="brandtxt">GLENCAL</span>
       <span class="clock" id="clock"></span>
       <button id="jump" class="key" type="button" hidden>TODAY</button>
+      <button id="tripsbtn" class="key" type="button" hidden>✈ TRIPS</button>
       <button id="add" class="key go" type="button">+ ADD</button>
       <a id="openx" class="key" href="https://x.com/notifications" target="_blank" rel="noopener noreferrer" hidden>X ↗</a>
       <button id="wren" class="key" type="button" hidden>RENAME</button>

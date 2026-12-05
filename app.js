@@ -33,12 +33,12 @@
   var saving = Promise.resolve();
   var bkPass = '', lastBackup = 0;
   var NOTE_CATS = ['Impt', 'Work', 'Finance', 'Housing', 'Fitness', 'Car', 'Travel', 'Personal'], noteCats = NOTE_CATS.slice(), noteFilter = 'all';
-  var rules = [], paid = {}, calcTape = [], subs = [], notes = [], mailPins = [], mailSeen = [], seenSet = {};
+  var rules = [], paid = {}, calcTape = [], subs = [], trips = [], notes = [], mailPins = [], mailSeen = [], seenSet = {};
   var loaded = false, lastCounts = null, restoreList = [];
   function counts(d) { return { items: (d.items || []).length, notes: (d.notes || []).filter(function (n) { return n && (n.title || n.body); }).length, pins: (d.mailPins || []).length }; }
   function persist() {
     if (!loaded) return;   // nothing is saved until your data has finished loading
-    var snap = { v: 2, items: items.slice(), rules: rules.slice(), paid: Object.assign({}, paid), calc: calcTape.slice(0, 30), subs: subs, notes: notes.filter(function (n) { return n.title || n.body; }), mailPins: mailPins, mailSeen: mailSeen.slice(-1500), watch: WL, noteCats: noteCats, bkPass: bkPass, lastBackup: lastBackup };
+    var snap = { v: 2, items: items.slice(), rules: rules.slice(), paid: Object.assign({}, paid), calc: calcTape.slice(0, 30), subs: subs, trips: trips, notes: notes.filter(function (n) { return n.title || n.body; }), mailPins: mailPins, mailSeen: mailSeen.slice(-1500), watch: WL, noteCats: noteCats, bkPass: bkPass, lastBackup: lastBackup };
     var c = counts(snap), p = lastCounts;
     // Safety net: a save that would empty a section that had 3 or more entries in one go is held back.
     if (p && ['items', 'notes', 'pins'].some(function (k) { return p[k] >= 3 && c[k] === 0; }) && !persist.allowWipe) {
@@ -169,6 +169,7 @@
     bkPass = data.bkPass || ''; lastBackup = data.lastBackup || 0;
     WL = data.watch && data.watch.list ? data.watch : JSON.parse(JSON.stringify(WL_DEFAULT)); normWL();
     Tools.setTape(calcTape);
+    trips = Array.isArray(data.trips) ? data.trips : [];
     subs = Array.isArray(data.subs) ? data.subs : []; Tools.setSubs(subs, function (l) { subs = l; persist(); refresh(); });
     lastCounts = counts(data); loaded = true; prefs('vaultSeen', '1');
     unlocked = true;
@@ -189,7 +190,7 @@
     items = [];
     closeSheet();
     $('list').innerHTML = '';
-    calcTape = []; Tools.setTape([]); subs = []; Tools.setSubs([]); notes = []; mailPins = []; MAIL.list = null; mailCache = {}; mailCacheOrder = []; BMAIL.list = null;
+    calcTape = []; Tools.setTape([]); subs = []; trips = []; Tools.setSubs([]); notes = []; mailPins = []; MAIL.list = null; mailCache = {}; mailCacheOrder = []; BMAIL.list = null;
     showUnlock();
   }
 
@@ -691,7 +692,8 @@
     var byTime = function (a, b) { return (a.time || '') < (b.time || '') ? -1 : 1; };
     var mineOf = function (d) { return allEntries().filter(function (e) { return e.date === d && !(e.bill && !e.isDue); }).sort(byTime); };
     var html = '<div class="bhead"><span>' + (h < 12 ? 'GOOD MORNING' : h < 18 ? 'GOOD AFTERNOON' : 'GOOD EVENING') + ' · ' + l.dow + ' ' + l.day + ' ' + l.mon + '</span>' +
-      '<button class="key" type="button" data-bmenu="1" aria-label="Menu">···' + (updateReady ? ' ●' : '') + '</button></div>';
+      '<span class="bhb"><button class="key" type="button" data-gsearch="1" aria-label="Search everything">🔎</button>' +
+      '<button class="key" type="button" data-bmenu="1" aria-label="Menu">···' + (updateReady ? ' ●' : '') + '</button></span></div>';
     if (typeof DAILY !== 'undefined' && DAILY.length) {   // one item a day, the same all day
       var dayNo = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(2026, 0, 1)) / 864e5);
       var it = DAILY[((dayNo * 37) % DAILY.length + DAILY.length) % DAILY.length];   // stepping by 37 mixes the topics
@@ -707,6 +709,16 @@
       html += '<div class="bkcard"><div><b>🔒 Weekly backup</b><span class="small">' + (bkAge === null ? 'No backup saved yet.' : 'Last backup ' + bkAge + ' days ago.') + ' Save an encrypted copy to iCloud Drive.</span></div>' +
         '<div class="bkbtns"><button class="btn" type="button" data-act="bk-later">Later</button><button class="btn primary" type="button" data-act="export">Back up</button></div></div>';
     }
+    // nudges: a trip under way or coming up, and birthdays in the next 14 days
+    var nudges = '', tp = nextTrip();
+    if (tp) { var ts = tripState(tp); nudges += '<button type="button" class="bnudge" data-btrip="' + esc(tp.id) + '"><span>✈️</span><span><b>' + esc(tp.name) + '</b> · ' + ts.label + ' <span class="small">(' + tripRange(tp) + ')</span></span></button>'; }
+    var bdLo = todayISO, bdHi = GC.iso(GC.addDays(now, 14));
+    allEntries().filter(function (e) { return isBirthday(e) && e.date >= bdLo && e.date <= bdHi; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).slice(0, 3).forEach(function (e) {
+      var dd = Math.round((GC.fromISO(e.date) - GC.fromISO(todayISO)) / 864e5), l = dLabel(e.date);
+      nudges += '<button type="button" class="bnudge" data-bid="' + esc(e.id) + '"><span>🎂</span><span><b>' + esc(e.title) + '</b> · ' + (dd === 0 ? 'today' : dd === 1 ? 'tomorrow' : 'in ' + dd + ' days') +
+        ' <span class="small">(' + l.dow + ' ' + l.day + ' ' + l.mon + (e.age ? ', turns ' + e.age : '') + ')</span></span></button>';
+    });
+    if (nudges) html += '<div class="bnudges">' + nudges + '</div>';
     // events: today and the next 6 days, grouped by day; days with nothing are skipped (today always shows)
     var wk = '', wkCount = 0;
     for (var di = 0; di < 7; di++) {
@@ -719,6 +731,10 @@
     }
     html += '<section class="bsec"><h2 class="mbar"><span>EVENTS · NEXT 7 DAYS</span><span class="n">' + wkCount + '</span></h2>' +
       '<div class="bscroll bweek">' + wk + '</div>' + (wkCount > 3 ? '<div class="bmore">↓ scroll for more</div>' : '');
+    var mo = Tools.weekOut(todayISO, GC.iso(GC.addDays(now, 6)));   // subscriptions and loan payments due this week
+    if (mo.n) html += '<button type="button" class="bmoney" data-bmoney="1"><span class="k">MONEY OUT · 7 DAYS</span><span><b>' + Tools.money(mo.cash, 'SGD') + '</b> cash' +
+      (mo.other > 0.005 ? ' · ' + Object.keys(mo.byWho).map(function (k) { return esc(k) + ' ' + Tools.money(mo.byWho[k], 'SGD'); }).join(' · ') : '') +
+      ' · ' + mo.n + ' payment' + (mo.n === 1 ? '' : 's') + '</span></button>';
 
     html += '</section>';
 
@@ -791,6 +807,9 @@
   }
   $('brief').addEventListener('click', function (e) {
     if (e.target.closest('[data-bmenu]')) { showMenu(); return; }
+    if (e.target.closest('[data-gsearch]')) { showSearch(''); return; }
+    var nt = e.target.closest('[data-btrip]'); if (nt) { showTrip(nt.getAttribute('data-btrip')); return; }
+    if (e.target.closest('[data-bmoney]')) { Tools.select('subs'); setTab('tools'); return; }
     var bk = e.target.closest('.bkcard [data-act]');
     if (bk) { if (bk.getAttribute('data-act') === 'export') showExport(); else { prefs('bkSnooze', String(Date.now())); renderBrief(); } return; }
     var bm = e.target.closest('[data-bmid]'); if (bm) { if (!lpJust) openMail(bm.getAttribute('data-bmid')); return; }
@@ -960,6 +979,7 @@
         (d.items || []).forEach(function (i) { if (i && i.id && !have[i.id]) { items.push(i); addI++; } });
         (d.rules || []).forEach(function (r) { if (r && r.id && !haveR[r.id]) { rules.push(r); addR++; } });
         Object.keys(d.paid || {}).forEach(function (k) { if (!(k in paid)) paid[k] = d.paid[k]; });
+        var ht = {}; trips.forEach(function (t) { ht[t.id] = 1; }); (d.trips || []).forEach(function (t) { if (t && t.id && !ht[t.id]) { trips.push(t); addR++; } });
         var hs = {}; subs.forEach(function (s) { hs[s.id] = 1; }); (d.subs || []).forEach(function (s) { if (s && s.id && !hs[s.id]) { subs.push(s); addR++; } }); Tools.setSubs(subs);
         persist(); refresh(); if (tab === 'brief') renderBrief();
         flashToast(addI || addR ? 'Added back ' + addI + ' entries' + (addR ? ' and ' + addR + ' bills/recurring' : '') : 'Nothing missing: you already have everything in that copy');
@@ -1301,6 +1321,7 @@
     $('chips').hidden = !cal; $('nchips').hidden = !news; $('fchips').hidden = !fan; $('tchips').hidden = !tl; $('openx').hidden = cal || tl || br || nt || ml || wt; $('cmdrow').hidden = tl || br || wt;
     $('brandtxt').hidden = !br; $('jump').hidden = true;   // TODAY button removed
     $('add').hidden = !cal;                                   // + ADD only on the Calendar
+    $('tripsbtn').hidden = !cal;
     $('r1').hidden = br;                                      // the Brief has no top row; its menu sits by the greeting
     $('q').value = ''; $('qclear').hidden = true; $('q').placeholder = 'search';
     if (news) { renderNewsChips(); renderNews(); loadNews(); SC().scrollTop = 0; }
@@ -1634,21 +1655,55 @@
     });
     return out;
   }
-  var REPEAT_NAMES = { none: 'Does not repeat', weekly: 'Every week', monthly: 'Every month', yearly: 'Every year' };
+  var REPEAT_NAMES = { none: 'Does not repeat', daily: 'Every day', weekly: 'Every week', biweekly: 'Every 2 weeks', monthly: 'Every month (same date)',
+    mnth: 'Every month (same weekday, e.g. 2nd Tue)', mlast: 'Every month (last weekday, e.g. last Fri)', quarterly: 'Every 3 months', yearly: 'Every year', custom: 'Custom…' };
+  var ORD = ['', '1st', '2nd', '3rd', '4th', '5th'], WDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var UNITS = { d: ['day', 'days'], w: ['week', 'weeks'], m: ['month', 'months'], y: ['year', 'years'] };
+  function repeatText(it) {   // "Every month on the 2nd Tuesday until 31 Mar 2027"
+    if (!it.repeat || it.repeat === 'none') return '';
+    var st = GC.fromOK(it.date), t = REPEAT_NAMES[it.repeat] || '';
+    if (it.repeat === 'monthly') t = 'Every month on the ' + (st ? st.getDate() : '') + ordSuffix(st ? st.getDate() : 0);
+    if (it.repeat === 'mnth' && st) t = 'Every month on the ' + ORD[Math.ceil(st.getDate() / 7)] + ' ' + WDAY[st.getDay()];
+    if (it.repeat === 'mlast' && st) t = 'Every month on the last ' + WDAY[st.getDay()];
+    if (it.repeat === 'custom') { var e = it.every || {}, n = +e.n || 1, u = UNITS[e.u] || UNITS.w; t = 'Every ' + (n === 1 ? u[0] : n + ' ' + u[1]); }
+    if (it.until && GC.fromISOok(it.until)) { var l = dLabel(it.until); t += ' until ' + l.day + ' ' + l.mon.charAt(0) + l.mon.slice(1).toLowerCase() + ' ' + it.until.slice(0, 4); }
+    return t;
+  }
+  function ordSuffix(n) { return n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'; }
+  function nthWeekday(y, m, w, o) {   // the o-th weekday w of a month (o = 1..5), or null if that month has none
+    var first = new Date(y, m, 1), d = 1 + ((w - first.getDay() + 7) % 7) + (o - 1) * 7, x = new Date(y, m, d);
+    return x.getMonth() === ((m % 12) + 12) % 12 ? x : null;
+  }
+  function lastWeekday(y, m, w) { var x = new Date(y, m + 1, 0); x.setDate(x.getDate() - ((x.getDay() - w + 7) % 7)); return x; }
   function occurrences(it) {
-    if (!it.repeat || it.repeat === 'none' || !GC.fromISOok(it.date)) return [it];
-    var start = GC.fromISO(it.date), now = new Date();
-    var lo = GC.addDays(now, -90), hi = GC.addDays(now, it.repeat === 'yearly' ? 730 : 365), out = [];
-    for (var n = 0; n < 5000; n++) {
-      var d = it.repeat === 'weekly' ? GC.addDays(start, 7 * n)
-        : it.repeat === 'monthly' ? dayIn(start.getFullYear(), start.getMonth() + n, start.getDate())
-        : dayIn(start.getFullYear() + n, start.getMonth(), start.getDate());   // 29 Feb -> 28 Feb in other years
+    if (!it.repeat || it.repeat === 'none' || !REPEAT_NAMES[it.repeat] || !GC.fromISOok(it.date)) return [it];
+    var start = GC.fromISO(it.date), now = new Date(), r = it.repeat;
+    var lo = GC.addDays(now, -90), hi = GC.addDays(now, r === 'yearly' ? 730 : 365), out = [];
+    var until = it.until && GC.fromISOok(it.until) ? GC.fromISO(it.until) : null;
+    if (until && until < hi) hi = until;
+    var ev = it.every || {}, cn = Math.max(1, Math.min(999, +ev.n || 1)), cu = UNITS[ev.u] ? ev.u : 'w';
+    // step size: days for day/week patterns, months for month/year patterns
+    var days = r === 'daily' ? 1 : r === 'weekly' ? 7 : r === 'biweekly' ? 14 : r === 'custom' && cu === 'd' ? cn : r === 'custom' && cu === 'w' ? 7 * cn : 0;
+    var months = r === 'monthly' || r === 'mnth' || r === 'mlast' ? 1 : r === 'quarterly' ? 3 : r === 'yearly' ? 12 : r === 'custom' && cu === 'm' ? cn : r === 'custom' && cu === 'y' ? 12 * cn : 0;
+    if (!days && !months) return [it];
+    // start near the visible window instead of stepping from a date years back
+    var k0 = days ? Math.max(0, Math.floor((lo - start) / 864e5 / days) - 1)
+      : Math.max(0, Math.floor(((lo.getFullYear() - start.getFullYear()) * 12 + lo.getMonth() - start.getMonth()) / months) - 1);
+    var wd = start.getDay(), ord = Math.ceil(start.getDate() / 7);
+    for (var n = k0; n < k0 + 2000; n++) {
+      var d;
+      if (days) d = GC.addDays(start, days * n);
+      else {
+        var y = start.getFullYear(), m = start.getMonth() + months * n;
+        d = r === 'mnth' ? nthWeekday(y, m, wd, ord) : r === 'mlast' ? lastWeekday(y, m, wd) : dayIn(y, m, start.getDate());   // 31st -> last day; 29 Feb -> 28 Feb
+        if (!d) { if (new Date(y, m, 1) > hi) break; continue; }   // e.g. no 5th Friday this month
+      }
       if (d > hi) break;
-      if (d < lo) continue;
+      if (d < lo || d < start) continue;
       var iso = GC.iso(d);
       var o = Object.assign({}, it, { id: it.id + '@' + iso, date: iso, seriesId: it.id, recurring: true });
       // birthdays/anniversaries entered with the real original date (5+ years back) show the count
-      if (it.repeat === 'yearly' && n > 0 && now.getFullYear() - start.getFullYear() >= 5 && /birthday|bday|anniversary/i.test(it.title)) o.age = n;
+      if (r === 'yearly' && n > 0 && now.getFullYear() - start.getFullYear() >= 5 && /birthday|bday|b'day|anniversary/i.test(it.title)) o.age = n;
       out.push(o);
     }
     return out;
@@ -1945,7 +2000,11 @@
       '<div class="plres" id="plres-' + n + '" hidden></div>' +
       '<label>Note (optional)<textarea id="note-' + n + '" class="nte" rows="3" placeholder="e.g. bring passport">' + esc(i.note) + '</textarea></label>' +
       '<label>Category<select id="cat-' + n + '">' + catOptions(catOf(i)) + '</select></label>' +
-      '<label>Repeats<select id="rep-' + n + '">' + opts(REPEAT_NAMES, i.repeat || 'none') + '</select></label></div>';
+      '<label>Repeats<select id="rep-' + n + '">' + opts(REPEAT_NAMES, REPEAT_NAMES[i.repeat] ? i.repeat : 'none') + '</select></label>' +
+      '<div class="repx" id="repx-' + n + '"' + (i.repeat && i.repeat !== 'none' ? '' : ' hidden') + '>' +
+        '<span class="solve every" id="repc-' + n + '"' + (i.repeat === 'custom' ? '' : ' hidden') + '><span class="small">Every</span><input id="rn-' + n + '" inputmode="numeric" value="' + esc((i.every && i.every.n) || '2') + '">' +
+          '<select id="ru-' + n + '">' + opts({ d: 'days', w: 'weeks', m: 'months', y: 'years' }, (i.every && i.every.u) || 'w') + '</select></span>' +
+        '<label>Until (optional)<input id="until-' + n + '" type="date" value="' + esc(i.until || '') + '"></label></div></div>';
   }
   // ---- place search (OpenStreetMap via Photon: free, no key). Only what you type is sent, and only when you tap 🔎. ----
   function geoOf(el) {   // the picked pin, unless the place text was changed by hand afterwards
@@ -1985,12 +2044,27 @@
     var b = e.target.closest('[data-plsearch]'); if (b) { placeSearch(b.getAttribute('data-plsearch')); return; }
     var h = e.target.closest('[data-plpick]'); if (h) { var k = h.getAttribute('data-plpick').split(':'); placePick(k[0], +k[1]); }
   });
+  $('sheet').addEventListener('click', function (e) {
+    var tr = e.target.closest('[data-trip]'); if (tr) { showTrip(tr.getAttribute('data-trip')); return; }
+    var ev = e.target.closest('.trev[data-bid], .gsr[data-bid]'); if (ev) { showView(ev.getAttribute('data-bid')); return; }
+    var g = e.target.closest('[data-gs]'); if (g) { gsOpen(g.getAttribute('data-gs'), g.getAttribute('data-gid')); }
+  });
   $('sheet').addEventListener('keydown', function (e) {   // return in the place box searches
     if (e.key === 'Enter' && e.target.id && e.target.id.indexOf('place-') === 0) { e.preventDefault(); placeSearch(e.target.id.slice(6)); }
   });
+  $('sheet').addEventListener('change', function (e) {
+    var id = e.target.id || '';
+    if (id.indexOf('rep-') === 0) {   // repeat extras: "every N …" for Custom, and an end date for any repeat
+      var n = id.slice(4), v = e.target.value;
+      if ($('repx-' + n)) $('repx-' + n).hidden = v === 'none';
+      if ($('repc-' + n)) $('repc-' + n).hidden = v !== 'custom';
+    }
+  });
   function readFields(n) {
     return { title: $('title-' + n).value.replace(/\s*\n\s*/g, ' ').trim(), date: $('date-' + n).value, time: GC.normTime($('time-' + n).value),
-      place: $('place-' + n).value.trim(), geo: geoOf($('place-' + n)), note: $('note-' + n).value.trim(), cat: $('cat-' + n).value, repeat: $('rep-' + n).value };
+      place: $('place-' + n).value.trim(), geo: geoOf($('place-' + n)), note: $('note-' + n).value.trim(), cat: $('cat-' + n).value, repeat: $('rep-' + n).value,
+      every: $('rep-' + n).value === 'custom' ? { n: Math.max(1, Math.min(999, parseInt($('rn-' + n).value, 10) || 1)), u: $('ru-' + n).value } : undefined,
+      until: $('rep-' + n).value !== 'none' && GC.fromISOok($('until-' + n).value) && $('until-' + n).value >= $('date-' + n).value ? $('until-' + n).value : undefined };
   }
 
   var lastPaste = '';
@@ -2039,7 +2113,7 @@
       $('row-' + n).classList.toggle('bad', !ok);
       if (!ok) { bad++; return; }
       var row = { id: d.id, title: f.title, date: f.date, time: f.time, place: f.place, note: f.note, cat: f.cat, repeat: f.repeat, src: d.src, added: now };
-      if (f.geo) row.geo = f.geo;
+      if (f.geo) row.geo = f.geo; if (f.every) row.every = f.every; if (f.until) row.until = f.until;
       out.push(row);
     });
     if (bad) { $('cerr').hidden = false; $('cerr').textContent = bad + (bad === 1 ? ' entry needs' : ' entries need') + ' a description and a date.'; return; }
@@ -2054,6 +2128,129 @@
   // ---------- one event, read only (Edit to change it) ----------
   var viewingId = null;
   function linkify(t) { return esc(t).replace(/https?:\/\/[^\s<]+/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + (u.length > 40 ? u.slice(0, 37) + '…' : u) + '</a>'; }); }
+
+  // ---------- trips: a name and a date range; every event on those days is part of the trip ----------
+  var tripEd = null, tripDel = false;
+  function tripState(t) {
+    var a = GC.fromISO(t.start), b = GC.fromISO(t.end), td = GC.fromISO(todayISO), len = Math.round((b - a) / 864e5) + 1;
+    if (td < a) { var dd = Math.round((a - td) / 864e5); return { len: len, label: dd === 1 ? 'Tomorrow' : 'In ' + dd + ' days', when: 'soon', days: dd }; }
+    if (td > b) return { len: len, label: 'Ended', when: 'past', days: -1 };
+    return { len: len, label: 'Day ' + (Math.round((td - a) / 864e5) + 1) + ' of ' + len, when: 'now', days: 0 };
+  }
+  function tripRange(t) {
+    var a = dLabel(t.start), b = dLabel(t.end), cap = function (m) { return m.charAt(0) + m.slice(1).toLowerCase(); };
+    return a.day + (a.mon !== b.mon ? ' ' + cap(a.mon) : '') + ' – ' + b.day + ' ' + cap(b.mon) + ' ' + t.end.slice(0, 4);
+  }
+  function sortedTrips() { return trips.slice().sort(function (x, y) { var px = x.end < todayISO, py = y.end < todayISO; return px !== py ? (px ? 1 : -1) : px ? (x.start < y.start ? 1 : -1) : (x.start < y.start ? -1 : 1); }); }
+  function showTrips() {
+    tripEd = null;
+    var list = sortedTrips();
+    openSheet('<h2>Trips</h2>' + (list.length ? '<div class="trlist">' + list.map(function (t) {
+        var st = tripState(t);
+        return '<button type="button" class="trrow ' + st.when + '" data-trip="' + esc(t.id) + '"><span class="trn">✈️ ' + esc(t.name) + '</span><span class="trs">' + st.label + '</span>' +
+          '<span class="trd">' + tripRange(t) + (t.dest ? ' · ' + esc(t.dest.split(',')[0]) : '') + '</span></button>';
+      }).join('') + '</div>' : '<p class="small">Add a trip to see everything on those days as a day-by-day plan, with a countdown on the Brief.</p>') +
+      '<div class="actions"><button class="btn primary grow" type="button" data-act="trip-new">+ New trip</button><button class="btn" type="button" data-act="close">Close</button></div>');
+  }
+  function showTrip(id) {
+    var t = trips.filter(function (x) { return x.id === id; })[0]; if (!t) return showTrips();
+    var st = tripState(t), byDay = {}, all = allEntries().filter(function (e) { return e.date >= t.start && e.date <= t.end && !e.finance && !(e.bill && !e.isDue); });
+    all.forEach(function (e) { (byDay[e.date] = byDay[e.date] || []).push(e); });
+    var days = '', d = GC.fromISO(t.start), end = GC.fromISO(t.end), k = 1;
+    while (d <= end && k < 120) {
+      var iso = GC.iso(d), l = dLabel(iso), list = (byDay[iso] || []).sort(function (a, b) { return (a.time || '') < (b.time || '') ? -1 : 1; });
+      days += '<div class="trday' + (iso === todayISO ? ' today' : '') + '"><div class="trdh"><b>DAY ' + k + '</b> · ' + l.dow + ' ' + l.day + ' ' + l.mon + '</div>' +
+        (list.length ? list.map(function (e) {
+          var c = GC.CAT_BY_ID[catOf(e)] || GC.CAT_BY_ID.other;
+          return '<button type="button" class="trev" data-bid="' + esc(e.id) + '"><span class="tm">' + (e.time ? esc(GC.fmtTime(e.time)) : '') + '</span><span class="emo">' + (e.emoji || c.emoji) + '</span>' +
+            '<span class="tt">' + esc(e.title) + (e.place ? '<span class="pl2">@ ' + esc(e.place.split(',')[0]) + '</span>' : '') + '</span></button>';
+        }).join('') : '<div class="trfree">Free day</div>') + '</div>';
+      d = GC.addDays(d, 1); k++;
+    }
+    openSheet('<div class="ev"><div class="evcat">✈️ Trip</div><div class="evt">' + esc(t.name) + '</div>' +
+      '<div class="trhead"><span>' + tripRange(t) + ' · ' + st.len + ' day' + (st.len === 1 ? '' : 's') + '</span><span class="evrel' + (st.when === 'past' ? ' past' : ' soon') + '">' + st.label + '</span></div>' +
+      (t.dest ? '<div class="evl"><span class="evi">📍</span><span><a href="' + (t.geo ? 'https://maps.apple.com/?ll=' + t.geo.lat + ',' + t.geo.lng + '&q=' + encodeURIComponent(t.dest.split(',')[0]) : 'https://maps.apple.com/?q=' + encodeURIComponent(t.dest)) + '" target="_blank" rel="noopener noreferrer">' + esc(t.dest) + '</a></span></div>' : '') +
+      (t.note ? '<div class="evnote">' + linkify(t.note) + '</div>' : '') +
+      '<div class="trdays">' + days + '</div></div>' +
+      '<div class="actions"><button class="btn primary grow" type="button" data-act="trip-edit" data-tid="' + esc(t.id) + '">Edit</button><button class="btn" type="button" data-act="trips">All trips</button><button class="btn" type="button" data-act="close">Close</button></div>');
+  }
+  function tripForm(t) {
+    tripEd = t; tripDel = false;
+    openSheet('<h2>' + (t.id ? 'Edit trip' : 'New trip') + '</h2><div class="f">' +
+      '<label>Name<input id="tr-name" value="' + esc(t.name || '') + '" placeholder="e.g. Tokyo"></label>' +
+      '<label>Destination (optional)<span class="plrow"><input id="place-tr" value="' + esc(t.dest || '') + '" placeholder="e.g. Tokyo, Japan"' + (t.geo ? ' data-lat="' + t.geo.lat + '" data-lng="' + t.geo.lng + '" data-picked="' + esc(t.dest) + '"' : '') + '>' +
+        '<button type="button" class="btn plbtn" data-plsearch="tr" aria-label="Search maps">🔎</button></span></label><div class="plres" id="plres-tr" hidden></div>' +
+      '<div class="two"><label>From<input id="tr-start" type="date" value="' + esc(t.start || '') + '"></label><label>To<input id="tr-end" type="date" value="' + esc(t.end || '') + '"></label></div>' +
+      '<label>Note (optional)<textarea id="tr-note" class="nte" rows="3" placeholder="e.g. booking refs, who is going">' + esc(t.note || '') + '</textarea></label></div>' +
+      '<div id="tr-err" class="err" hidden></div>' +
+      '<div class="actions">' + (t.id ? '<button class="btn danger grow" type="button" data-act="trip-del">Delete</button>' : '') +
+      '<button class="btn' + (t.id ? '' : ' grow') + '" type="button" data-act="' + (t.id ? 'trip-view' : 'trips') + '" data-tid="' + esc(t.id || '') + '">Cancel</button><button class="btn primary" type="button" data-act="trip-save">Save</button></div>');
+  }
+  function tripSave() {
+    var name = $('tr-name').value.trim(), a = $('tr-start').value, b = $('tr-end').value, err = $('tr-err');
+    var bad = !name ? 'Give the trip a name.' : !GC.fromISOok(a) || !GC.fromISOok(b) ? 'Pick the first and last day.' : b < a ? 'The last day is before the first.' : '';
+    if (bad) { err.hidden = false; err.textContent = bad; return; }
+    var t = tripEd.id ? tripEd : { id: 't' + uid() };
+    t.name = name.slice(0, 60); t.start = a; t.end = b; t.dest = $('place-tr').value.trim(); t.note = $('tr-note').value.replace(/\s+$/, '');
+    var g = geoOf($('place-tr')); if (g) t.geo = g; else delete t.geo;
+    if (!tripEd.id) trips.push(t);
+    persist(); showTrip(t.id); if (tab === 'brief') renderBrief();
+  }
+  function nextTrip() {   // the trip under way, or the next one within 60 days
+    return sortedTrips().filter(function (t) { var s = tripState(t); return s.when === 'now' || (s.when === 'soon' && s.days <= 60); })[0] || null;
+  }
+
+  // ---------- search everything: events, notes, subscriptions, trips, pinned mail ----------
+  function showSearch(q) {
+    openSheet('<h2>Search everything</h2><div class="f"><input id="gs-q" type="search" placeholder="events, notes, subscriptions, trips, mail…" value="' + esc(q || '') + '" autocomplete="off" enterkeyhint="search"></div><div id="gs-res" class="gsres"></div>' +
+      '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
+    gsRun(); setTimeout(function () { if ($('gs-q')) $('gs-q').focus(); }, 60);
+  }
+  function gsMark(text, q) {
+    var t = String(text || ''), i = t.toLowerCase().indexOf(q);
+    if (i < 0) return esc(t.length > 90 ? t.slice(0, 87) + '…' : t);
+    var a = Math.max(0, i - 30), b = Math.min(t.length, i + q.length + 50);
+    return (a ? '…' : '') + esc(t.slice(a, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length, b)) + (b < t.length ? '…' : '');
+  }
+  function gsRun() {
+    var box = $('gs-res'); if (!box) return;
+    var q = ($('gs-q').value || '').trim().toLowerCase();
+    if (q.length < 2) { box.innerHTML = '<p class="small">Type at least 2 letters.</p>'; return; }
+    var hit = function (arr) { return arr.join(' ').toLowerCase().indexOf(q) >= 0; }, groups = [];
+    var ev = items.filter(function (it) { return hit([it.title, it.place, it.note]); }).map(function (it) {
+      var occ = occurrences(it), next = occ.filter(function (o) { return o.date >= todayISO; })[0] || occ[occ.length - 1] || it;
+      return { it: it, occ: next };
+    }).sort(function (a, b) { var x = a.occ.date >= todayISO, y = b.occ.date >= todayISO; return x !== y ? (x ? -1 : 1) : x ? (a.occ.date < b.occ.date ? -1 : 1) : (a.occ.date < b.occ.date ? 1 : -1); });
+    if (ev.length) groups.push(['Events', ev.slice(0, 12).map(function (x) {
+      var l = dLabel(x.occ.date), sub = [l.dow + ' ' + l.day + ' ' + l.mon + ' ' + x.occ.date.slice(0, 4), x.it.place, x.it.note].filter(Boolean).join(' · ');
+      return '<button type="button" class="gsr" data-bid="' + esc(x.occ.id) + '"><b>' + gsMark(x.it.title, q) + '</b><span>' + gsMark(sub, q) + '</span></button>';
+    })]);
+    var nt = notes.filter(function (n) { return hit([n.title, n.body, n.cat]); });
+    if (nt.length) groups.push(['Notes', nt.slice(0, 10).map(function (n) {
+      return '<button type="button" class="gsr" data-gs="note" data-gid="' + esc(n.id) + '"><b>' + gsMark(n.title || (n.body || '').split('\n')[0] || 'Note', q) + '</b><span>' + gsMark((n.cat ? n.cat + ' · ' : '') + (n.body || '').replace(/\s+/g, ' '), q) + '</span></button>';
+    })]);
+    var sb = Tools.find(q);
+    if (sb.length) groups.push(['Subscriptions', sb.slice(0, 10).map(function (s) {
+      return '<button type="button" class="gsr" data-gs="sub" data-gid="' + esc(s.id) + '"><b>' + gsMark(s.name, q) + '</b><span>' + gsMark([s.loan ? 'Loan' : '', s.cat, s.price, s.note.replace(/\s+/g, ' ')].filter(Boolean).join(' · '), q) + '</span></button>';
+    })]);
+    var tp = trips.filter(function (t) { return hit([t.name, t.dest, t.note]); });
+    if (tp.length) groups.push(['Trips', tp.slice(0, 6).map(function (t) {
+      return '<button type="button" class="gsr" data-trip="' + esc(t.id) + '"><b>✈️ ' + gsMark(t.name, q) + '</b><span>' + gsMark(tripRange(t) + (t.dest ? ' · ' + t.dest : ''), q) + '</span></button>';
+    })]);
+    var ml = mailPins.filter(function (m) { return hit([m.subject, m.from]); });
+    if (ml.length) groups.push(['Pinned mail', ml.slice(0, 8).map(function (m) {
+      return '<button type="button" class="gsr" data-gs="mail" data-gid="' + esc(m.id) + '"><b>' + gsMark(m.subject || '(no subject)', q) + '</b><span>' + gsMark(m.from || '', q) + '</span></button>';
+    })]);
+    box.innerHTML = groups.length ? groups.map(function (g) { return '<div class="gsh">' + g[0] + ' <span>' + g[1].length + '</span></div>' + g[1].join(''); }).join('')
+      : '<p class="small">Nothing found for “' + esc(q) + '”.</p>';
+  }
+  function gsOpen(kind, id) {
+    if (kind === 'note') { closeSheet(); setTab('notes'); openNote(id); }
+    else if (kind === 'sub') { closeSheet(); Tools.edit(id); setTab('tools'); }
+    else if (kind === 'mail') { closeSheet(); setTab('mail'); openMail(id); }
+  }
+  $('sheet').addEventListener('input', function (e) { if (e.target.id === 'gs-q') gsRun(); });
+  function isBirthday(e) { return /birthday|bday|b'day/i.test(e.title || ''); }
   function showView(id) {
     var sid = String(id).split('@')[0], base = items.filter(function (i) { return i.id === sid; })[0];
     if (!base) return;
@@ -2079,8 +2276,10 @@
           '<span class="evmaps"><a class="chip" href="' + apple + '" target="_blank" rel="noopener noreferrer">Apple Maps</a><a class="chip" href="' + goo + '" target="_blank" rel="noopener noreferrer">Google Maps</a>' +
           (g ? '' : '<span class="small">no pin: tap Edit → 🔎 to pick the exact place</span>') + '</span>', 'evplace');
       })() : '') +
-      (base.repeat && base.repeat !== 'none' ? line('🔁', esc(REPEAT_NAMES[base.repeat]) + (base.date !== e.date ? ' <span class="small">· since ' + esc(dLabel(base.date).day + ' ' + dLabel(base.date).mon + ' ' + base.date.slice(0, 4)) + '</span>' : '')) : '') +
-      (e.note ? '<div class="evnote">' + linkify(e.note) + '</div>' : '') +
+      (base.repeat && base.repeat !== 'none' ? line('🔁', esc(repeatText(base)) + (base.date !== e.date ? ' <span class="small">· since ' + esc(dLabel(base.date).day + ' ' + dLabel(base.date).mon + ' ' + base.date.slice(0, 4)) + '</span>' : '')) : '') +
+      (isBirthday(e) && e.age ? line('🎂', 'Turns <b>' + e.age + '</b>') : '') +
+      (isBirthday(e) ? '<div class="evsec">🎁 Gift ideas &amp; notes</div>' + (e.note ? '<div class="evnote">' + linkify(e.note) + '</div>' : '<div class="small">Nothing yet. Tap Edit to jot down gift ideas.</div>')
+        : e.note ? '<div class="evnote">' + linkify(e.note) + '</div>' : '') +
       (base.src && base.src !== e.title ? '<details class="evsrc"><summary>Original text</summary><div class="src">' + esc(base.src) + '</div></details>' : '') +
       '</div>' +
       '<div class="actions"><button class="btn primary grow" type="button" data-act="ev-edit">Edit</button>' +
@@ -2100,7 +2299,7 @@
     editing = items.filter(function (i) { return i.id === sid; })[0];
     if (!editing) return;
     delArmed = false;
-    openSheet('<h2>Edit</h2>' + (editing.repeat && editing.repeat !== 'none' ? '<p class="small">Repeats ' + REPEAT_NAMES[editing.repeat].toLowerCase() + '. Changes and delete apply to every occurrence; Date is the first one.</p>' : '') + fieldsHTML(editing, 'e') +
+    openSheet('<h2>Edit</h2>' + (editing.repeat && editing.repeat !== 'none' ? '<p class="small">' + esc(repeatText(editing)) + '. Changes and delete apply to every occurrence; Date is the first one.</p>' : '') + fieldsHTML(editing, 'e') +
       (editing.src ? '<div><p>Original text</p><div class="src">' + esc(editing.src) + '</div></div>' : '') +
       '<div id="eerr" class="err" hidden></div>' +
       '<div class="actions"><button class="btn danger grow" type="button" data-act="del">Delete</button>' +
@@ -2228,7 +2427,7 @@
   function saveOne() {
     var f = readFields('e');
     if (!f.title || !f.date) { $('eerr').hidden = false; $('eerr').textContent = 'Add a description and a date before saving.'; return; }
-    Object.assign(editing, f); if (!f.geo) delete editing.geo; persist();
+    Object.assign(editing, f); ['geo', 'every', 'until'].forEach(function (k) { if (!f[k]) delete editing[k]; }); persist();
     refresh();
     if (viewingId) { var back = editing.repeat && editing.repeat !== 'none' ? viewingId : editing.id; if (!items.some(function (i) { return i.id === String(back).split('@')[0]; })) back = null; if (back && back.indexOf('@') > 0 && !expandAll([editing]).some(function (x) { return x.id === back; })) back = editing.id; if (back) { showView(back); return; } }
     closeSheet();
@@ -2305,7 +2504,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 1436d0f791b5</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 5addacb65af1</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {
@@ -2332,12 +2531,14 @@
       if (dx && Array.isArray(dx.mailPins)) { var pid = {}; mailPins.forEach(function (m) { pid[m.id] = 1; }); dx.mailPins.forEach(function (m) { if (m && m.id && !pid[m.id]) mailPins.push(m); }); }
       if (dx && Array.isArray(dx.noteCats)) dx.noteCats.forEach(function (c) { if (noteCats.indexOf(c) < 0) noteCats.push(c); });
       if (dx && dx.watch && dx.watch.list) { WL = dx.watch; normWL(); }
+      if (dx && Array.isArray(dx.trips)) { var tid = {}; trips.forEach(function (t) { tid[t.id] = 1; }); dx.trips.forEach(function (t) { if (t && t.id && t.name && !tid[t.id]) trips.push(t); }); }
       if (dx && Array.isArray(dx.subs)) { var sid = {}; subs.forEach(function (s) { sid[s.id] = 1; }); dx.subs.forEach(function (s) { if (s && s.id && s.name && !sid[s.id]) subs.push(s); }); Tools.setSubs(subs); }
     } catch (e) {}
     if (!Array.isArray(list) || (!list.length && !newRules.length)) return showImport('That isn\'t a GlenCal backup. Paste the whole text, starting with [ or {.');
     var clean = list.filter(function (x) { return x && x.title && GC.fromISOok(x.date); }).map(function (x) {
       return { id: x.id || uid(), date: x.date, title: String(x.title), time: x.time || '', place: x.place || '', note: x.note || '', cat: x.cat || '', repeat: REPEAT_NAMES[x.repeat] ? x.repeat : 'none', src: x.src || '', added: x.added || '',
-        geo: x.geo && isFinite(x.geo.lat) && isFinite(x.geo.lng) ? { lat: +x.geo.lat, lng: +x.geo.lng } : undefined };
+        geo: x.geo && isFinite(x.geo.lat) && isFinite(x.geo.lng) ? { lat: +x.geo.lat, lng: +x.geo.lng } : undefined,
+        every: x.every && UNITS[x.every.u] ? { n: Math.max(1, +x.every.n || 1), u: x.every.u } : undefined, until: GC.fromISOok(x.until) ? x.until : undefined };
     });
     var byId = {}; clean.forEach(function (x) { byId[x.id] = x; });
     items = items.filter(function (i) { return !byId[i.id]; }).concat(clean);
@@ -2352,7 +2553,7 @@
   }
   function b64(u8) { var s2 = ''; for (var i = 0; i < u8.length; i += 0x8000) s2 += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s2); }
   function unb64(t) { return Uint8Array.from(atob(t), function (c) { return c.charCodeAt(0); }); }
-  function backupJSON() { return JSON.stringify({ v: 3, made: new Date().toISOString(), items: items, rules: rules, paid: paid, notes: notes, calc: calcTape, subs: subs, mailPins: mailPins, watch: WL, noteCats: noteCats }); }
+  function backupJSON() { return JSON.stringify({ v: 3, made: new Date().toISOString(), items: items, rules: rules, paid: paid, notes: notes, calc: calcTape, subs: subs, trips: trips, mailPins: mailPins, watch: WL, noteCats: noteCats }); }
   async function makeBackup(pass) {
     var plain = backupJSON();
     if (!pass) return plain;
@@ -2465,6 +2666,7 @@
     else { if (hiddenCats[cat]) delete hiddenCats[cat]; else hiddenCats[cat] = 1; }   // switch one category off/on
     saveHidden(); refresh(); jumpToday(false);
   });
+  $('tripsbtn').addEventListener('click', showTrips);
   $('add').addEventListener('click', function () { if (tab === 'notes') openNote(null); else showPaste(''); });
   $('more').addEventListener('click', showMenu);
   $('list').addEventListener('click', function (e) {
@@ -2493,6 +2695,12 @@
     else if (act === 'drop') { var n = +b.getAttribute('data-n'); drafts[n].dropped = true; $('row-' + n).hidden = true; }
     else if (act === 'save-all') saveAll();
     else if (act === 'save-one') saveOne();
+    else if (act === 'trips') showTrips();
+    else if (act === 'trip-new') tripForm({});
+    else if (act === 'trip-edit') tripForm(trips.filter(function (x) { return x.id === b.getAttribute('data-tid'); })[0] || {});
+    else if (act === 'trip-view') showTrip(b.getAttribute('data-tid'));
+    else if (act === 'trip-save') tripSave();
+    else if (act === 'trip-del') { if (!tripDel) { tripDel = true; b.textContent = 'Tap again to delete'; } else { var dt = tripEd.id; trips = trips.filter(function (x) { return x.id !== dt; }); persist(); showTrips(); if (tab === 'brief') renderBrief(); } }
     else if (act === 'ev-edit') showEdit(viewingId);
     else if (act === 'ev-back') showView(viewingId);
     else if (act === 'ev-share') shareEvent();
