@@ -1,5 +1,5 @@
 // GlenCal fallback parser: turns plain text into dated bullet items.
-// Runs entirely on the phone. Used when the on-device AI step is skipped or fails.
+// Runs entirely on the phone; nothing is sent anywhere.
 // Dates are read day-first (23/11 = 23 Nov).
 
 var GC = (function () {
@@ -111,10 +111,37 @@ var GC = (function () {
            .replace(/^(on|at|by|from|for|due)\b\s*/i, '')
            .replace(/\s+\b(on|at|by|from|for|due)$/i, '')
            .replace(/\s{2,}/g, ' ')
+           .replace(/\s+([,;])/g, '$1')
            .trim();
     }
     return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
   }
+
+  // ---- places ----
+  // "at <place>" counts as a place when the place looks like one: it starts with a capital or a number
+  // ("Raffles Place", "1 Raffles Place #04-01"), contains a place word ("jumbo seafood restaurant", "the mrt"),
+  // or follows an event word ("dinner at jumbo"). Everything else stays in the title ("look at options").
+  var PLACE_WORDS = /\b(mall|plaza|centre|center|city|square|hotel|resort|restaurant|cafe|café|bistro|bar|pub|club|clinic|hospital|polyclinic|medical|dental|tower|towers|building|bldg|office|hq|campus|school|university|uni|church|temple|mosque|road|rd|street|st|avenue|ave|drive|dr|lane|crescent|place|walk|park|garden|gardens|mrt|lrt|station|interchange|airport|terminal|t[1-4]|jewel|hawker|food court|kopitiam|market|condo|block|blk|level|lvl|floor|room|rm|studio|gym|stadium|arena|hall|theatre|theater|cinema|museum|library|beach|island|esplanade|marina|bay|quay|wharf|home|house|place|court|pavilion|lounge|kitchen|grill|steakhouse|izakaya)\b|#\d/i;
+  var EVENT_WORDS = /\b(dinner|lunch|brunch|breakfast|supper|drinks|coffee|tea|meet|meeting|meetup|catch ?up|party|gathering|class|lesson|training|session|appointment|check-?up|interview|workshop|seminar|talk|event|wedding|reunion|game|match|practice|massage|haircut|facial|screening|consult|consultation|viewing|show|concert|movie|celebration|dinner party|bbq|staycation|stay)\b/i;
+  var NOT_PLACE = /^(least|last|first|once|all|most|best|worst|times|night|noon|midnight|dawn|lunchtime|dinnertime|work|it|that|this|them|him|her|me|us|you|the moment|risk|option|options|home time)\b/i;
+  var STOP = /\s+(?:with|w\/|for|to|re|about|regarding|on|by|and then|then|before|after|from)\s+|\s*[,;|]\s*|\s+-\s+|\s+\(|$/i;
+  function extractPlace(s) {
+    var m = s.match(/@\s*([^,;]+)/);
+    if (m) return { place: m[1].trim(), rest: s.replace(m[0], ' ') };
+    var re = /(^|\s)at\s+(?!\d{1,2}(?:[:.]\d{2})?\s*(?:am|pm)?\b(?!\s*[A-Za-z#]))/ig, hit;
+    while ((hit = re.exec(s))) {
+      var start = hit.index + hit[0].length, tail = s.slice(start), stop = tail.search(STOP);
+      var cand = tail.slice(0, stop < 0 ? tail.length : stop).trim().replace(/[.)\]]+$/, '');
+      var before = s.slice(0, hit.index).trim();
+      if (!cand || !/[A-Za-z]/.test(cand) || cand.split(/\s+/).length > 8 || NOT_PLACE.test(cand)) continue;
+      var looks = /^[A-Z0-9#]/.test(cand) || PLACE_WORDS.test(cand) || EVENT_WORDS.test(before);
+      if (!looks || !before) continue;
+      return { place: cand, rest: s.slice(0, hit.index) + ' ' + tail.slice(cand.length) };
+    }
+    return { place: '', rest: s };
+  }
+  // "Venue: …", "Time: 7pm" and similar lines in pasted invites and emails
+  var LABEL_RE = /^\s*(venue|location|where|address|place|date|day|when|time|event|what|title|subject|re)\s*[:：\-–]\s*/i;
 
   // Parse pasted text line by line. A line holding only a date ("23 Nov") sets the
   // date for the undated lines under it, so "23 Nov / - Meet xxx" works.
@@ -125,17 +152,34 @@ var GC = (function () {
     String(text || '').split(/\r?\n/).forEach(function (line) {
       var raw = line.trim();
       if (!raw) return;
+      var prev = out[out.length - 1];
+      var lab = raw.match(LABEL_RE), kind = lab ? lab[1].toLowerCase() : '';
+      if (lab) {
+        var val = raw.slice(lab[0].length).trim();
+        if (/^(venue|location|where|address|place)$/.test(kind)) {   // a place line belongs to the event above it
+          if (prev && !prev.place && val) { prev.place = val.replace(/[.;,]+$/, ''); prev.src += '\n' + raw; prev.cat = inferCat(prev.title + ' ' + prev.place); }
+          return;
+        }
+        if (/^(date|day|when|time)$/.test(kind) && prev) {           // a date or time line fills in the event above it
+          var tt = extractTime(' ' + val + ' '), dd = extractDate(tt.rest, ref), left = cleanTitle(dd.rest);
+          if (!left || /^(date|time)$/i.test(left)) {
+            if (dd.date && !prev.ownDate) { prev.date = iso(dd.date); prev.ownDate = true; prev.flag = dd.flag || prev.flag; }
+            if (tt.time && !prev.time) prev.time = tt.time;
+            if (dd.date || tt.time) { prev.src += '\n' + raw; return; }
+          }
+        }
+        raw = val || raw;   // "Event: Team dinner" -> "Team dinner"
+      }
       var s = ' ' + raw.replace(/^[\-*•·–]+\s*/, '') + ' ';
       var t = extractTime(s); s = t.rest;
       var d = extractDate(s, ref); s = d.rest;
-      var place = '';
-      var pm = s.match(/@\s*([^,;]+)/);
-      if (pm) { place = pm[1].trim(); s = s.replace(pm[0], ' '); }
+      var pl = extractPlace(s), place = pl.place; s = pl.rest;
       var title = cleanTitle(s);
       if (d.date && !title && !t.time) { ctx = iso(d.date); return; }
       if (!title) return;
-      out.push({ title: title, date: d.date ? iso(d.date) : ctx, time: t.time, place: place, src: raw, flag: d.flag, cat: inferCat(title + ' ' + place) });
+      out.push({ title: title, date: d.date ? iso(d.date) : ctx, ownDate: !!d.date, time: t.time, place: place, src: raw, flag: d.flag, cat: inferCat(title + ' ' + place) });
     });
+    out.forEach(function (o) { delete o.ownDate; });
     return out;
   }
 
