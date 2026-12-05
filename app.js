@@ -10,10 +10,12 @@
   var items = [];
   var unlocked = false;
   var econMode = false;                 // ECON view: economic calendar only
+  var travelMode = false;               // TRAVEL view: trips (days, flights, hotels) and Travel events only
+  var TRAVEL_CATS = { travel: 1, trips: 1 };
   var hiddenCats = {};                  // categories switched off in the main feed
   try { (localStorage.getItem('glencal.hiddenCats') || '').split(',').forEach(function (c) { if (c) hiddenCats[c] = 1; }); } catch (e) {}
   function saveHidden() { prefs('hiddenCats', Object.keys(hiddenCats).join(',')); }
-  function allOn() { return !econMode && !Object.keys(hiddenCats).length; }
+  function allOn() { return !econMode && !travelMode && !Object.keys(hiddenCats).length; }
   var todayISO = GC.iso(new Date());
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -709,9 +711,11 @@
       html += '<div class="bkcard"><div><b>🔒 Weekly backup</b><span class="small">' + (bkAge === null ? 'No backup saved yet.' : 'Last backup ' + bkAge + ' days ago.') + ' Save an encrypted copy to iCloud Drive.</span></div>' +
         '<div class="bkbtns"><button class="btn" type="button" data-act="bk-later">Later</button><button class="btn primary" type="button" data-act="export">Back up</button></div></div>';
     }
-    // nudges: a trip under way or coming up, and birthdays in the next 14 days
-    var nudges = '', tp = nextTrip();
-    if (tp) { var ts = tripState(tp); nudges += '<button type="button" class="bnudge" data-btrip="' + esc(tp.id) + '"><span>✈️</span><span><b>' + esc(tp.name) + '</b> · ' + ts.label + ' <span class="small">(' + tripRange(tp) + ')</span></span></button>'; }
+    // nudges: trips under way or coming up, and birthdays in the next 14 days
+    var nudges = '';
+    sortedTrips().filter(function (tp) { return tripState(tp).when !== 'past'; }).forEach(function (tp) {   // every trip under way or coming up, soonest first
+      var ts = tripState(tp); nudges += '<button type="button" class="bnudge" data-btrip="' + esc(tp.id) + '"><span>✈️</span><span><b>' + esc(tp.name) + '</b> · ' + ts.label + ' <span class="small">(' + tripRange(tp) + ')</span></span></button>';
+    });
     var bdLo = todayISO, bdHi = GC.iso(GC.addDays(now, 14));
     allEntries().filter(function (e) { return isBirthday(e) && e.date >= bdLo && e.date <= bdHi; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).slice(0, 3).forEach(function (e) {
       var dd = Math.round((GC.fromISO(e.date) - GC.fromISO(todayISO)) / 864e5), l = dLabel(e.date);
@@ -1786,7 +1790,8 @@
   function visible() {
     var q = $('q').value.trim().toLowerCase();
     return (econMode ? financeItems() : allEntries()).filter(function (i) {
-      if (!econMode && hiddenCats[catOf(i)]) return false;
+      if (travelMode && !econMode) { if (!TRAVEL_CATS[catOf(i)]) return false; }
+      else if (!econMode && hiddenCats[catOf(i)]) return false;
       return !q || [i.title, i.place, i.note, i.src].join(' ').toLowerCase().indexOf(q) >= 0;
     });
   }
@@ -1810,7 +1815,8 @@
     var shown = all.filter(function (i) { return !hiddenCats[catOf(i)]; }).length;
     $('chips').innerHTML = '<button class="chip" type="button" data-cat="all" aria-pressed="' + allOn() + '">All<span class="n">' + all.length + '</span></button>' +
       '<button class="chip fin" type="button" data-cat="finance" aria-pressed="' + econMode + '">' + esc(chipLabel('finance')) + '<span class="n">' + (counts.finance || 0) + '</span></button>' +
-      '<button class="chip' + (off ? ' filt' : '') + '" type="button" data-cat="filter" aria-pressed="' + (!econMode && off > 0) + '">Filter' +
+      '<button class="chip" type="button" data-cat="travel" aria-pressed="' + (travelMode && !econMode) + '">✈️ Travel<span class="n">' + ((counts.travel || 0) + (counts.trips || 0)) + '</span></button>' +
+      '<button class="chip' + (off ? ' filt' : '') + '" type="button" data-cat="filter" aria-pressed="' + (!econMode && !travelMode && off > 0) + '">Filter' +
         (off ? '<span class="n">' + shown + ' · ' + off + ' off</span>' : ' ▾') + '</button>';
   }
   function showFilter() {   // tick the categories to show; "Select all" ticks or clears them all
@@ -2511,9 +2517,7 @@
     if (navigator.share) navigator.share({ title: t.name, text: text }).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { flashToast('Trip copied'); });
   }
-  function nextTrip() {   // the trip under way, or the next one within 60 days
-    return sortedTrips().filter(function (t) { var s = tripState(t); return s.when === 'now' || (s.when === 'soon' && s.days <= 60); })[0] || null;
-  }
+
 
   // ---------- search everything: events, notes, subscriptions, trips, pinned mail ----------
   function showSearch(q) {
@@ -2819,7 +2823,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 8d10e6045988</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 1f5bfd256ba6</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {
@@ -2972,8 +2976,9 @@
     if (held) { held = false; return; }
     var cat = b.getAttribute('data-cat');
     if (cat === 'filter') { showFilter(); return; }
-    if (cat === 'all') { hiddenCats = {}; econMode = false; }          // ALL: everything on
-    else if (cat === 'finance') econMode = !econMode;                   // ECON: its own view, on/off
+    if (cat === 'all') { hiddenCats = {}; econMode = false; travelMode = false; }   // ALL: everything on
+    else if (cat === 'travel') { travelMode = !travelMode || econMode; econMode = false; }   // TRAVEL: its own view, on/off
+    else if (cat === 'finance') { econMode = !econMode; travelMode = false; }   // ECON: its own view, on/off
     else if (econMode) econMode = false;                                // leaving ECON returns to your filter
     else { if (hiddenCats[cat]) delete hiddenCats[cat]; else hiddenCats[cat] = 1; }   // switch one category off/on
     saveHidden(); refresh(); jumpToday(false);
@@ -3011,7 +3016,7 @@
     else if (act === 'cf-apply') {
       var none = true; hiddenCats = {};
       $('sheet').querySelectorAll('.cfx').forEach(function (c) { if (!c.checked) hiddenCats[c.getAttribute('data-cf')] = 1; else none = false; });
-      econMode = false; saveHidden(); closeSheet(); refresh(); jumpToday(false);
+      econMode = false; travelMode = false; saveHidden(); closeSheet(); refresh(); jumpToday(false);
     }
     else if (act === 'arrange') showArrange();
     else if (act === 'trips') showTrips();
