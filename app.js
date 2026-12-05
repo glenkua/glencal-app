@@ -801,7 +801,7 @@
     else if (id.indexOf('fin-') === 0) showFinance(id);
     else if (id.indexOf('bill-') === 0) showBill(id);
     else if (id.indexOf('sub-') === 0) openSub(id);
-    else showEdit(id);
+    else showView(id);
   });
 
   // =====================================================================
@@ -1936,16 +1936,16 @@
   }
   function fieldsHTML(i, n) {
     return '<div class="f">' +
-      '<label>What<input id="title-' + n + '" value="' + esc(i.title) + '" placeholder="e.g. Meet Sarah"></label>' +
+      '<label>What<textarea id="title-' + n + '" class="ttl" rows="2" placeholder="e.g. Meet Sarah">' + esc(i.title) + '</textarea></label>' +
       '<label>Date<input id="date-' + n + '" type="date" value="' + esc(i.date) + '"></label>' +
       '<label>Time (optional)<input id="time-' + n + '" value="' + esc(GC.fmtTime(i.time)) + '" placeholder="3pm"></label>' +
       '<label>Place (optional)<input id="place-' + n + '" value="' + esc(i.place) + '"></label>' +
-      '<label>Note (optional)<input id="note-' + n + '" value="' + esc(i.note) + '" placeholder="e.g. bring passport"></label>' +
+      '<label>Note (optional)<textarea id="note-' + n + '" class="nte" rows="3" placeholder="e.g. bring passport">' + esc(i.note) + '</textarea></label>' +
       '<label>Category<select id="cat-' + n + '">' + catOptions(catOf(i)) + '</select></label>' +
       '<label>Repeats<select id="rep-' + n + '">' + opts(REPEAT_NAMES, i.repeat || 'none') + '</select></label></div>';
   }
   function readFields(n) {
-    return { title: $('title-' + n).value.trim(), date: $('date-' + n).value, time: GC.normTime($('time-' + n).value),
+    return { title: $('title-' + n).value.replace(/\s*\n\s*/g, ' ').trim(), date: $('date-' + n).value, time: GC.normTime($('time-' + n).value),
       place: $('place-' + n).value.trim(), note: $('note-' + n).value.trim(), cat: $('cat-' + n).value, repeat: $('rep-' + n).value };
   }
 
@@ -2005,6 +2005,43 @@
   }
 
   var editing = null, delArmed = false;
+  // ---------- one event, read only (Edit to change it) ----------
+  var viewingId = null;
+  function linkify(t) { return esc(t).replace(/https?:\/\/[^\s<]+/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + (u.length > 40 ? u.slice(0, 37) + '…' : u) + '</a>'; }); }
+  function showView(id) {
+    var sid = String(id).split('@')[0], base = items.filter(function (i) { return i.id === sid; })[0];
+    if (!base) return;
+    var e = expandAll([base]).filter(function (x) { return x.id === id; })[0] || base;   // this occurrence of a repeating event
+    viewingId = id;
+    var c = GC.CAT_BY_ID[catOf(e)] || GC.CAT_BY_ID.other, d = GC.fromISO(e.date);
+    var days = Math.round((d - GC.fromISO(todayISO)) / 864e5);
+    var when = days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : days === -1 ? 'Yesterday' : days > 0 ? 'In ' + days + ' days' : Math.abs(days) + ' days ago';
+    var wd = d.toLocaleDateString('en-GB', { weekday: 'long' }), mon = d.toLocaleDateString('en-GB', { month: 'short' }).toUpperCase();
+    var line = function (icon, html, cls) { return '<div class="evl' + (cls ? ' ' + cls : '') + '"><span class="evi" aria-hidden="true">' + icon + '</span><span>' + html + '</span></div>'; };
+    var h = '<div class="ev">' +
+      '<div class="evcat">' + (e.emoji || c.emoji) + ' ' + esc(c.name) + '</div>' +
+      '<div class="evt">' + esc(e.title) + (e.age ? ' <span class="eva">(' + e.age + ')</span>' : '') + '</div>' +
+      '<div class="evwhen"><div class="evd"><b>' + d.getDate() + '</b><span>' + mon + '</span></div>' +
+        '<div class="evw"><div class="evwd">' + wd + (d.getFullYear() !== new Date().getFullYear() ? ' · ' + d.getFullYear() : '') + '</div>' +
+        '<div class="evtm">' + (e.time ? esc(GC.fmtTime(e.time)) : 'All day') + '</div>' +
+        '<div class="evrel' + (days < 0 ? ' past' : days <= 1 ? ' soon' : '') + '">' + when + '</div></div></div>' +
+      (e.place ? line('📍', '<a href="https://maps.apple.com/?q=' + encodeURIComponent(e.place) + '" target="_blank" rel="noopener noreferrer">' + esc(e.place) + '</a>') : '') +
+      (base.repeat && base.repeat !== 'none' ? line('🔁', esc(REPEAT_NAMES[base.repeat]) + (base.date !== e.date ? ' <span class="small">· since ' + esc(dLabel(base.date).day + ' ' + dLabel(base.date).mon + ' ' + base.date.slice(0, 4)) + '</span>' : '')) : '') +
+      (e.note ? '<div class="evnote">' + linkify(e.note) + '</div>' : '') +
+      (base.src && base.src !== e.title ? '<details class="evsrc"><summary>Original text</summary><div class="src">' + esc(base.src) + '</div></details>' : '') +
+      '</div>' +
+      '<div class="actions"><button class="btn primary grow" type="button" data-act="ev-edit">Edit</button>' +
+      (navigator.share ? '<button class="btn" type="button" data-act="ev-share">Share</button>' : '') +
+      '<button class="btn" type="button" data-act="close">Close</button></div>';
+    openSheet(h);
+  }
+  function shareEvent() {
+    var sid = String(viewingId).split('@')[0], base = items.filter(function (i) { return i.id === sid; })[0]; if (!base) return;
+    var e = expandAll([base]).filter(function (x) { return x.id === viewingId; })[0] || base, d = GC.fromISO(e.date);
+    var text = e.title + '\n' + d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) + (e.time ? ', ' + GC.fmtTime(e.time) : '') +
+      (e.place ? '\n' + e.place : '') + (e.note ? '\n\n' + e.note : '');
+    navigator.share({ title: e.title, text: text }).catch(function () {});
+  }
   function showEdit(id) {
     var sid = String(id).split('@')[0];
     editing = items.filter(function (i) { return i.id === sid; })[0];
@@ -2014,7 +2051,7 @@
       (editing.src ? '<div><p>Original text</p><div class="src">' + esc(editing.src) + '</div></div>' : '') +
       '<div id="eerr" class="err" hidden></div>' +
       '<div class="actions"><button class="btn danger grow" type="button" data-act="del">Delete</button>' +
-      '<button class="btn" type="button" data-act="close">Cancel</button>' +
+      '<button class="btn" type="button" data-act="' + (viewingId ? 'ev-back' : 'close') + '">Cancel</button>' +
       '<button class="btn primary" type="button" data-act="save-one">Save</button></div>');
   }
   function showHoliday(id) {
@@ -2139,7 +2176,9 @@
     var f = readFields('e');
     if (!f.title || !f.date) { $('eerr').hidden = false; $('eerr').textContent = 'Add a description and a date before saving.'; return; }
     Object.assign(editing, f); persist();
-    closeSheet(); refresh();
+    refresh();
+    if (viewingId) { var back = editing.repeat && editing.repeat !== 'none' ? viewingId : editing.id; if (!items.some(function (i) { return i.id === String(back).split('@')[0]; })) back = null; if (back && back.indexOf('@') > 0 && !expandAll([editing]).some(function (x) { return x.id === back; })) back = editing.id; if (back) { showView(back); return; } }
+    closeSheet();
   }
 
   // ---------- delete with undo ----------
@@ -2213,7 +2252,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version d168606ef8a6</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version e7d4f0318d99</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {
@@ -2388,7 +2427,7 @@
     if (id.indexOf('fin-') === 0) { showFinance(id); return; }
     if (id.indexOf('bill-') === 0) { showBill(id); return; }
     if (id.indexOf('sub-') === 0) { openSub(id); return; }
-    showEdit(id);
+    showView(id);
   });
   $('scrim').addEventListener('click', function (e) { if (e.target === $('scrim')) { if (noteEd) { noteChanged(); noteEd = null; persist(); } closeSheet(); if (tab === 'notes') renderNotes(); } });
   $('sheet').addEventListener('click', function (e) {
@@ -2400,6 +2439,9 @@
     else if (act === 'drop') { var n = +b.getAttribute('data-n'); drafts[n].dropped = true; $('row-' + n).hidden = true; }
     else if (act === 'save-all') saveAll();
     else if (act === 'save-one') saveOne();
+    else if (act === 'ev-edit') showEdit(viewingId);
+    else if (act === 'ev-back') showView(viewingId);
+    else if (act === 'ev-share') shareEvent();
     else if (act === 'del') { if (!delArmed) { delArmed = true; b.textContent = 'Tap again to delete'; } else { closeSheet(); removeItem(editing.id); } }
     else if (act === 'import') showImport();
     else if (act === 'rules') showRules();

@@ -289,6 +289,29 @@ main { overflow-x: hidden; max-width: 100vw; }
 .solve.every { margin-top: 0.3rem; align-items: center; gap: 0.35rem; }
 .solve.every .small { text-transform: none; letter-spacing: 0; font-weight: 400; }
 .solve.every input { width: 3.5em; flex: none; }
+/* one event, read only */
+.ev { display: flex; flex-direction: column; gap: 0.75rem; padding-top: 0.2rem; }
+.evcat { align-self: flex-start; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); border: 1px solid var(--amber); border-radius: 2px; padding: 0.15rem 0.45rem; }
+.evt { font-family: var(--sans); font-size: 1.45rem; font-weight: 700; line-height: 1.25; word-break: break-word; }
+.evt .eva { color: var(--muted); font-weight: 400; }
+.evwhen { display: flex; gap: 0.8rem; align-items: stretch; }
+.evd { flex: none; width: 4.2rem; border: 1px solid var(--line); border-top: 4px solid var(--amber); border-radius: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.3rem 0; background: var(--panel); }
+.evd b { font-size: 1.9rem; line-height: 1; }
+.evd span { font-size: 0.75rem; letter-spacing: 0.1em; color: var(--muted); margin-top: 0.2rem; }
+.evw { display: flex; flex-direction: column; justify-content: center; gap: 0.1rem; min-width: 0; }
+.evwd { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.evtm { font-size: 1.25rem; font-weight: 700; }
+.evrel { font-size: 0.85rem; color: var(--cyan); }
+.evrel.soon { color: var(--amber); }
+.evrel.past { color: var(--muted); }
+.evl { display: flex; gap: 0.55rem; align-items: baseline; font-family: var(--sans); font-size: 1.02rem; line-height: 1.4; word-break: break-word; }
+.evl .evi { flex: none; width: 1.3rem; text-align: center; }
+.evl a, .evnote a { color: var(--cyan); }
+.evnote { font-family: var(--sans); font-size: 1rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; background: var(--panel); border-left: 3px solid var(--amber); padding: 0.55rem 0.7rem; border-radius: 2px; }
+.evsrc summary { font-size: 0.78rem; color: var(--muted); cursor: pointer; }
+.evsrc .src { margin-top: 0.4rem; }
+.f textarea.ttl { min-height: 0; resize: none; line-height: 1.35; }
+.f textarea.nte { min-height: 4.5rem; line-height: 1.4; }
 .f textarea.sbnote { min-height: 11rem; resize: vertical; line-height: 1.5; }
 .subact { align-items: stretch; }
 .sortbtn { position: relative; flex: none; min-width: 2.8rem; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; padding: 0 0.6rem; }
