@@ -694,7 +694,7 @@
     var byTime = function (a, b) { return (a.time || '') < (b.time || '') ? -1 : 1; };
     var mineOf = function (d) { return allEntries().filter(function (e) { return e.date === d && !(e.bill && !e.isDue); }).sort(byTime); };
     var html = '<div class="bhead"><span>' + (h < 12 ? 'GOOD MORNING' : h < 18 ? 'GOOD AFTERNOON' : 'GOOD EVENING') + ' · ' + l.dow + ' ' + l.day + ' ' + l.mon + '</span>' +
-      '<span class="bhb"><button class="key" type="button" data-gsearch="1" aria-label="Search everything">🔎</button>' +
+      '<span class="bhb"><button class="key" type="button" data-bcal="1" aria-label="Month view">📅</button><button class="key" type="button" data-gsearch="1" aria-label="Search everything">🔎</button>' +
       '<button class="key" type="button" data-bmenu="1" aria-label="Menu">···' + (updateReady ? ' ●' : '') + '</button></span></div>';
     if (typeof DAILY !== 'undefined' && DAILY.length) {   // one item a day, the same all day
       var dayNo = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(2026, 0, 1)) / 864e5);
@@ -812,6 +812,7 @@
   $('brief').addEventListener('click', function (e) {
     if (e.target.closest('[data-bmenu]')) { showMenu(); return; }
     if (e.target.closest('[data-gsearch]')) { showSearch(''); return; }
+    if (e.target.closest('[data-bcal]')) { showMonth(); return; }
     var nt = e.target.closest('[data-btrip]'); if (nt) { showTrip(nt.getAttribute('data-btrip')); return; }
     if (e.target.closest('[data-bmoney]')) { Tools.select('subs'); setTab('tools'); return; }
     var bk = e.target.closest('.bkcard [data-act]');
@@ -2379,7 +2380,7 @@
       if (gaps.length) sum += '<div class="tsgap">No hotel yet for ' + gaps.length + ' night' + (gaps.length === 1 ? '' : 's') + ': ' + gaps.join(', ') + '</div>';
     }
     // day by day: times on the left, plain text, hotels only when you check in or out
-    var byDay = {}, all = allEntries().filter(function (e) { return e.date >= t.start && e.date <= t.end && !e.finance && !e.tripId && !(e.bill && !e.isDue); });
+    var byDay = {}, all = allEntries().filter(function (e) { return e.date >= t.start && e.date <= t.end && tripOwn(e); });
     all.forEach(function (e) { (byDay[e.date] = byDay[e.date] || []).push(e); });
     var row = function (tm, html, sub) { return '<div class="trev"><span class="tm">' + tm + '</span><span class="tt"><span>' + html + '</span>' + (sub ? '<span class="pl2">' + sub + '</span>' : '') + '</span></div>'; };
     var days = '', d = GC.fromISO(t.start), end = GC.fromISO(t.end), k = 1;
@@ -2512,6 +2513,7 @@
     trips = trips.filter(function (x) { return x.id !== rec.id; }).concat([rec]);
     persist(); refresh(); showTrip(rec.id); if (tab === 'brief') renderBrief();
   }
+  function tripOwn(e) { return !e.finance && !e.tripId && !e.bill && !e.subId && !e.holiday; }   // your own events, not renewals, bills or holidays
   function tripText(t) {
     var cap = function (m) { return m.charAt(0) + m.slice(1).toLowerCase(); }, dl = function (iso) { var l = dLabel(iso); return cap(l.dow) + ' ' + l.day + ' ' + cap(l.mon); };
     var st = tripState(t), L = ['✈️ ' + t.name, tripRange(t) + ' · ' + st.len + ' day' + (st.len === 1 ? '' : 's')];
@@ -2520,7 +2522,7 @@
     if ((t.flights || []).length) { L.push('', 'Flights'); t.flights.forEach(function (f) {
       L.push('• ' + (f.no || 'Flight') + ' ' + apText(f.from, f.fromT) + ' → ' + apText(f.to, f.toT) + ' · ' + dl(f.date) + (f.dep ? ' ' + GC.fmtTime(f.dep) : '') + (f.arr ? ', lands ' + GC.fmtTime(f.arr) + (flightArr(f) !== f.date ? ' (+1)' : '') : '') + (f.ref ? ' · ref ' + f.ref : ''));
     }); }
-    var all = allEntries().filter(function (e) { return e.date >= t.start && e.date <= t.end && !e.finance && !e.tripId && !(e.bill && !e.isDue); });
+    var all = allEntries().filter(function (e) { return e.date >= t.start && e.date <= t.end && tripOwn(e); });
     var d = GC.fromISO(t.start), end = GC.fromISO(t.end), k = 1;
     while (d <= end && k < 120) {
       var iso = GC.iso(d), day = all.filter(function (e) { return e.date === iso; }).sort(function (a, b) { return (a.time || '') < (b.time || '') ? -1 : 1; }), lines = [];
@@ -2591,8 +2593,66 @@
     else if (kind === 'mail') { closeSheet(); setTab('mail'); openMail(id); }
   }
   $('sheet').addEventListener('input', function (e) { if (e.target.id === 'gs-q') gsRun(); });
+
+  // ---------- month view (📅 on the Brief): a month grid with dots; tap a day to list it below ----------
+  var monthCtx = null;
+  function monthEntries() {
+    var by = {};
+    allEntries().forEach(function (e) { if (e.finance || (e.bill && !e.isDue)) return; (by[e.date] = by[e.date] || []).push(e); });
+    return by;
+  }
+  function showMonth(y, m, sel) {
+    var now = new Date();
+    if (y == null) { y = now.getFullYear(); m = now.getMonth(); sel = todayISO; }
+    var first = new Date(y, m, 1); y = first.getFullYear(); m = first.getMonth();   // m may have run past 11 or below 0
+    if (!sel || GC.fromISO(sel).getMonth() !== m || GC.fromISO(sel).getFullYear() !== y) sel = y === now.getFullYear() && m === now.getMonth() ? todayISO : GC.iso(first);
+    monthCtx = { y: y, m: m, sel: sel };
+    var by = monthEntries(), lead = first.getDay(), dim = new Date(y, m + 1, 0).getDate(), cells = '';
+    var tripDay = {}; trips.forEach(function (t) { if (!GC.fromISOok(t.start) || !GC.fromISOok(t.end)) return; for (var d = GC.fromISO(t.start), k = 0; d <= GC.fromISO(t.end) && k < 120; d = GC.addDays(d, 1), k++) tripDay[GC.iso(d)] = 1; });
+    for (var i = 0; i < lead; i++) cells += '<span class="mcd blank"></span>';
+    for (var dd = 1; dd <= dim; dd++) {
+      var iso = GC.iso(new Date(y, m, dd)), list = (by[iso] || []).filter(function (e) { return !e.tripId; });
+      var dots = list.slice(0, 3).map(function (e) { return '<i class="' + (e.subId || e.bill ? 'g' : e.holiday ? 'h' : '') + '"></i>'; }).join('');
+      cells += '<button type="button" class="mcd' + (iso === todayISO ? ' today' : '') + (iso === sel ? ' sel' : '') + (tripDay[iso] ? ' trip' : '') + (iso < todayISO ? ' past' : '') + '" data-md="' + iso + '">' +
+        '<span class="mn">' + dd + '</span><span class="mdots">' + dots + '</span></button>';
+    }
+    var dayList = (by[sel] || []).slice().sort(function (a, b) { var ta = a.tripId ? '' : a.time || '~', tb = b.tripId ? '' : b.time || '~'; return ta < tb ? -1 : ta > tb ? 1 : 0; });
+    var l = dLabel(sel), cap = function (x) { return x.charAt(0) + x.slice(1).toLowerCase(); };
+    var rows = dayList.length ? dayList.map(function (e) {
+      var c = GC.CAT_BY_ID[catOf(e)] || GC.CAT_BY_ID.other, grey = e.subId || e.bill;
+      return '<button type="button" class="mdrow' + (grey ? ' grey' : '') + '" data-mid="' + esc(e.id) + '"><span class="tm">' + (e.time ? esc(GC.fmtTime(e.time)) : 'all-day') + '</span>' +
+        '<span class="emo">' + (e.emoji || c.emoji) + '</span><span class="tt"><span>' + esc(e.title) + (e.age ? ' (' + e.age + ')' : '') + '</span>' +
+        (e.place ? '<span class="pl2">' + esc(e.place.split(',')[0]) + '</span>' : e.note && (e.tripId || grey) ? '<span class="pl2">' + esc(e.note) + '</span>' : '') + '</span></button>';
+    }).join('') : '<div class="mnone">No events</div>';
+    var title = new Date(y, m, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    openSheet('<div class="mview"><div class="mhead"><button type="button" class="key" data-mnav="-1" aria-label="Previous month">‹</button><b>' + title + '</b>' +
+        '<button type="button" class="key" data-mnav="1" aria-label="Next month">›</button><button type="button" class="key" data-mnav="0">Today</button></div>' +
+      '<div class="mwk"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>' +
+      '<div class="mgrid">' + cells + '</div>' +
+      '<div class="mday"><div class="mdh">' + cap(l.dow) + ' ' + l.day + ' ' + cap(l.mon) + (sel === todayISO ? ' · Today' : '') + '</div>' + rows + '</div></div>' +
+      '<div class="actions"><button class="btn grow" type="button" data-act="month-cal">Open Calendar</button><button class="btn" type="button" data-act="close">Close</button></div>');
+  }
+  function monthOpen(id) {   // an entry tapped in the month view; its card gets a way back
+    if (id.indexOf('hol-') === 0) return showHoliday(id);
+    if (id.indexOf('bill-') === 0) return showBill(id);
+    if (id.indexOf('sub-') === 0) { closeSheet(); return openSub(id); }
+    if (id.indexOf('trip') === 0) { var tb = allEntries().filter(function (x) { return x.id === id; })[0]; return tb ? showTrip(tb.tripId) : null; }
+    showView(id, true);
+  }
+  var msw0 = null;
+  $('sheet').addEventListener('touchstart', function (e) { msw0 = e.target.closest('.mgrid') && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  $('sheet').addEventListener('touchend', function (e) {   // swipe the grid to change month
+    if (!msw0 || !monthCtx) return;
+    var t = e.changedTouches[0], dx = t.clientX - msw0.x, dy = t.clientY - msw0.y; msw0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) showMonth(monthCtx.y, monthCtx.m + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  $('sheet').addEventListener('click', function (e) {
+    var d = e.target.closest('[data-md]'); if (d && monthCtx) { showMonth(monthCtx.y, monthCtx.m, d.getAttribute('data-md')); return; }
+    var n = e.target.closest('[data-mnav]'); if (n && monthCtx) { var k = +n.getAttribute('data-mnav'); if (k) showMonth(monthCtx.y, monthCtx.m + k); else showMonth(); return; }
+    var r = e.target.closest('[data-mid]'); if (r) { monthOpen(r.getAttribute('data-mid')); }
+  });
   function isBirthday(e) { return /birthday|bday|b'day/i.test(e.title || ''); }
-  function showView(id) {
+  function showView(id, fromMonth) {
     var sid = String(id).split('@')[0], base = items.filter(function (i) { return i.id === sid; })[0];
     if (!base) return;
     var e = expandAll([base]).filter(function (x) { return x.id === id; })[0] || base;   // this occurrence of a repeating event
@@ -2625,6 +2685,7 @@
       '</div>' +
       '<div class="actions"><button class="btn primary grow" type="button" data-act="ev-edit">Edit</button>' +
       (navigator.share ? '<button class="btn" type="button" data-act="ev-share">Share</button>' : '') +
+      (fromMonth && monthCtx ? '<button class="btn" type="button" data-act="month-back">‹ Month</button>' : '') +
       '<button class="btn" type="button" data-act="close">Close</button></div>';
     openSheet(h);
   }
@@ -2845,7 +2906,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 6b8165b49963</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 9f601287f5f1</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {
@@ -3035,6 +3096,8 @@
     else if (act === 'drop') { var n = +b.getAttribute('data-n'); drafts[n].dropped = true; $('row-' + n).hidden = true; }
     else if (act === 'save-all') saveAll();
     else if (act === 'save-one') saveOne();
+    else if (act === 'month-back') showMonth(monthCtx.y, monthCtx.m, monthCtx.sel);
+    else if (act === 'month-cal') { var gotoDay = monthCtx && monthCtx.sel; closeSheet(); setTab('cal'); if (gotoDay) { var el = document.getElementById('d-' + gotoDay); if (el) el.scrollIntoView({ block: 'start' }); } }
     else if (act === 'cf-apply') {
       var none = true; hiddenCats = {};
       $('sheet').querySelectorAll('.cfx').forEach(function (c) { if (!c.checked) hiddenCats[c.getAttribute('data-cf')] = 1; else none = false; });

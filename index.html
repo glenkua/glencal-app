@@ -588,6 +588,34 @@ textarea, .f input, .f select, .pw { display: block; font-size: 16px; width: 100
 .f input::-webkit-date-and-time-value { text-align: left; }
 textarea:focus, .f input:focus, .f select:focus, .pw:focus { outline: none; border-color: var(--amber); }
 /* tick boxes: a small square, not a full-width text box */
+/* month view */
+.mview { display: flex; flex-direction: column; gap: 0.35rem; }
+.mhead { display: flex; align-items: center; gap: 0.4rem; }
+.mhead b { flex: 1; font-family: var(--sans); font-size: 1.25rem; text-align: center; }
+.mhead .key { min-width: 2.4rem; }
+.mwk, .mgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.mwk span { text-align: center; font-size: 0.72rem; color: var(--muted); padding: 0.2rem 0; }
+.mgrid { border-top: 1px solid var(--line); touch-action: pan-y; }
+.mcd { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.35rem 0 0.3rem; background: none; border: 0; border-bottom: 1px solid var(--line); color: inherit; font: inherit; min-height: 3.1rem; }
+.mcd .mn { font-family: var(--sans); font-size: 1.05rem; width: 2rem; height: 2rem; line-height: 2rem; border-radius: 50%; text-align: center; }
+.mcd.past .mn { color: var(--muted); }
+.mcd.today .mn { color: var(--amber); font-weight: 700; }
+.mcd.sel .mn { background: var(--fg); color: var(--bg); font-weight: 700; }
+.mcd.sel.today .mn { background: var(--amber); color: #000; }
+.mcd.trip { box-shadow: inset 0 -3px 0 var(--cyan); }
+.mdots { display: flex; gap: 3px; height: 6px; }
+.mdots i { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+.mdots i.g { background: var(--muted); }
+.mdots i.h { background: var(--red); }
+.mday { margin-top: 0.4rem; }
+.mdh { font-family: var(--sans); font-weight: 700; font-size: 1rem; padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
+.mdrow { display: grid; grid-template-columns: 4.4em 1.6em minmax(0, 1fr); gap: 0.35rem; align-items: baseline; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); color: inherit; padding: 0.5rem 0; font: inherit; }
+.mdrow .tm { font-size: 0.82rem; color: var(--cyan); }
+.mdrow .tt { display: flex; flex-direction: column; min-width: 0; font-family: var(--sans); }
+.mdrow .pl2 { font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mdrow.grey .tt, .mdrow.grey .tm { color: var(--muted); }
+.mdrow.grey .emo { opacity: 0.6; }
+.mnone { color: var(--muted); font-size: 0.9rem; padding: 0.6rem 0; }
 /* Calendar filter list */
 .cfl { gap: 0; }
 .f label.chk.cfrow { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; padding: 0.55rem 0.1rem; border-bottom: 1px solid var(--line); font-size: 0.98rem; }
