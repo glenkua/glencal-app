@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 09:29",
+ "updated": "2026-12-06 15:29",
  "items": [
   {
    "date": "2026-11-25",
@@ -116,6 +116,176 @@
    "id": "live-2026-12-04-USD-unemploymentrate",
    "actual": "4.0%",
    "actualSrc": "bls"
+  },
+  {
+   "date": "2026-12-07",
+   "time": "21:30",
+   "ccy": "EUR",
+   "title": "ECB President-Designate Hernandez de Cos Speaks",
+   "kind": "data",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-07-EUR-ecbpresidentdesignatehernandezdecosspeaks"
+  },
+  {
+   "date": "2026-12-08",
+   "time": "11:30",
+   "ccy": "AUD",
+   "title": "Cash Rate",
+   "kind": "cb",
+   "forecast": "4.85%",
+   "previous": "4.85%",
+   "id": "live-2026-12-08-AUD-cashrate"
+  },
+  {
+   "date": "2026-12-08",
+   "time": "11:30",
+   "ccy": "AUD",
+   "title": "RBA Rate Statement",
+   "kind": "data",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-08-AUD-rbaratestatement"
+  },
+  {
+   "date": "2026-12-08",
+   "time": "12:30",
+   "ccy": "AUD",
+   "title": "RBA Press Conference",
+   "kind": "cb",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-08-AUD-rbapressconference"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "09:00",
+   "ccy": "NZD",
+   "title": "Official Cash Rate",
+   "kind": "cb",
+   "forecast": "3.00%",
+   "previous": "2.75%",
+   "id": "live-2026-12-09-NZD-officialcashrate"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "09:00",
+   "ccy": "NZD",
+   "title": "RBNZ Monetary Policy Statement",
+   "kind": "cb",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-09-NZD-rbnzmonetarypolicystatement"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "09:00",
+   "ccy": "NZD",
+   "title": "RBNZ Rate Statement",
+   "kind": "data",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-09-NZD-rbnzratestatement"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "10:00",
+   "ccy": "NZD",
+   "title": "RBNZ Press Conference",
+   "kind": "cb",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-09-NZD-rbnzpressconference"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "03:00",
+   "ccy": "USD",
+   "title": "Federal Funds Rate",
+   "kind": "cb",
+   "forecast": "4.25%",
+   "previous": "4.00%",
+   "id": "live-2026-12-10-USD-federalfundsrate"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "03:00",
+   "ccy": "USD",
+   "title": "FOMC Economic Projections",
+   "kind": "data",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-10-USD-fomceconomicprojections"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "03:00",
+   "ccy": "USD",
+   "title": "FOMC Statement",
+   "kind": "data",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-10-USD-fomcstatement"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "03:30",
+   "ccy": "USD",
+   "title": "FOMC Press Conference",
+   "kind": "cb",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-10-USD-fomcpressconference"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "21:30",
+   "ccy": "USD",
+   "title": "Core CPI m/m",
+   "kind": "data",
+   "forecast": "0.2%",
+   "previous": "0.3%",
+   "id": "live-2026-12-10-USD-corecpimm"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "21:30",
+   "ccy": "USD",
+   "title": "Core CPI y/y",
+   "kind": "data",
+   "forecast": "2.9%",
+   "previous": "2.6%",
+   "id": "live-2026-12-10-USD-corecpiyy"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "21:30",
+   "ccy": "USD",
+   "title": "CPI m/m",
+   "kind": "data",
+   "forecast": "-0.1%",
+   "previous": "0.4%",
+   "id": "live-2026-12-10-USD-cpimm"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "21:30",
+   "ccy": "USD",
+   "title": "CPI y/y",
+   "kind": "data",
+   "forecast": "3.7%",
+   "previous": "3.7%",
+   "id": "live-2026-12-10-USD-cpiyy"
+  },
+  {
+   "date": "2026-12-11",
+   "time": "15:00",
+   "ccy": "GBP",
+   "title": "GDP m/m",
+   "kind": "data",
+   "forecast": "0.1%",
+   "previous": "0.2%",
+   "id": "live-2026-12-11-GBP-gdpmm"
   }
  ]
 }
