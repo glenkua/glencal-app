@@ -2049,7 +2049,7 @@
     trips.forEach(function (t) { if (t.dest) add(t.dest, t.geo); (t.stays || []).forEach(function (h) { add(h.name + (h.addr ? ', ' + h.addr : ''), h.geo, h.addr); }); });
     return out;
   }
-  var plTimer = null, plSeq = 0, plCtl = null;
+  var plTimer = null, plSeq = 0, plCtl = null, photonDownUntil = 0;   // Photon not answering: skip it for 5 minutes
   // mode: 'local' (as you type: only places used before), 'auto' (after a pause: map search too), 'tap' (🔎 or return)
   function placeSearch(n, mode) {
     var inp = $('place-' + n), box = $('plres-' + n); if (!inp || !box) return;
@@ -2067,19 +2067,49 @@
         return '<button type="button" class="plhit" data-plpick="' + n + ':' + i + '"><b>' + (x.recent ? '<i class="plr">🕘</i>' : '') + esc(x.name) + '</b><span>' + esc(x.addr || (x.recent ? 'used before' : '')) + '</span></button>';
       }).join('') +
         (state === 'busy' ? '<p class="small">Searching maps…</p>' : state === 'none' ? '<p class="small">No map matches for “' + esc(q) + '”.</p>' + maps
-          : state === 'err' ? '<p class="small">Couldn\u2019t reach the map search (offline?). You can still type the place.</p>' : state === 'done' ? maps : '');
+          : state === 'err' ? '<p class="small">Couldn\u2019t reach the map search (offline?). You can still type the place.</p>' + maps
+          : state === 'slow' ? '<p class="small">Map suggestions aren\u2019t loading right now. Tap 🔎 to search.</p>' : state === 'done' ? maps : '');
     };
     if (mode === 'local' || (mode === 'auto' && q.length < 3)) { draw([], ''); return; }
+    // as you type: Photon only (built for it). 🔎 / return: Photon, then OpenStreetMap's Nominatim if Photon is down or finds nothing.
+    if (mode === 'auto' && Date.now() < photonDownUntil) { draw([], 'slow'); return; }
     draw([], 'busy');
-    var seq = ++plSeq; if (plCtl && plCtl.abort) plCtl.abort(); plCtl = window.AbortController ? new AbortController() : null;
-    fetch('https://photon.komoot.io/api/?q=' + encodeURIComponent(q) + '&limit=7&lang=en&lat=1.3521&lon=103.8198', { referrerPolicy: 'no-referrer', credentials: 'omit', signal: plCtl ? plCtl.signal : undefined })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) {
-        if (seq !== plSeq) return;   // a newer search has started
-        var remote = (d.features || []).map(function (f) { var l = placeLabel(f), c = f.geometry && f.geometry.coordinates; return { name: l.name, addr: l.addr, lat: c ? +c[1] : null, lng: c ? +c[0] : null }; });
-        draw(remote, remote.length ? 'done' : 'none');
-      })
-      .catch(function (e) { if (seq === plSeq && !(e && e.name === 'AbortError')) draw([], 'err'); });
+    var seq = ++plSeq; if (plCtl && plCtl.abort) plCtl.abort();
+    var ctl = plCtl = window.AbortController ? new AbortController() : null;
+    var get = function (url, ms, ref) {   // fetch with a time limit, so the list never sits on "Searching…"
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms);
+      return fetch(url, { referrerPolicy: ref || 'no-referrer', credentials: 'omit', signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error(r.status); return r.json(); }, function (e) { clearTimeout(timer); throw e; });
+    };
+    var photon = Date.now() < photonDownUntil ? Promise.reject(new Error('down'))
+      : get('https://photon.komoot.io/api/?q=' + encodeURIComponent(q) + '&limit=7&lang=en&lat=1.3521&lon=103.8198', 5000).then(function (d) {
+          return (d.features || []).map(function (f) { var l = placeLabel(f), c = f.geometry && f.geometry.coordinates; return { name: l.name, addr: l.addr, lat: c ? +c[1] : null, lng: c ? +c[0] : null }; });
+        }, function (e) { if (seq === plSeq) photonDownUntil = Date.now() + 5 * 60000; throw e; });
+    photon.then(function (remote) {
+      if (seq !== plSeq) return;
+      if (remote.length || mode !== 'tap') { draw(remote, remote.length ? 'done' : 'none'); return; }
+      return nominatim();
+    }, function () {
+      if (seq !== plSeq) return;
+      if (mode === 'tap') return nominatim();
+      draw([], 'slow');
+    });
+    function nominatim() {
+      if (ctl && ctl.signal && ctl.signal.aborted) { ctl = plCtl = window.AbortController ? new AbortController() : null; }
+      draw([], 'busy');
+      return get('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=7&accept-language=en&q=' + encodeURIComponent(q), 8000, 'origin')
+        .then(function (d) {
+          if (seq !== plSeq) return;
+          var remote = (d || []).map(function (r) {
+            var ad = r.address || {}, street = [ad.house_number, ad.road].filter(Boolean).join(' ');
+            var area = ad.country_code === 'sg' ? ['Singapore', ad.postcode].filter(Boolean).join(' ') : [ad.city || ad.town || ad.village || ad.suburb || ad.state, ad.country].filter(Boolean).join(', ');
+            var name = r.name || String(r.display_name || '').split(',')[0];
+            return { name: name, addr: [street && street !== name ? street : '', area].filter(Boolean).join(', '), lat: +r.lat, lng: +r.lon };
+          });
+          draw(remote, remote.length ? 'done' : 'none');
+        })
+        .catch(function () { if (seq === plSeq) draw([], 'err'); });
+    }
   }
   function placePick(n, i) {
     var x = (plHits[n] || [])[i]; if (!x) return;
@@ -2925,7 +2955,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 1e17c15a84ef</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version b0b22eff8ea5</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {
