@@ -2014,9 +2014,8 @@
     return '<div class="f">' +
       '<label>What<textarea id="title-' + n + '" class="ttl" rows="2" placeholder="e.g. Meet Sarah">' + esc(i.title) + '</textarea></label>' +
       '<label>Date<input id="date-' + n + '" type="date" value="' + esc(i.date) + '"></label>' +
-      '<label>Time (optional)<span class="tmrow"><input id="time-' + n + '" value="' + esc(GC.fmtTime(i.time)) + '" placeholder="3pm, or tap 🕐">' +
-        '<span class="btn tbtn" aria-label="Pick start time">🕐<input type="time" class="tpick" id="tps-' + n + '" data-tp="' + n + ':s" value="' + esc(timeParts(i.time)[0]) + '"></span>' +
-        '<span class="btn tbtn" aria-label="Pick end time">→🕐<input type="time" class="tpick" id="tpe-' + n + '" data-tp="' + n + ':e" value="' + esc(timeParts(i.time)[1]) + '"></span></span></label>' +
+      '<div class="two"><label>Starts<input id="time-' + n + '" type="time" value="' + esc(timeParts(i.time)[0]) + '"></label>' +
+        '<label>Ends (optional)<input id="tend-' + n + '" type="time" value="' + esc(timeParts(i.time)[1]) + '"></label></div>' +
       '<label>Place (optional)<span class="plrow"><input id="place-' + n + '" value="' + esc(i.place) + '" placeholder="e.g. Jumbo Seafood Riverside"' +
         (i.geo ? ' data-lat="' + i.geo.lat + '" data-lng="' + i.geo.lng + '" data-picked="' + esc(i.place) + '"' : '') + ' enterkeyhint="search">' +
         '<button type="button" class="btn plbtn" data-plsearch="' + n + '" aria-label="Search maps">🔎</button></span></label>' +
@@ -2221,16 +2220,12 @@
     var v = GC.normTime(t || ''), m = /^(\d{2}:\d{2})(?:–(\d{2}:\d{2}))?$/.exec(v);
     return m ? [m[1], m[2] || ''] : ['', ''];
   }
-  $('sheet').addEventListener('change', function (e) {
-    var tp = e.target.getAttribute && e.target.getAttribute('data-tp'); if (!tp || !e.target.value) return;
-    var k = tp.split(':'), n = k[0], box = $('time-' + n), pr = timeParts(box.value), st = pr[0], en = pr[1];
-    if (k[1] === 's') { st = e.target.value; if (en && en <= st) en = ''; }
-    else if (!st) st = e.target.value; else en = e.target.value > st ? e.target.value : '';
-    box.value = GC.fmtTime(st + (en ? '–' + en : ''));
-    $('tps-' + n).value = st; $('tpe-' + n).value = en;
+  $('sheet').addEventListener('change', function (e) {   // an end time before the start is cleared
+    var id = e.target.id || '', m = id.match(/^(time|tend)-(.+)$/); if (!m) return;
+    var st = $('time-' + m[2]), en = $('tend-' + m[2]); if (st && en && st.value && en.value && en.value <= st.value) en.value = '';
   });
   function readFields(n) {
-    return { title: $('title-' + n).value.replace(/\s*\n\s*/g, ' ').trim(), date: $('date-' + n).value, time: GC.normTime($('time-' + n).value),
+    return { title: $('title-' + n).value.replace(/\s*\n\s*/g, ' ').trim(), date: $('date-' + n).value, time: (function () { var a = $('time-' + n).value, b = $('tend-' + n).value; return a ? a + (b && b > a ? '–' + b : '') : ''; })(),
       place: $('place-' + n).value.trim(), geo: geoOf($('place-' + n)), note: $('note-' + n).value.trim(), cat: $('cat-' + n).value, repeat: $('rep-' + n).value,
       every: $('rep-' + n).value === 'custom' ? { n: Math.max(1, Math.min(999, parseInt($('rn-' + n).value, 10) || 1)), u: $('ru-' + n).value } : undefined,
       until: $('rep-' + n).value !== 'none' && GC.fromISOok($('until-' + n).value) && $('until-' + n).value >= $('date-' + n).value ? $('until-' + n).value : undefined };
@@ -2630,7 +2625,7 @@
       '<div class="mwk"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>' +
       '<div class="mgrid">' + cells + '</div>' +
       '<div class="mday"><div class="mdh">' + cap(l.dow) + ' ' + l.day + ' ' + cap(l.mon) + (sel === todayISO ? ' · Today' : '') + '</div>' + rows + '</div></div>' +
-      '<div class="actions"><button class="btn grow" type="button" data-act="month-cal">Open Calendar</button><button class="btn" type="button" data-act="close">Close</button></div>');
+      '<div class="actions"><button class="btn primary grow" type="button" data-act="month-add">+ Add on this day</button><button class="btn" type="button" data-act="month-cal">Calendar</button><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function monthOpen(id) {   // an entry tapped in the month view; its card gets a way back
     if (id.indexOf('hol-') === 0) return showHoliday(id);
@@ -2695,6 +2690,30 @@
     var text = e.title + '\n' + d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) + (e.time ? ', ' + GC.fmtTime(e.time) : '') +
       (e.place ? '\n' + e.place : '') + (e.note ? '\n\n' + e.note : '');
     navigator.share({ title: e.title, text: text }).catch(function () {});
+  }
+  function showNew(date) {
+    var blank = { title: '', date: date || todayISO, time: '', place: '', note: '', cat: '', repeat: 'none' };
+    openSheet('<h2>New event</h2>' + fieldsHTML(blank, 'n') + '<div id="nerr" class="err" hidden></div>' +
+      '<div class="actions"><button class="btn link grow" type="button" data-act="to-paste">Paste text instead</button>' +
+      '<button class="btn" type="button" data-act="close">Cancel</button><button class="btn primary" type="button" data-act="save-new">Save</button></div>');
+    $('cat-n').value = 'other';
+    setTimeout(function () { if ($('title-n')) $('title-n').focus(); }, 60);
+  }
+  // the category follows what you type, until you pick one yourself
+  $('sheet').addEventListener('input', function (e) {
+    if (e.target.id !== 'title-n' && e.target.id !== 'place-n' && e.target.id !== 'note-n') return;
+    var c = $('cat-n'); if (!c || c.dataset.touched) return;
+    c.value = GC.inferCat([$('title-n').value, $('place-n').value, $('note-n').value].join(' '));
+  });
+  $('sheet').addEventListener('change', function (e) { if (e.target.id === 'cat-n') e.target.dataset.touched = '1'; });
+  function saveNew() {
+    var f = readFields('n');
+    if (!f.title || !f.date) { $('nerr').hidden = false; $('nerr').textContent = !f.title ? 'Add what it is.' : 'Pick a date.'; return; }
+    var it = { id: uid(), title: f.title, date: f.date, time: f.time, place: f.place, note: f.note, cat: f.cat, repeat: f.repeat, src: '', added: new Date().toISOString() };
+    if (f.geo) it.geo = f.geo; if (f.every) it.every = f.every; if (f.until) it.until = f.until;
+    items.push(it); persist(); closeSheet(); econMode = false; travelMode = false; refresh();
+    var l = dLabel(f.date); flashToast('Added · ' + l.dow + ' ' + l.day + ' ' + l.mon);
+    if (tab === 'brief') renderBrief();
   }
   function showEdit(id) {
     var sid = String(id).split('@')[0];
@@ -2906,7 +2925,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 9f601287f5f1</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 1e17c15a84ef</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {
@@ -3067,7 +3086,7 @@
     saveHidden(); refresh(); jumpToday(false);
   });
   $('tripsbtn').addEventListener('click', showTrips);
-  $('add').addEventListener('click', function () { if (tab === 'notes') openNote(null); else showPaste(''); });
+  $('add').addEventListener('click', function () { if (tab === 'notes') openNote(null); else showNew(); });
   $('more').addEventListener('click', showMenu);
   $('list').addEventListener('click', function (e) {
     if (e.target.closest('[data-open="rules"]')) { showRules(); return; }
@@ -3096,6 +3115,9 @@
     else if (act === 'drop') { var n = +b.getAttribute('data-n'); drafts[n].dropped = true; $('row-' + n).hidden = true; }
     else if (act === 'save-all') saveAll();
     else if (act === 'save-one') saveOne();
+    else if (act === 'save-new') saveNew();
+    else if (act === 'to-paste') showPaste('');
+    else if (act === 'month-add') showNew(monthCtx && monthCtx.sel);
     else if (act === 'month-back') showMonth(monthCtx.y, monthCtx.m, monthCtx.sel);
     else if (act === 'month-cal') { var gotoDay = monthCtx && monthCtx.sel; closeSheet(); setTab('cal'); if (gotoDay) { var el = document.getElementById('d-' + gotoDay); if (el) el.scrollIntoView({ block: 'start' }); } }
     else if (act === 'cf-apply') {
