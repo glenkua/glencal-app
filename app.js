@@ -682,7 +682,7 @@
         : '<span class="tt">' + esc(e.title) + (e.age ? ' (' + e.age + ')' : '') + (e.isDue ? '<span class="due">' + (e.paid ? 'PAID' : 'DUE') + '</span>' : '') + '</span>';
       return '<button type="button" class="brow' + (e.finance && e.kind === 'cb' ? ' cb' : '') + (e.subId ? ' bsub' : '') + (dayLab != null && idx === 0 ? ' dfirst' : '') + '" data-bid="' + esc(e.id) + '">' +
         (dayLab != null ? '<span class="dl">' + (idx === 0 ? dayLab : '') + '</span>' : '') +
-        '<span class="tm">' + (e.time ? esc(GC.fmtTime(e.time)) : '') + '</span><span class="emo" aria-hidden="true">' + (e.emoji || c.emoji) + '</span>' +
+        '<span class="tm">' + (e.time ? tmHTML(e.time) : '') + '</span><span class="emo" aria-hidden="true">' + (e.emoji || c.emoji) + '</span>' +
         '<span class="t">' + title + (e.place ? (e.finance ? '<span class="pl"> @ ' + esc(e.place) + '</span>' : '<span class="pl2">@ ' + esc(e.place) + '</span>') : '') +
         (e.noteHTML ? '<span class="note">' + e.noteHTML + '</span>' : e.note && !e.bill ? '<span class="note">' + esc(e.note) + '</span>' : '') + '</span>' +
         '<span class="cd">' + (econ && days === 1 ? 'TMR' : '') + '</span></button>';
@@ -1889,7 +1889,7 @@
               (i.holiday || i.finance || i.bill || i.subId || i.tripId ? '' : '<div class="swipe-del"><button type="button" data-del="' + esc(i.id) + '">DELETE</button></div>') +
               '<button class="item" type="button" data-id="' + esc(i.id) + '">' +
               '<span class="dc">' + (k === 0 ? l.day + ' <span class="w">' + l.dow + '</span>' : '') + '</span>' +
-              '<span class="tm">' + (i.time ? esc(GC.fmtTime(i.time)) : '') + '</span>' +
+              '<span class="tm">' + (i.time ? tmHTML(i.time) : '') + '</span>' +
               '<span class="emo" aria-hidden="true">' + (i.emoji || c.emoji) + '</span>' +
               '<span class="t">' + (i.finance ? (i.kind === 'cb' ? '<span class="star">★</span> ' : '') + '<b>' + esc(i.ccy) + '</b> ' + esc(i.raw) + (i.check ? '<span class="pl"> (check)</span>' : '') : '<span class="tt">' + esc(i.title) + (i.age ? ' (' + i.age + ')' : '') + (i.recurring ? '<span class="pl"> ↻</span>' : '') + (i.est ? '<span class="pl"> (est.)</span>' : '') + (i.isDue ? '<span class="due">' + (i.paid ? 'PAID' : 'DUE') + '</span>' : '') + '</span>' + (i.place ? '<span class="pl2">@ ' + esc(i.place) + '</span>' : '')) +
               (i.noteHTML ? '<span class="note">' + i.noteHTML + '</span>' : i.note ? '<span class="note">' + esc(i.note) + '</span>' : '') + '</span>' +
@@ -2246,13 +2246,39 @@
     }
   });
   // ---- time wheels: the phone's own picker, written into the time box as "10:30pm" or "10:30pm–11:15pm" ----
+  function tmHTML(t) {   // "12:00–14:00" -> 12pm, with "–2pm" on a small second line (the time column is narrow)
+    var p = timeParts(t);
+    if (!p[0]) return esc(GC.fmtTime(t));
+    return esc(GC.fmtTime(p[0])) + (p[1] ? '<span class="tme">–' + esc(GC.fmtTime(p[1])) + '</span>' : '');
+  }
+  function addMin(hm, d) { var m = Math.min(23 * 60 + 59, Math.max(0, +hm.slice(0, 2) * 60 + +hm.slice(3, 5) + d)); return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
+  function minsOf(hm) { return +hm.slice(0, 2) * 60 + +hm.slice(3, 5); }
   function timeParts(t) {   // "22:30–23:15" -> ["22:30", "23:15"]
     var v = GC.normTime(t || ''), m = /^(\d{2}:\d{2})(?:–(\d{2}:\d{2}))?$/.exec(v);
     return m ? [m[1], m[2] || ''] : ['', ''];
   }
-  $('sheet').addEventListener('change', function (e) {   // an end time before the start is cleared
+  function endPrep(n) {   // before the end wheel opens: an hour after the start, and nothing earlier allowed
+    var st = $('time-' + n), en = $('tend-' + n); if (!st || !en || !st.value) return;
+    en.min = addMin(st.value, 1);
+    if (!en.value) en.value = addMin(st.value, 60);
+  }
+  $('sheet').addEventListener('pointerdown', function (e) { var m = (e.target.id || '').match(/^tend-(.+)$/); if (m) endPrep(m[1]); });
+  $('sheet').addEventListener('focusin', function (e) {
+    var id = e.target.id || '', m = id.match(/^tend-(.+)$/); if (m) endPrep(m[1]);
+    var k = id.match(/^time-(.+)$/); if (k) e.target.dataset.prev = e.target.value;   // remember the start, to keep the length when it moves
+  });
+  $('sheet').addEventListener('change', function (e) {
     var id = e.target.id || '', m = id.match(/^(time|tend)-(.+)$/); if (!m) return;
-    var st = $('time-' + m[2]), en = $('tend-' + m[2]); if (st && en && st.value && en.value && en.value <= st.value) en.value = '';
+    var st = $('time-' + m[2]), en = $('tend-' + m[2]); if (!st || !en) return;
+    if (m[1] === 'time') {
+      var prev = st.dataset.prev;
+      if (st.value && en.value) {
+        var len = prev && en.value > prev ? minsOf(en.value) - minsOf(prev) : 60;
+        if (prev !== st.value || en.value <= st.value) en.value = addMin(st.value, len);
+      }
+      st.dataset.prev = st.value; en.min = st.value ? addMin(st.value, 1) : '';
+      if (!st.value) en.value = '';
+    } else if (st.value && en.value && en.value <= st.value) en.value = addMin(st.value, 60);   // an end before the start becomes an hour after it
   });
   function readFields(n) {
     return { title: $('title-' + n).value.replace(/\s*\n\s*/g, ' ').trim(), date: $('date-' + n).value, time: (function () { var a = $('time-' + n).value, b = $('tend-' + n).value; return a ? a + (b && b > a ? '–' + b : '') : ''; })(),
@@ -2421,7 +2447,7 @@
         if (h.in === iso) lines.push(['15:00', row('', 'Check in · ' + hotelLinks(h))]);
       });
       (byDay[iso] || []).forEach(function (e) {
-        lines.push([e.time || '', '<button type="button" class="trev" data-bid="' + esc(e.id) + '"><span class="tm">' + (e.time ? esc(GC.fmtTime(e.time)) : '') + '</span>' +
+        lines.push([e.time || '', '<button type="button" class="trev" data-bid="' + esc(e.id) + '"><span class="tm">' + (e.time ? tmHTML(e.time) : '') + '</span>' +
           '<span class="tt"><span>' + esc(e.title) + '</span>' + (e.place ? '<span class="pl2">' + esc(e.place.split(',')[0]) + '</span>' : '') + '</span></button>']);
       });
       lines.sort(function (x, y) { return x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0; });
@@ -2645,7 +2671,7 @@
     var l = dLabel(sel), cap = function (x) { return x.charAt(0) + x.slice(1).toLowerCase(); };
     var rows = dayList.length ? dayList.map(function (e) {
       var c = GC.CAT_BY_ID[catOf(e)] || GC.CAT_BY_ID.other, grey = e.subId || e.bill;
-      return '<button type="button" class="mdrow' + (grey ? ' grey' : '') + '" data-mid="' + esc(e.id) + '"><span class="tm">' + (e.time ? esc(GC.fmtTime(e.time)) : 'all-day') + '</span>' +
+      return '<button type="button" class="mdrow' + (grey ? ' grey' : '') + '" data-mid="' + esc(e.id) + '"><span class="tm">' + (e.time ? tmHTML(e.time) : 'all-day') + '</span>' +
         '<span class="emo">' + (e.emoji || c.emoji) + '</span><span class="tt"><span>' + esc(e.title) + (e.age ? ' (' + e.age + ')' : '') + '</span>' +
         (e.place ? '<span class="pl2">' + esc(e.place.split(',')[0]) + '</span>' : e.note && (e.tripId || grey) ? '<span class="pl2">' + esc(e.note) + '</span>' : '') + '</span></button>';
     }).join('') : '<div class="mnone">No events</div>';
@@ -2955,7 +2981,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version b0b22eff8ea5</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 1d7456896aa2</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {
