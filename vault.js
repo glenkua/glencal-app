@@ -42,6 +42,14 @@ var Vault = (function () {
     });
   }
 
+  function idbDel(k) {
+    return idb().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction(STORE, 'readwrite'); tx.objectStore(STORE).delete(k);
+        tx.oncomplete = function () { res(); }; tx.onerror = function () { rej(tx.error); };
+      });
+    });
+  }
   async function hkdf(secret, info) {
     var base = await crypto.subtle.importKey('raw', secret, 'HKDF', false, ['deriveKey']);
     return crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: enc.encode(info) },
@@ -217,6 +225,10 @@ var Vault = (function () {
       }
       return out;
     },
+    // attachments (PDFs, photos): each file encrypted on its own, kept apart from the entries so saves stay small
+    putFile: async function (id, bytes) { if (!dek) throw new Error('LOCKED'); await idbPut('file:' + id, await seal(dek, bytes)); },
+    getFile: async function (id) { if (!dek) throw new Error('LOCKED'); var box = await idbGet('file:' + id); return box ? open(dek, box) : null; },
+    delFile: async function (id) { await idbDel('file:' + id); },
     lock: function () { dek = null; }
   };
 })();

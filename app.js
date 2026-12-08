@@ -37,10 +37,10 @@
   var NOTE_CATS = ['Impt', 'Work', 'Finance', 'Housing', 'Fitness', 'Car', 'Travel', 'Personal'], noteCats = NOTE_CATS.slice(), noteFilter = 'all';
   var rules = [], paid = {}, calcTape = [], subs = [], trips = [], notes = [], mailPins = [], mailSeen = [], seenSet = {};
   var loaded = false, lastCounts = null, restoreList = [];
-  function counts(d) { return { items: (d.items || []).length, notes: (d.notes || []).filter(function (n) { return n && (n.title || n.body); }).length, pins: (d.mailPins || []).length }; }
+  function counts(d) { return { items: (d.items || []).length, notes: (d.notes || []).filter(function (n) { return n && (n.title || n.body || (n.files || []).length); }).length, pins: (d.mailPins || []).length }; }
   function persist() {
     if (!loaded) return;   // nothing is saved until your data has finished loading
-    var snap = { v: 2, items: items.slice(), rules: rules.slice(), paid: Object.assign({}, paid), calc: calcTape.slice(0, 30), subs: subs, trips: trips, notes: notes.filter(function (n) { return n.title || n.body; }), mailPins: mailPins, mailSeen: mailSeen.slice(-1500), watch: WL, noteCats: noteCats, bkPass: bkPass, lastBackup: lastBackup };
+    var snap = { v: 2, items: items.slice(), rules: rules.slice(), paid: Object.assign({}, paid), calc: calcTape.slice(0, 30), subs: subs, trips: trips, notes: notes.filter(function (n) { return n.title || n.body || (n.files || []).length; }), mailPins: mailPins, mailSeen: mailSeen.slice(-1500), watch: WL, noteCats: noteCats, bkPass: bkPass, lastBackup: lastBackup };
     var c = counts(snap), p = lastCounts;
     // Safety net: a save that would empty a section that had 3 or more entries in one go is held back.
     if (p && ['items', 'notes', 'pins'].some(function (k) { return p[k] >= 3 && c[k] === 0; }) && !persist.allowWipe) {
@@ -187,6 +187,7 @@
   }
 
   function lockNow() {
+    closeViewer();
     Vault.lock();
     unlocked = false; loaded = false;
     items = [];
@@ -849,7 +850,7 @@
         '<div class="swipe-del"><button type="button" data-ndel="' + esc(n.id) + '">DELETE</button></div>' +
         '<button type="button" class="nnote" data-note="' + esc(n.id) + '"><span class="nt1">' + esc(noteTitle(n)) + '</span><span class="nd">' + (n.cat && noteFilter === 'all' ? '<span class="ncat">' + esc(n.cat.toUpperCase()) + '</span>' : '') +
         (function () { var t = (n.body.match(/^\s*[☐☑] /gm) || []).length, d = (n.body.match(/^\s*☑ /gm) || []).length; return t ? '<span class="nck' + (d === t ? ' all' : '') + '">' + d + '/' + t + ' ✓</span> ' : ''; })() +
-        esc(noteWhen(n.updated)) + '</span>' +
+        ((n.files || []).length ? '<span class="nclip">📎 ' + n.files.length + '</span> ' : '') + esc(noteWhen(n.updated)) + '</span>' +
         '<span class="np">' + esc((body || '').trim().slice(0, 240)) + '</span></button></div>';
     };
     var pinned = list.filter(function (n) { return n.pinned; }), rest = list.filter(function (n) { return !n.pinned; });
@@ -1020,6 +1021,7 @@
     noteDelArmed = false;
     openSheet('<div class="ned f"><input id="n-title" placeholder="Title (optional)" value="' + esc(noteEd.title) + '">' +
       '<select id="n-cat" aria-label="Category">' + noteCatOptions(noteEd.cat) + '</select>' +
+      '<div class="nfiles" id="n-files">' + filesHTML(noteEd) + '</div>' +
       '<div class="ntool" id="ntool">' +
         [['bullet', '•', 'Bullet list'], ['num', '1.', 'Numbered list'], ['check', '☐', 'Checklist'], ['tick', '☑', 'Tick or untick this line'],
          ['time', '🕐', 'Insert date and time'], ['line', '—', 'Divider'], ['share', 'Share', 'Share this note']].map(function (t) {
@@ -1027,17 +1029,75 @@
         }).join('') + '</div>' +
       '<textarea id="n-body" placeholder="Write anything: call notes, levels to watch, ideas…">' + esc(noteEd.body) + '</textarea></div>' +
       '<div id="n-msg" class="small" hidden></div>' +
-      '<div class="actions"><button class="btn" type="button" data-act="n-pin">' + (noteEd.pinned ? 'Unpin' : '📌 Pin') + '</button>' +
+      '<div class="actions"><label class="btn natt">📎 Attach<input type="file" id="n-file" accept="application/pdf,image/*" multiple hidden></label>' +
+      '<button class="btn" type="button" data-act="n-pin">' + (noteEd.pinned ? 'Unpin' : '📌 Pin') + '</button>' +
 
       '<button class="btn" type="button" data-act="n-events">Make events</button>' +
       '<button class="btn danger" type="button" data-act="n-del">Delete</button>' +
       '<button class="btn primary" type="button" data-act="n-done">Done</button></div>');
     if (!id) setTimeout(function () { if ($('n-body')) $('n-body').focus(); }, 60);
   }
+  // ---------- attachments on notes (PDFs, photos): stored encrypted on this iPhone ----------
+  var fileDelArmed = '';
+  function fmtSize(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+  function filesHTML(n) {
+    return (n.files || []).map(function (f) {
+      return '<div class="nfile"><button type="button" class="nfv" data-fview="' + esc(f.id) + '"><span class="nfi">' + (/^image\//.test(f.type) ? '🖼' : '📄') + '</span>' +
+        '<span class="nfn"><b>' + esc(f.name) + '</b><span>' + fmtSize(f.size) + '</span></span></button>' +
+        '<button type="button" class="px" data-fdel="' + esc(f.id) + '" aria-label="Remove ' + esc(f.name) + '">' + (fileDelArmed === f.id ? 'Remove?' : '✕') + '</button></div>';
+    }).join('');
+  }
+  function redrawFiles() { if ($('n-files') && noteEd) $('n-files').innerHTML = filesHTML(noteEd); }
+  async function attachFiles(list) {
+    if (!noteEd || !list || !list.length) return;
+    var MAX = 40 * 1048576, added = 0, skipped = [];
+    noteMsg('Saving ' + list.length + ' file' + (list.length === 1 ? '' : 's') + '…');
+    for (var i = 0; i < list.length; i++) {
+      var f = list[i];
+      if (f.size > MAX) { skipped.push(f.name); continue; }
+      var id = 'f' + uid(), bytes = new Uint8Array(await f.arrayBuffer());
+      await Vault.putFile(id, bytes);
+      noteEd.files = (noteEd.files || []).concat([{ id: id, name: f.name || 'file', size: f.size, type: f.type || 'application/octet-stream', at: new Date().toISOString() }]);
+      added++;
+    }
+    if (!noteEd.title && added && noteEd.files.length === added) { noteEd.title = noteEd.files[0].name.replace(/\.[a-z0-9]+$/i, ''); if ($('n-title')) $('n-title').value = noteEd.title; }
+    noteChanged(); clearTimeout(noteTimer); persist(); redrawFiles();
+    noteMsg((added ? added + ' file' + (added === 1 ? '' : 's') + ' attached. Stored encrypted on this iPhone and included in backups.' : '') + (skipped.length ? ' Too big (over 40 MB): ' + esc(skipped.join(', ')) : ''));
+  }
+  var viewUrl = null;
+  async function viewFile(id) {
+    var meta = null; notes.concat(noteEd ? [noteEd] : []).some(function (n) { return (n.files || []).some(function (f) { if (f.id === id) { meta = f; return true; } }); });
+    if (!meta) return;
+    var bytes = await Vault.getFile(id);
+    if (!bytes) { flashToast('That file is missing on this iPhone'); return; }
+    var blob = new Blob([bytes], { type: meta.type }); if (viewUrl) URL.revokeObjectURL(viewUrl); viewUrl = URL.createObjectURL(blob);
+    var v = $('fviewer'); v.hidden = false; v.dataset.fid = id;
+    v.innerHTML = '<div class="fvh"><b>' + esc(meta.name) + '</b><button class="btn" type="button" data-fv="share">Share / Save</button>' +
+      '<a class="btn" href="' + viewUrl + '" target="_blank" rel="noopener">Open</a><button class="btn primary" type="button" data-fv="close">Close</button></div>' +
+      (/^image\//.test(meta.type) ? '<div class="fvb"><img src="' + viewUrl + '" alt=""></div>' : '<iframe class="fvb" src="' + viewUrl + '" title="' + esc(meta.name) + '"></iframe>');
+    viewFile.meta = meta; viewFile.blob = blob;
+  }
+  function closeViewer() { var v = $('fviewer'); v.hidden = true; v.innerHTML = ''; if (viewUrl) { URL.revokeObjectURL(viewUrl); viewUrl = null; } }
+  $('fviewer').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-fv]'); if (!b) return;
+    if (b.getAttribute('data-fv') === 'close') return closeViewer();
+    var m = viewFile.meta, file = null; try { file = new File([viewFile.blob], m.name, { type: m.type }); } catch (x) {}
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file] }).catch(function () {});
+    else flashToast('Use Open, then the share button');
+  });
+  $('sheet').addEventListener('change', function (e) { if (e.target.id === 'n-file') { attachFiles([].slice.call(e.target.files || [])).catch(function (x) { noteMsg('Could not save the file: ' + esc(x.message || x)); }); e.target.value = ''; } });
+  $('sheet').addEventListener('click', function (e) {
+    var v = e.target.closest('[data-fview]'); if (v) { viewFile(v.getAttribute('data-fview')); return; }
+    var d = e.target.closest('[data-fdel]'); if (!d || !noteEd) return;
+    var id = d.getAttribute('data-fdel');
+    if (fileDelArmed !== id) { fileDelArmed = id; redrawFiles(); return; }
+    fileDelArmed = ''; noteEd.files = (noteEd.files || []).filter(function (f) { return f.id !== id; });
+    noteChanged(); clearTimeout(noteTimer); persist(); redrawFiles(); Vault.delFile(id).catch(function () {});
+  });
   function noteChanged() {
     if (!noteEd) return;
     noteEd.title = $('n-title').value; noteEd.body = $('n-body').value; noteEd.updated = new Date().toISOString();
-    if ((noteEd.title || noteEd.body) && notes.indexOf(noteEd) < 0) notes.push(noteEd);
+    if ((noteEd.title || noteEd.body || (noteEd.files || []).length) && notes.indexOf(noteEd) < 0) notes.push(noteEd);
     clearTimeout(noteTimer); noteTimer = setTimeout(persist, 600);
   }
   function noteMsg(html) { var m = $('n-msg'); if (m) { m.innerHTML = html; m.hidden = !html; } }
@@ -2619,7 +2679,7 @@
       var l = dLabel(x.occ.date), sub = [l.dow + ' ' + l.day + ' ' + l.mon + ' ' + x.occ.date.slice(0, 4), x.it.place, x.it.note].filter(Boolean).join(' · ');
       return '<button type="button" class="gsr" data-bid="' + esc(x.occ.id) + '"><b>' + gsMark(x.it.title, q) + '</b><span>' + gsMark(sub, q) + '</span></button>';
     })]);
-    var nt = notes.filter(function (n) { return hit([n.title, n.body, n.cat]); });
+    var nt = notes.filter(function (n) { return hit([n.title, n.body, n.cat].concat((n.files || []).map(function (f) { return f.name; }))); });
     if (nt.length) groups.push(['Notes', nt.slice(0, 10).map(function (n) {
       return '<button type="button" class="gsr" data-gs="note" data-gid="' + esc(n.id) + '"><b>' + gsMark(n.title || (n.body || '').split('\n')[0] || 'Note', q) + '</b><span>' + gsMark((n.cat ? n.cat + ' · ' : '') + (n.body || '').replace(/\s+/g, ' '), q) + '</span></button>';
     })]);
@@ -2981,7 +3041,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 1d7456896aa2</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version d65afc50c75f</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {
@@ -3008,6 +3068,7 @@
       if (dx && Array.isArray(dx.mailPins)) { var pid = {}; mailPins.forEach(function (m) { pid[m.id] = 1; }); dx.mailPins.forEach(function (m) { if (m && m.id && !pid[m.id]) mailPins.push(m); }); }
       if (dx && Array.isArray(dx.noteCats)) dx.noteCats.forEach(function (c) { if (noteCats.indexOf(c) < 0) noteCats.push(c); });
       if (dx && dx.watch && dx.watch.list) { WL = dx.watch; normWL(); }
+      if (dx && dx.files && typeof dx.files === 'object') Object.keys(dx.files).forEach(function (fid) { try { Vault.putFile(fid, unb64(dx.files[fid])).catch(function () {}); } catch (e) {} });
       if (dx && Array.isArray(dx.trips)) { var tid = {}; trips.forEach(function (t) { tid[t.id] = 1; }); dx.trips.forEach(function (t) { if (t && t.id && t.name && !tid[t.id]) trips.push(t); }); }
       if (dx && Array.isArray(dx.subs)) { var sid = {}; subs.forEach(function (s) { sid[s.id] = 1; }); dx.subs.forEach(function (s) { if (s && s.id && s.name && !sid[s.id]) subs.push(s); }); Tools.setSubs(subs); }
     } catch (e) {}
@@ -3032,7 +3093,13 @@
   function unb64(t) { return Uint8Array.from(atob(t), function (c) { return c.charCodeAt(0); }); }
   function backupJSON() { return JSON.stringify({ v: 3, made: new Date().toISOString(), items: items, rules: rules, paid: paid, notes: notes, calc: calcTape, subs: subs, trips: trips, mailPins: mailPins, watch: WL, noteCats: noteCats }); }
   async function makeBackup(pass) {
-    var plain = backupJSON();
+    var plain = backupJSON(), ids = [];
+    notes.forEach(function (n) { (n.files || []).forEach(function (f) { ids.push(f.id); }); });
+    if (ids.length) {   // attachments ride along (base64), so a restore brings them back
+      var o = JSON.parse(plain); o.files = {};
+      for (var i = 0; i < ids.length; i++) { var bytes = await Vault.getFile(ids[i]).catch(function () { return null; }); if (bytes) o.files[ids[i]] = b64(bytes); }
+      plain = JSON.stringify(o);
+    }
     if (!pass) return plain;
     var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
     var ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, await bkKey(pass, salt), new TextEncoder().encode(plain)));

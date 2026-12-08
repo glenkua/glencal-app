@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; frame-src 'self' blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -590,6 +590,24 @@ textarea:focus, .f input:focus, .f select:focus, .pw:focus { outline: none; bord
 /* tick boxes: a small square, not a full-width text box */
 /* time column: the end of a range sits small under the start */
 .tm .tme { display: block; font-size: 0.78em; opacity: 0.75; line-height: 1.15; }
+/* note attachments */
+.nfiles { display: flex; flex-direction: column; gap: 0.3rem; }
+.nfile { display: flex; align-items: stretch; gap: 0.3rem; }
+.nfv { flex: 1; min-width: 0; display: flex; gap: 0.55rem; align-items: center; text-align: left; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: 2px; color: inherit; font: inherit; padding: 0.45rem 0.6rem; }
+.nfv .nfi { font-size: 1.3rem; }
+.nfv .nfn { display: flex; flex-direction: column; min-width: 0; }
+.nfv .nfn b { font-family: var(--sans); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nfv .nfn span { font-size: 0.75rem; color: var(--muted); }
+.nfile .px { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 2px; padding: 0 0.6rem; font: inherit; font-size: 0.85rem; }
+.natt { position: relative; cursor: pointer; }
+.nclip { color: var(--amber); }
+.fviewer { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); }
+.fvh { display: flex; gap: 0.4rem; align-items: center; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--amber); background: var(--panel); }
+.fvh b { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--sans); }
+.fvh .btn { padding: 0.45rem 0.6rem; font-size: 0.8rem; text-decoration: none; }
+.fvb { flex: 1; width: 100%; border: 0; background: #fff; overflow: auto; -webkit-overflow-scrolling: touch; }
+div.fvb { display: flex; align-items: flex-start; justify-content: center; background: #000; }
+div.fvb img { max-width: 100%; height: auto; }
 /* month view */
 .mview { display: flex; flex-direction: column; gap: 0.35rem; }
 .mhead { display: flex; align-items: center; gap: 0.4rem; }
@@ -712,6 +730,7 @@ textarea { min-height: 9rem; resize: vertical; }
   <div id="scrim" class="scrim" hidden><div id="sheet" class="sheet" role="dialog" aria-modal="true"></div></div>
 </div>
 <div id="lock" class="lock"><div id="lockbox" class="lockbox"><h1>GLENCAL</h1></div></div>
+<div id="fviewer" class="fviewer" hidden></div>
 <script src="parser.js"></script>
 <script src="holidays.js"></script>
 <script src="finance.js"></script>
