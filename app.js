@@ -2074,8 +2074,10 @@
     return '<div class="f">' +
       '<label>What<textarea id="title-' + n + '" class="ttl" rows="2" placeholder="e.g. Meet Sarah">' + esc(i.title) + '</textarea></label>' +
       '<label>Date<input id="date-' + n + '" type="date" value="' + esc(i.date) + '"></label>' +
-      '<div class="two"><label>Starts<input id="time-' + n + '" type="time" value="' + esc(timeParts(i.time)[0]) + '"></label>' +
-        '<label>Ends (optional)<input id="tend-' + n + '" type="time" value="' + esc(timeParts(i.time)[1]) + '"></label></div>' +
+      '<div class="two"><label>Starts<span class="tmrow"><input id="time-' + n + '" type="time" value="' + esc(timeParts(i.time)[0]) + '">' +
+          '<button type="button" class="tclr" data-tclr="time-' + n + '" aria-label="Clear start time"' + (timeParts(i.time)[0] ? '' : ' hidden') + '>✕</button></span></label>' +
+        '<label>Ends (optional)<span class="tmrow"><input id="tend-' + n + '" type="time" value="' + esc(timeParts(i.time)[1]) + '">' +
+          '<button type="button" class="tclr" data-tclr="tend-' + n + '" aria-label="Clear end time"' + (timeParts(i.time)[1] ? '' : ' hidden') + '>✕</button></span></label></div>' +
       '<label>Place (optional)<span class="plrow"><input id="place-' + n + '" value="' + esc(i.place) + '" placeholder="e.g. Jumbo Seafood Riverside"' +
         (i.geo ? ' data-lat="' + i.geo.lat + '" data-lng="' + i.geo.lng + '" data-picked="' + esc(i.place) + '"' : '') + ' enterkeyhint="search">' +
         '<button type="button" class="btn plbtn" data-plsearch="' + n + '" aria-label="Search maps">🔎</button></span></label>' +
@@ -2320,8 +2322,17 @@
   function endPrep(n) {   // before the end wheel opens: an hour after the start, and nothing earlier allowed
     var st = $('time-' + n), en = $('tend-' + n); if (!st || !en || !st.value) return;
     en.min = addMin(st.value, 1);
-    if (!en.value) en.value = addMin(st.value, 60);
+    if (!en.value) { en.value = addMin(st.value, 1); tclrSync(n); }
   }
+  function tclrSync(n) {   // show ✕ only when the box has a time
+    ['time-', 'tend-'].forEach(function (k) { var inp = $(k + n), b = $('sheet').querySelector('[data-tclr="' + k + n + '"]'); if (inp && b) b.hidden = !inp.value; });
+  }
+  $('sheet').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tclr]'); if (!b) return;
+    var id = b.getAttribute('data-tclr'), n = id.replace(/^(time|tend)-/, '');
+    $(id).value = ''; if (id.indexOf('time-') === 0 && $('tend-' + n)) $('tend-' + n).value = '';   // no start: all day, so no end either
+    tclrSync(n);
+  });
   $('sheet').addEventListener('pointerdown', function (e) { var m = (e.target.id || '').match(/^tend-(.+)$/); if (m) endPrep(m[1]); });
   $('sheet').addEventListener('focusin', function (e) {
     var id = e.target.id || '', m = id.match(/^tend-(.+)$/); if (m) endPrep(m[1]);
@@ -2333,12 +2344,13 @@
     if (m[1] === 'time') {
       var prev = st.dataset.prev;
       if (st.value && en.value) {
-        var len = prev && en.value > prev ? minsOf(en.value) - minsOf(prev) : 60;
+        var len = prev && en.value > prev ? minsOf(en.value) - minsOf(prev) : 1;
         if (prev !== st.value || en.value <= st.value) en.value = addMin(st.value, len);
       }
       st.dataset.prev = st.value; en.min = st.value ? addMin(st.value, 1) : '';
       if (!st.value) en.value = '';
-    } else if (st.value && en.value && en.value <= st.value) en.value = addMin(st.value, 60);   // an end before the start becomes an hour after it
+    } else if (st.value && en.value && en.value <= st.value) en.value = addMin(st.value, 1);   // an end at or before the start becomes a minute after it
+    tclrSync(m[2]);
   });
   function readFields(n) {
     return { title: $('title-' + n).value.replace(/\s*\n\s*/g, ' ').trim(), date: $('date-' + n).value, time: (function () { var a = $('time-' + n).value, b = $('tend-' + n).value; return a ? a + (b && b > a ? '–' + b : '') : ''; })(),
@@ -3041,7 +3053,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version d65afc50c75f</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version de8b609558a0</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {
