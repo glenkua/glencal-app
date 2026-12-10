@@ -441,6 +441,30 @@ div.trev { cursor: default; }
 .ck2.eq { background: var(--amber); color: var(--on-amber); border-color: var(--amber); }
 .ck2.del { color: var(--red); font-size: 1.55rem; border-color: rgba(255,95,86,0.55); }
 .ck2:active { transform: translateY(1px); box-shadow: none; }
+/* every tool: larger labels, results and notes (the app's base size is small) */
+#tools .f label { font-size: 0.95rem; gap: 0.25rem; }
+#tools .f input, #tools .f select { font-size: 18px; min-height: 3rem; }
+#tools .f label.chk { font-size: 1.1rem; }
+#tools .solve .btn, #tools .btn { font-size: 1rem; padding: 0.7rem 1rem; }
+#tools .mt { font-size: 1.18rem; }
+#tools .mt td { padding: 0.5rem 0.25rem; }
+#tools .mt:not(.sch):not(.fxt) tr:first-child td:last-child b { font-size: 1.45rem; color: var(--amber); }
+#tools .mt.sch { font-size: 0.95rem; }
+#tools .fxt td:first-child { font-weight: 700; }
+#tools .fxt td.small { font-size: 0.85rem; }
+#tools .small, #tools p.small { font-size: 1rem; line-height: 1.5; }
+#tools .err { font-size: 1.05rem; }
+#tools details > summary { font-size: 1.1rem; }
+/* Subs list */
+#tools .subrow .sn { font-size: 1.2rem; }
+#tools .subrow .sa { font-size: 1.1rem; }
+#tools .subrow .sd, #tools .subrow .sm, #tools .subrow .sp { font-size: 0.92rem; }
+#tools .subst b { font-size: 1.6rem; }
+#tools .subst .k, #tools .subst .k2 { font-size: 0.85rem; }
+#tools .subpie .lg { font-size: 0.9rem; }
+#tools .subgrp { font-size: 0.9rem; }
+#tools .subview .svh { font-size: 1.45rem; }
+#tools .subview .mt { font-size: 1.12rem; }
 /* calculator: larger type and keys (the app's base size is small) */
 .calc .chist { max-height: 9.5rem; min-height: 3.5rem; }
 .calc .chist .tl { font-size: 1.22rem; padding: 0.3rem 0; }
