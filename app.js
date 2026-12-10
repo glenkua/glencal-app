@@ -2013,6 +2013,15 @@
     (tab === 'news' ? loadNews() : tab === 'fan' ? loadFantasy() : tab === 'watch' ? (HIST = {}, loadMarkets()) : tab === 'mail' ? loadMail() : Promise.all([loadNews(), loadMarkets(), loadFinance(), (BMAIL.at = 0, loadBriefMail())])).then(function () { pull.busy = false; setPull(0, true); }, function () { pull.busy = false; setPull(0, true); });
   });
   document.addEventListener('gesturestart', function (e) { e.preventDefault(); });   // no pinch zoom
+  // iOS can leave the page zoomed in after typing in a box; re-applying the viewport settings brings it back to 100%
+  function resetZoom() {
+    var m = document.querySelector('meta[name="viewport"]'); if (!m) return;
+    var c = m.getAttribute('content'); m.setAttribute('content', c.replace(/,?\s*maximum-scale=[\d.]+/, '') + ', maximum-scale=1.0');
+    setTimeout(function () { m.setAttribute('content', c); }, 60);
+  }
+  document.addEventListener('focusout', function (e) { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) setTimeout(resetZoom, 120); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) resetZoom(); });
+  window.addEventListener('pageshow', resetZoom);
 
   function refresh() { renderChips(); syncHead(); render(); clearTimeout(digestTimer); digestTimer = setTimeout(writeDigest, 1500); }
   function writeDigest() {
@@ -3053,7 +3062,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version a62de4c0e607</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version 492a044e8efb</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {
