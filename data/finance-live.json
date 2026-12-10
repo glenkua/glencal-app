@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 16:19",
+ "updated": "2026-12-10 22:06",
  "items": [
   {
    "date": "2026-11-25",
@@ -245,7 +245,9 @@
    "kind": "data",
    "forecast": "0.2%",
    "previous": "0.3%",
-   "id": "live-2026-12-10-USD-corecpimm"
+   "id": "live-2026-12-10-USD-corecpimm",
+   "actual": "0.24%",
+   "actualSrc": "bls"
   },
   {
    "date": "2026-12-10",
@@ -255,7 +257,9 @@
    "kind": "data",
    "forecast": "2.9%",
    "previous": "2.6%",
-   "id": "live-2026-12-10-USD-corecpiyy"
+   "id": "live-2026-12-10-USD-corecpiyy",
+   "actual": "2.9%",
+   "actualSrc": "bls"
   },
   {
    "date": "2026-12-10",
@@ -265,7 +269,9 @@
    "kind": "data",
    "forecast": "-0.1%",
    "previous": "0.4%",
-   "id": "live-2026-12-10-USD-cpimm"
+   "id": "live-2026-12-10-USD-cpimm",
+   "actual": "-0.08%",
+   "actualSrc": "bls"
   },
   {
    "date": "2026-12-10",
@@ -275,7 +281,9 @@
    "kind": "data",
    "forecast": "3.7%",
    "previous": "3.7%",
-   "id": "live-2026-12-10-USD-cpiyy"
+   "id": "live-2026-12-10-USD-cpiyy",
+   "actual": "3.7%",
+   "actualSrc": "bls"
   },
   {
    "date": "2026-12-11",
