@@ -1,0 +1,50 @@
+{
+"v": 3,
+"asof": "2026-12-11",
+"label": "NY close Fri 11 Dec",
+"made": "2026-12-12 07:43",
+"tone": "Risk-on: stocks firmer, yields lower, dollar softer, oil slumped; Aussie led G10 losses; SGD weaker.",
+"items": [
+{
+"k": "cb",
+"label": "Central banks",
+"e": "🏛",
+"t": "Sahm: Fed Can't Wait for Inflation to Fix Itself",
+"src": "BBG",
+"url": "https://www.bloomberg.com/news/videos/2026-12-11/sahm-fed-can-t-wait-for-inflation-to-fix-itself-video"
+},
+{
+"k": "rates",
+"label": "Rates",
+"e": "📉",
+"t": "Bonds rally worldwide as AI funding scare sends investors running for safety",
+"src": "INV",
+"url": "https://www.investing.com/news/forex-news/global-bonds-surge-as-ai-financing-rout-sends-investors-fleeing-tech-5081097"
+},
+{
+"k": "fx",
+"label": "FX",
+"e": "💱",
+"t": "Dollar pauses below 21-month high yet eyes 7th weekly win",
+"src": "INV",
+"url": "https://www.investing.com/news/forex-news/asian-currencies-slide-as-dollar-eyes-seventh-weekly-gain-yen-near-fourmonth-low-5080985"
+},
+{
+"k": "eq",
+"label": "Equities",
+"e": "📈",
+"t": "US stocks recover after sell-off",
+"src": "FT",
+"url": "https://www.ft.com/content/57c5e95a-0384-40ea-962c-c82fb2480faf?syn-25a6b1a6=1"
+},
+{
+"k": "cmd",
+"label": "Commodities",
+"e": "🛢",
+"t": "Oil tumbles to four-month low over Iran peace hopes",
+"src": "FT",
+"url": "https://www.ft.com/content/ae1d8740-dca7-4230-ab81-7c242f0e7018?syn-25a6b1a6=1"
+}
+],
+"note": "Headlines from the NY session (6pm–7am SGT). Tone from the day's moves."
+}
