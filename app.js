@@ -1068,7 +1068,7 @@
   async function viewFile(id) {
     var meta = null; notes.concat(noteEd ? [noteEd] : []).some(function (n) { return (n.files || []).some(function (f) { if (f.id === id) { meta = f; return true; } }); });
     if (!meta) return;
-    var bytes = await Vault.getFile(id);
+    var bytes = null; try { bytes = await Vault.getFile(id); } catch (e) { flashToast('This file can\u2019t be opened. Attach it again.'); return; }
     if (!bytes) { flashToast('That file is missing on this iPhone'); return; }
     var blob = new Blob([bytes], { type: meta.type }); if (viewUrl) URL.revokeObjectURL(viewUrl); viewUrl = URL.createObjectURL(blob);
     var v = $('fviewer'); v.hidden = false; v.dataset.fid = id;
@@ -3062,7 +3062,7 @@
         ? '<button class="btn" type="button" data-act="lock-on">Turn on Face ID lock</button>'
         : '<button class="btn" type="button" data-act="lock">Lock now</button><button class="btn" type="button" data-act="lock-off">Turn off Face ID lock</button>') +
       (updateReady ? '<button class="btn primary" type="button" data-act="update">Install update</button>' : '') +
-      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version db99d0284465</p>' +
+      '</div><p class="small">Entries are encrypted on this iPhone. ' + (Vault.method() === 'device' ? 'Opens without Face ID.' : 'Unlocked with ' + (Vault.method() === 'passkey' ? 'Face ID' : 'a passphrase') + '. Locks after 30 seconds in the background.') + '<br>Version c9c3048763a6</p>' +
       '<div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>');
   }
   function showImport(msg) {
@@ -3072,7 +3072,17 @@
       '<textarea id="imp" placeholder="[ { &quot;date&quot;: ... } ]"></textarea>' + (msg ? '<div class="err">' + esc(msg) + '</div>' : '') +
       '<div class="actions"><button class="btn grow" type="button" data-act="close">Cancel</button><button class="btn" type="button" data-act="paste-import">Paste from clipboard</button><button class="btn primary" type="button" data-act="do-import">Import</button></div>');
   }
-  function doImport(text) {
+  async function doImport(text) {
+    if (text == null) text = $('imp').value;
+    var src = null; try { src = JSON.parse(text); } catch (e) {}
+    var has = function (k) { return src && Array.isArray(src[k]) && src[k].length; };
+    if (!(Array.isArray(src) && src.length) && !['items', 'rules', 'notes', 'subs', 'trips', 'mailPins'].some(has)) return showImport('That isn\'t a GlenCal backup. Paste the whole text, starting with [ or {.');
+    var fids = src.files && typeof src.files === 'object' ? Object.keys(src.files) : [], fileOK = 0, fileBad = [];
+    if (fids.length) {
+      openSheet('<h2>Restore backup</h2><p>Restoring ' + fids.length + ' file' + (fids.length === 1 ? '' : 's') + '…</p>');
+      var fname = {}; (src.notes || []).forEach(function (n) { ((n && n.files) || []).forEach(function (f) { fname[f.id] = f.name; }); });
+      for (var fi = 0; fi < fids.length; fi++) { try { await Vault.putFile(fids[fi], unb64(src.files[fids[fi]])); fileOK++; } catch (e) { fileBad.push(fname[fids[fi]] || 'a file'); } }
+    }
     var list;
     var newRules = [];
     try { var d = JSON.parse(text != null ? text : $('imp').value); list = Array.isArray(d) ? d : (d && (d.items || [])); newRules = (d && d.rules) || []; if (d && d.paid) Object.assign(paid, d.paid); } catch (e) {}
@@ -3089,11 +3099,9 @@
       if (dx && Array.isArray(dx.mailPins)) { var pid = {}; mailPins.forEach(function (m) { pid[m.id] = 1; }); dx.mailPins.forEach(function (m) { if (m && m.id && !pid[m.id]) mailPins.push(m); }); }
       if (dx && Array.isArray(dx.noteCats)) dx.noteCats.forEach(function (c) { if (noteCats.indexOf(c) < 0) noteCats.push(c); });
       if (dx && dx.watch && dx.watch.list) { WL = dx.watch; normWL(); }
-      if (dx && dx.files && typeof dx.files === 'object') Object.keys(dx.files).forEach(function (fid) { try { Vault.putFile(fid, unb64(dx.files[fid])).catch(function () {}); } catch (e) {} });
       if (dx && Array.isArray(dx.trips)) { var tid = {}; trips.forEach(function (t) { tid[t.id] = 1; }); dx.trips.forEach(function (t) { if (t && t.id && t.name && !tid[t.id]) trips.push(t); }); }
       if (dx && Array.isArray(dx.subs)) { var sid = {}; subs.forEach(function (s) { sid[s.id] = 1; }); dx.subs.forEach(function (s) { if (s && s.id && s.name && !sid[s.id]) subs.push(s); }); Tools.setSubs(subs); }
     } catch (e) {}
-    if (!Array.isArray(list) || (!list.length && !newRules.length)) return showImport('That isn\'t a GlenCal backup. Paste the whole text, starting with [ or {.');
     var clean = list.filter(function (x) { return x && x.title && GC.fromISOok(x.date); }).map(function (x) {
       return { id: x.id || uid(), date: x.date, title: String(x.title), time: x.time || '', place: x.place || '', note: x.note || '', cat: x.cat || '', repeat: REPEAT_NAMES[x.repeat] ? x.repeat : 'none', src: x.src || '', added: x.added || '',
         geo: x.geo && isFinite(x.geo.lat) && isFinite(x.geo.lng) ? { lat: +x.geo.lat, lng: +x.geo.lng } : undefined,
@@ -3101,8 +3109,11 @@
     });
     var byId = {}; clean.forEach(function (x) { byId[x.id] = x; });
     items = items.filter(function (i) { return !byId[i.id]; }).concat(clean);
-    persist(); refresh();
-    openSheet('<h2>Imported</h2><p>' + clean.length + ' entries' + (newRules.length ? ' and ' + newRules.length + ' recurring items' : '') + ' imported.</p><div class="actions"><button class="btn primary" type="button" data-act="close">Done</button></div>');
+    persist(); refresh(); if (tab === 'brief') renderBrief(); else if (tab === 'notes') renderNotes();
+    var got = [[clean.length, 'event'], [newRules.length, 'recurring item'], [(src.notes || []).length, 'note'], [(src.subs || []).length, 'subscription'], [(src.trips || []).length, 'trip'], [fileOK, 'file']]
+      .filter(function (g) { return g[0]; }).map(function (g) { return g[0] + ' ' + g[1] + (g[0] === 1 ? '' : 's'); });
+    openSheet('<h2>Imported</h2><p>' + got.join(', ') + ' imported.</p>' +
+      (fileBad.length ? '<div class="err">Could not restore: ' + esc(fileBad.join(', ')) + '. Your iPhone may be low on storage. Free some space and restore the same backup again.</div>' : '') + '<div class="actions"><button class="btn primary" type="button" data-act="close">Done</button></div>');
   }
   // Backup: AES-GCM with a key from your password (PBKDF2, 600,000 rounds). Without the password the file can't be read.
   function bkKey(pass, salt) {
@@ -3114,11 +3125,12 @@
   function unb64(t) { return Uint8Array.from(atob(t), function (c) { return c.charCodeAt(0); }); }
   function backupJSON() { return JSON.stringify({ v: 3, made: new Date().toISOString(), items: items, rules: rules, paid: paid, notes: notes, calc: calcTape, subs: subs, trips: trips, mailPins: mailPins, watch: WL, noteCats: noteCats }); }
   async function makeBackup(pass) {
-    var plain = backupJSON(), ids = [];
-    notes.forEach(function (n) { (n.files || []).forEach(function (f) { ids.push(f.id); }); });
+    var plain = backupJSON(), ids = [], names = {};
+    makeBackup.missing = [];   // attachments that couldn't be read, so they are reported rather than silently left out
+    notes.forEach(function (n) { (n.files || []).forEach(function (f) { ids.push(f.id); names[f.id] = f.name; }); });
     if (ids.length) {   // attachments ride along (base64), so a restore brings them back
       var o = JSON.parse(plain); o.files = {};
-      for (var i = 0; i < ids.length; i++) { var bytes = await Vault.getFile(ids[i]).catch(function () { return null; }); if (bytes) o.files[ids[i]] = b64(bytes); }
+      for (var i = 0; i < ids.length; i++) { var bytes = await Vault.getFile(ids[i]).catch(function () { return null; }); if (bytes) o.files[ids[i]] = b64(bytes); else makeBackup.missing.push(names[ids[i]]); }
       plain = JSON.stringify(o);
     }
     if (!pass) return plain;
@@ -3148,16 +3160,29 @@
   }
   function markBackedUp() { lastBackup = Date.now(); persist(); if (tab === 'brief') renderBrief(); }
   async function exportBackup(pass) {
-    var text = await makeBackup(pass), name = 'glencal-backup-' + todayISO + (pass ? '' : '-readable') + '.json', file = null;
-    try { file = new File([text], name, { type: 'application/json' }); } catch (e) {}
-    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-      closeSheet();
-      navigator.share({ files: [file] }).then(function () { markBackedUp(); flashToast('Backup saved'); }, function () {});
-    } else {
-      markBackedUp();
-      openSheet('<h2>Export backup</h2><p>Copy this text and save it somewhere safe.</p><textarea readonly>' + esc(text) + '</textarea>' +
-        '<div class="actions"><button class="btn primary" type="button" data-act="close">Done</button></div>');
-    }
+    var text, name = 'glencal-backup-' + todayISO + (pass ? '' : '-readable') + '.json';
+    openSheet('<h2>Back up</h2><p>Preparing the backup…</p>');
+    try { text = await makeBackup(pass); }
+    catch (e) { openSheet('<h2>Backup failed</h2><p>' + esc((e && e.message) || e) + '</p><p>Nothing was saved.</p><div class="actions"><button class="btn" type="button" data-act="close">Close</button></div>'); return; }
+    bkReady = { file: new File([text], name, { type: 'application/json' }), missing: makeBackup.missing };
+    if (bkReady.missing.length || !bkShareable()) return showBkReady();
+    shareBackup();
+  }
+  // iOS only opens the share sheet shortly after a tap. A large backup can take longer to prepare, so if it refuses, ask for one more tap.
+  var bkReady = null, bkUrl = null;
+  function bkShareable() { try { return !!(navigator.canShare && navigator.canShare({ files: [bkReady.file] })); } catch (e) { return false; } }
+  function shareBackup() {
+    if (!bkReady) return;
+    navigator.share({ files: [bkReady.file] }).then(function () { bkReady = null; markBackedUp(); closeSheet(); flashToast('Backup saved'); },
+      function (e) { if (e && e.name === 'AbortError') { bkReady = null; closeSheet(); } else showBkReady(); });
+  }
+  function showBkReady() {
+    var miss = bkReady.missing, share = bkShareable();
+    if (!share) { if (bkUrl) URL.revokeObjectURL(bkUrl); bkUrl = URL.createObjectURL(bkReady.file); }
+    openSheet('<h2>Backup ready</h2><p>' + fmtSize(bkReady.file.size) + '. ' + (share ? 'Tap <b>Save backup</b>, then <b>Save to Files</b> → <b>iCloud Drive</b>.' : 'Download it and keep it somewhere safe.') + '</p>' +
+      (miss.length ? '<div class="err">Not included, because they can\u2019t be read on this iPhone: ' + esc(miss.join(', ')) + '. Attach them to their notes again.</div>' : '') +
+      '<div class="actions"><button class="btn grow" type="button" data-act="close">Cancel</button>' +
+      (share ? '<button class="btn primary" type="button" data-act="bk-share">Save backup</button>' : '<a class="btn primary" data-act="bk-dl" href="' + bkUrl + '" download="' + esc(bkReady.file.name) + '">Download</a>') + '</div>');
   }
   var pendingBackup = null;
   function askBackupPassword(msg) {
@@ -3169,7 +3194,7 @@
   function restoreText(text) {
     var o = null; try { o = JSON.parse(text); } catch (e) {}
     if (o && o.glencalBackup) { pendingBackup = text; askBackupPassword(); return; }
-    doImport(text);
+    doImport(text).catch(function (e) { notice('Restore failed: ' + e.message); });
   }
   function doExport() {
     var json = JSON.stringify({ v: 2, items: items, rules: rules, paid: paid, notes: notes }, null, 1);
@@ -3341,6 +3366,8 @@
     else if (act === 'bk-plain') exportBackup('');
     else if (act === 'bk-enc') { var p1 = $('bk-p1').value, p2 = $('bk-p2').value; if (p1.length < 8) showExport('Use at least 8 characters.'); else if (p1 !== p2) showExport('The two passwords don\'t match.'); else { if ($('bk-rem').checked) { bkPass = p1; persist(); } exportBackup(p1); } }
     else if (act === 'bk-saved') exportBackup(bkPass);
+    else if (act === 'bk-share') shareBackup();
+    else if (act === 'bk-dl') markBackedUp();
     else if (act === 'bk-change') { bkPass = ''; persist(); showExport(); }
     else if (act === 'bk-later') { prefs('bkSnooze', String(Date.now())); renderBrief(); }
     else if (act === 'bk-open') { var pw = $('bk-in').value; openBackup(pendingBackup, pw).then(function (t) { pendingBackup = null; doImport(t); }, function () { askBackupPassword('Wrong password, or the file is damaged.'); }); }

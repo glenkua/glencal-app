@@ -112,8 +112,37 @@ var Vault = (function () {
   // Earlier copies: before each save, the previous copy is kept if the newest kept one is over 30 minutes old.
   // Up to 20 copies (roughly the last few days of use), encrypted with the same key.
   var HIST_GAP = 30 * 60000, HIST_MAX = 20;
+  var carry = null;   // while the key changes: { files: [[key, bytes]], hist: [[at, bytes]] } to write under the new key
+  function idbPutAll(pairs) {   // all or nothing
+    return idb().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction(STORE, 'readwrite'), st = tx.objectStore(STORE);
+        pairs.forEach(function (p) { st.put(p[1], p[0]); });
+        tx.oncomplete = function () { res(); };
+        tx.onerror = tx.onabort = function () { rej(tx.error || new Error('storage error')); };
+      });
+    });
+  }
+  function fileKeys() {
+    return idb().then(function (db) {
+      return new Promise(function (res, rej) {
+        var q = db.transaction(STORE).objectStore(STORE).getAllKeys();
+        q.onsuccess = function () { res(q.result.filter(function (k) { return String(k).indexOf('file:') === 0; })); };
+        q.onerror = function () { rej(q.error); };
+      });
+    });
+  }
   async function writeData(items, keep) {
     var box = await seal(dek, enc.encode(JSON.stringify(items)));
+    if (carry) {
+      var puts = [];
+      rec.hist = [];
+      for (var h = 0; h < carry.hist.length; h++) rec.hist.push({ at: carry.hist[h][0], box: await seal(dek, carry.hist[h][1]) });
+      for (var f = 0; f < carry.files.length; f++) puts.push([carry.files[f][0], await seal(dek, carry.files[f][1])]);
+      rec.data = box; rec.savedAt = Date.now();
+      await idbPutAll(puts.concat([[KEY, rec]]));
+      return;
+    }
     if (rec.data) {
       rec.hist = rec.hist || [];
       var last = rec.hist[rec.hist.length - 1];
@@ -198,8 +227,13 @@ var Vault = (function () {
     // Switch how the same data is unlocked ('device', 'passkey' or 'passphrase'). Must be unlocked.
     rekey: async function (method, passphrase) {
       if (!dek) throw new Error('LOCKED');
-      var items = await this.read();
-      return this.create(method, passphrase, items);   // entries are written together with the new key, in one step
+      var items = await this.read(), old = { rec: rec, dek: dek }, files = [], hist = [], keys = await fileKeys();
+      for (var i = 0; i < keys.length; i++) { try { files.push([keys[i], await open(dek, await idbGet(keys[i]))]); } catch (e) {} }   // already unreadable: leave as is
+      for (var j = 0; j < (rec.hist || []).length; j++) { try { hist.push([rec.hist[j].at, await open(dek, rec.hist[j].box)]); } catch (e) {} }
+      carry = { files: files, hist: hist };
+      try { return await this.create(method, passphrase, items); }   // entries, earlier copies and attachments move to the new key in one step
+      catch (e) { rec = old.rec; dek = old.dek; throw e; }           // nothing was written: carry on with the old key
+      finally { carry = null; }
     },
 
     read: async function () {
