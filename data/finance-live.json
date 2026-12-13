@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13 09:58",
+ "updated": "2026-12-13 16:17",
  "items": [
   {
    "date": "2026-11-25",
@@ -294,6 +294,186 @@
    "forecast": "0.1%",
    "previous": "0.2%",
    "id": "live-2026-12-11-GBP-gdpmm"
+  },
+  {
+   "date": "2026-12-15",
+   "time": "15:00",
+   "ccy": "GBP",
+   "title": "Unemployment Rate",
+   "kind": "data",
+   "forecast": "4.6%",
+   "previous": "4.6%",
+   "id": "live-2026-12-15-GBP-unemploymentrate"
+  },
+  {
+   "date": "2026-12-15",
+   "time": "21:30",
+   "ccy": "USD",
+   "title": "Core PPI m/m",
+   "kind": "data",
+   "forecast": "0.2%",
+   "previous": "0.3%",
+   "id": "live-2026-12-15-USD-coreppimm"
+  },
+  {
+   "date": "2026-12-15",
+   "time": "21:30",
+   "ccy": "USD",
+   "title": "PPI m/m",
+   "kind": "data",
+   "forecast": "-0.2%",
+   "previous": "0.3%",
+   "id": "live-2026-12-15-USD-ppimm"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "15:00",
+   "ccy": "GBP",
+   "title": "CPI y/y",
+   "kind": "data",
+   "forecast": "3.7%",
+   "previous": "3.6%",
+   "id": "live-2026-12-16-GBP-cpiyy"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "21:30",
+   "ccy": "USD",
+   "title": "Core Retail Sales m/m",
+   "kind": "data",
+   "forecast": "-0.1%",
+   "previous": "0.6%",
+   "id": "live-2026-12-16-USD-coreretailsalesmm"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "21:30",
+   "ccy": "USD",
+   "title": "Retail Sales m/m",
+   "kind": "data",
+   "forecast": "0.0%",
+   "previous": "0.2%",
+   "id": "live-2026-12-16-USD-retailsalesmm"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "05:45",
+   "ccy": "NZD",
+   "title": "GDP q/q",
+   "kind": "data",
+   "forecast": "0.5%",
+   "previous": "0.2%",
+   "id": "live-2026-12-17-NZD-gdpqq"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "08:30",
+   "ccy": "AUD",
+   "title": "Employment Change",
+   "kind": "data",
+   "forecast": "20.5K",
+   "previous": "-43.5K",
+   "id": "live-2026-12-17-AUD-employmentchange"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "08:30",
+   "ccy": "AUD",
+   "title": "Unemployment Rate",
+   "kind": "data",
+   "forecast": "4.9%",
+   "previous": "4.9%",
+   "id": "live-2026-12-17-AUD-unemploymentrate"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "20:00",
+   "ccy": "GBP",
+   "title": "Monetary Policy Summary",
+   "kind": "cb",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-17-GBP-monetarypolicysummary"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "20:00",
+   "ccy": "GBP",
+   "title": "MPC Official Bank Rate Votes",
+   "kind": "cb",
+   "forecast": "6-0-3",
+   "previous": "9-0-0",
+   "id": "live-2026-12-17-GBP-mpcofficialbankratevotes"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "20:00",
+   "ccy": "GBP",
+   "title": "Official Bank Rate",
+   "kind": "cb",
+   "forecast": "4.25%",
+   "previous": "4.00%",
+   "id": "live-2026-12-17-GBP-officialbankrate"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "21:15",
+   "ccy": "EUR",
+   "title": "Main Refinancing Rate",
+   "kind": "data",
+   "forecast": "2.90%",
+   "previous": "2.65%",
+   "id": "live-2026-12-17-EUR-mainrefinancingrate"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "21:15",
+   "ccy": "EUR",
+   "title": "Monetary Policy Statement",
+   "kind": "cb",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-17-EUR-monetarypolicystatement"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "21:45",
+   "ccy": "EUR",
+   "title": "ECB Press Conference",
+   "kind": "cb",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-17-EUR-ecbpressconference"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "11:30",
+   "ccy": "JPY",
+   "title": "BOJ Policy Rate",
+   "kind": "cb",
+   "forecast": "<1.50%",
+   "previous": "<1.25%",
+   "id": "live-2026-12-18-JPY-bojpolicyrate"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "11:30",
+   "ccy": "JPY",
+   "title": "Monetary Policy Statement",
+   "kind": "cb",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-18-JPY-monetarypolicystatement"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "14:30",
+   "ccy": "JPY",
+   "title": "BOJ Press Conference",
+   "kind": "cb",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-18-JPY-bojpressconference"
   }
  ]
 }
