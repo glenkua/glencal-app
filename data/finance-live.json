@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 03:40",
+ "updated": "2026-12-15 09:57",
  "items": [
   {
    "date": "2026-11-25",
@@ -321,7 +321,7 @@
    "ccy": "USD",
    "title": "PPI m/m",
    "kind": "data",
-   "forecast": "-0.2%",
+   "forecast": "-0.1%",
    "previous": "0.3%",
    "id": "live-2026-12-15-USD-ppimm"
   },
@@ -371,7 +371,7 @@
    "ccy": "AUD",
    "title": "Employment Change",
    "kind": "data",
-   "forecast": "20.5K",
+   "forecast": "23.0K",
    "previous": "-43.5K",
    "id": "live-2026-12-17-AUD-employmentchange"
   },
@@ -401,7 +401,7 @@
    "ccy": "GBP",
    "title": "MPC Official Bank Rate Votes",
    "kind": "cb",
-   "forecast": "6-0-3",
+   "forecast": "5-0-4",
    "previous": "9-0-0",
    "id": "live-2026-12-17-GBP-mpcofficialbankratevotes"
   },
