@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16 21:13",
+ "updated": "2026-12-17 02:58",
  "items": [
   {
    "date": "2026-11-25",
@@ -371,7 +371,7 @@
    "ccy": "AUD",
    "title": "Employment Change",
    "kind": "data",
-   "forecast": "23.0K",
+   "forecast": "21.5K",
    "previous": "-43.5K",
    "id": "live-2026-12-17-AUD-employmentchange"
   },
