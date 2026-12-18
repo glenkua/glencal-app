@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 09:15",
+ "updated": "2026-12-18 15:20",
  "items": [
   {
    "date": "2026-11-25",
@@ -447,7 +447,7 @@
   },
   {
    "date": "2026-12-18",
-   "time": "11:30",
+   "time": "10:53",
    "ccy": "JPY",
    "title": "BOJ Policy Rate",
    "kind": "cb",
@@ -457,7 +457,7 @@
   },
   {
    "date": "2026-12-18",
-   "time": "11:30",
+   "time": "10:53",
    "ccy": "JPY",
    "title": "Monetary Policy Statement",
    "kind": "cb",
