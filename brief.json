@@ -1,0 +1,50 @@
+{
+"v": 3,
+"asof": "2026-12-18",
+"label": "NY close Fri 18 Dec",
+"made": "2026-12-19 04:07",
+"tone": "Mixed: stocks rallied, yields little changed, dollar firmer, oil lower; Aussie led G10 gains; gold down sharply.",
+"items": [
+{
+"k": "cb",
+"label": "Central banks",
+"e": "🏛",
+"t": "US Stocks Drag Amid Micron's Lackluster Forecast; BOJ Hikes Rate",
+"src": "BBG",
+"url": "https://www.bloomberg.com/news/videos/2026-12-18/bloomberg-brief-12-18-2026-video"
+},
+{
+"k": "rates",
+"label": "Rates",
+"e": "📉",
+"t": "Popular Treasuries Trade Targets 10-Year Yields Falling Below 4%",
+"src": "BBG",
+"url": "https://www.bloomberg.com/news/articles/2026-12-18/popular-treasuries-trade-targets-10-year-yields-falling-below-4"
+},
+{
+"k": "fx",
+"label": "FX",
+"e": "💱",
+"t": "Pound Faces Tough 2027 as Traders Bet on Lower UK Interest Rates",
+"src": "BBG",
+"url": "https://www.bloomberg.com/news/articles/2026-12-18/pound-faces-tough-2027-as-traders-bet-on-lower-uk-interest-rates"
+},
+{
+"k": "eq",
+"label": "Equities",
+"e": "📈",
+"t": "US stocks extend gains after one-day surge",
+"src": "FT",
+"url": "https://www.ft.com/content/ac21d00c-5b60-4c5b-8d37-207ae080376f?syn-25a6b1a6=1"
+},
+{
+"k": "cmd",
+"label": "Commodities",
+"e": "🛢",
+"t": "Abu Dhabi Royal’s Firm Eyes ‘Untapped Potential’ in Venezuela Gold Mines",
+"src": "BBG",
+"url": "https://www.bloomberg.com/news/articles/2026-12-18/abu-dhabi-royal-s-firm-eyes-untapped-potential-in-venezuela-gold-mines"
+}
+],
+"note": "Headlines from the NY session (6pm–7am SGT). Tone from the day's moves."
+}
