@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 09:12",
+ "updated": "2026-12-20 15:06",
  "items": [
   {
    "date": "2026-11-25",
@@ -39,7 +39,9 @@
    "kind": "data",
    "forecast": "0.3%",
    "previous": "0.3%",
-   "id": "live-2026-11-25-USD-corepcepriceindexmm"
+   "id": "live-2026-11-25-USD-corepcepriceindexmm",
+   "actual": "0.3%",
+   "actualSrc": "next"
   },
   {
    "date": "2026-11-25",
@@ -474,6 +476,36 @@
    "forecast": "",
    "previous": "",
    "id": "live-2026-12-18-JPY-bojpressconference"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "21:30",
+   "ccy": "USD",
+   "title": "Core PCE Price Index m/m",
+   "kind": "data",
+   "forecast": "0.2%",
+   "previous": "0.3%",
+   "id": "live-2026-12-23-USD-corepcepriceindexmm"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "21:30",
+   "ccy": "USD",
+   "title": "Final GDP q/q",
+   "kind": "data",
+   "forecast": "4.3%",
+   "previous": "4.3%",
+   "id": "live-2026-12-23-USD-finalgdpqq"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "09:05",
+   "ccy": "JPY",
+   "title": "BOJ Gov Ueda Speaks",
+   "kind": "data",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-24-JPY-bojgovuedaspeaks"
   }
  ]
 }
