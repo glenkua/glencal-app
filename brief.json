@@ -1,0 +1,34 @@
+{
+"v": 3,
+"asof": "2026-12-25",
+"label": "NY close Fri 25 Dec",
+"made": "2026-12-26 10:04",
+"tone": "US holiday: stock and bond markets were closed, so moves were thin.",
+"items": [
+{
+"k": "rates",
+"label": "Rates",
+"e": "📉",
+"t": "China’s Central Bank Flags Bond-Market Risks After Yields Slide",
+"src": "BBG",
+"url": "https://www.bloomberg.com/news/articles/2026-12-25/china-s-central-bank-flags-bond-market-risks-after-yields-slide"
+},
+{
+"k": "eq",
+"label": "Equities",
+"e": "📈",
+"t": "Gold to recover in 2027 after savage year-end sell-off, say Wall Street banks",
+"src": "FT",
+"url": "https://www.ft.com/content/785df7b2-734c-4cba-85da-c88e57dade7d?syn-25a6b1a6=1"
+},
+{
+"k": "cmd",
+"label": "Commodities",
+"e": "🛢",
+"t": "Everybody’s Business: In a Year of Runaway Inflation, Oil Prices Cool",
+"src": "BBG",
+"url": "https://www.bloomberg.com/news/videos/2026-12-25/in-a-year-of-runaway-inflation-oil-prices-cool-video"
+}
+],
+"note": "Headlines from the NY session (6pm–7am SGT). Tone from the day's moves."
+}

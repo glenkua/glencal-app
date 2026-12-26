@@ -1,0 +1,4223 @@
+{
+"updated": "2026-12-26 23:15",
+"datefix": 2,
+"items": [
+{
+"id": "YAHOO-afcnorthpreviewweek16brownsandravensbattleinbaltimore",
+"t": "2026-12-26 23:02",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "AFC North Preview, Week 16: Browns and Ravens battle in Baltimore",
+"url": "https://sports.yahoo.com/nfl/articles/afc-north-preview-week-16-150227267.html"
+},
+{
+"id": "YAHOO-previewingthenewyorkjetsoppositionnewenglandpatriots",
+"t": "2026-12-26 23:01",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Previewing the New York Jets’ opposition: New England Patriots",
+"url": "https://sports.yahoo.com/nfl/articles/previewing-york-jets-opposition-england-150153801.html"
+},
+{
+"id": "YAHOO-raiderstitanspredictions",
+"t": "2026-12-26 23:01",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Raiders-Titans predictions",
+"url": "https://sports.yahoo.com/nfl/articles/raiders-titans-predictions-150100630.html"
+},
+{
+"id": "YAHOO-detroitlionsvsnewyorkgiantspreviewpredictiononpaper",
+"t": "2026-12-26 23:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Detroit Lions vs. New York Giants preview, prediction: On Paper",
+"url": "https://sports.yahoo.com/nfl/articles/detroit-lions-vs-york-giants-150000870.html"
+},
+{
+"id": "YAHOO-seahawksdroppingsjoytotheworldtheseahawksbeattheramsagain",
+"t": "2026-12-26 23:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Seahawks Droppings: Joy to the world… the Seahawks beat the Rams again!",
+"url": "https://sports.yahoo.com/nfl/articles/seahawks-droppings-joy-world-seahawks-150000583.html"
+},
+{
+"id": "YAHOO-nikolajokićnotches7thtripledoubleoftheseasonjamalmurrayscores27innugge",
+"t": "2026-12-26 22:51",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Nikola Jokić notches 7th triple-double of the season, Jamal Murray scores 27 in Nuggets' Christmas Day win over Warriors",
+"url": "https://sports.yahoo.com/nba/article/nikola-jokic-notches-7th-triple-double-of-the-season-jamal-murray-scores-27-in-nuggets-christmas-day-win-over-warriors-145108004.html"
+},
+{
+"id": "YAHOO-djmoorecreditspurewillpowerforcomingbackfromkneeinjurytocatchgamewinni",
+"t": "2026-12-26 22:45",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "DJ Moore credits \"pure willpower\" for coming back from knee injury to catch game-winning pass",
+"url": "https://sports.yahoo.com/nfl/articles/dj-moore-credits-pure-willpower-144503456.html"
+},
+{
+"id": "YAHOO-giantstop10storiesof2026no5abdulcarterriseswithbrianburnsout",
+"t": "2026-12-26 22:41",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Giants’ top 10 stories of 2026: No. 5 — Abdul Carter rises with Brian Burns out",
+"url": "https://sports.yahoo.com/nfl/articles/giants-top-10-stories-2026-144105183.html"
+},
+{
+"id": "YAHOO-calcoachgmronriverawillcontinuetoserveasannflhearingofficer",
+"t": "2026-12-26 22:40",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cal coach/G.M. Ron Rivera will continue to serve as an NFL hearing officer",
+"url": "https://sports.yahoo.com/nfl/articles/cal-coach-g-m-ron-144044065.html"
+},
+{
+"id": "YAHOO-bengalsvscoltsweek16newsandpregamediscussion",
+"t": "2026-12-26 22:18",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bengals vs. Colts Week 16 News and Pregame Discussion",
+"url": "https://sports.yahoo.com/nfl/articles/bengals-vs-colts-week-16-141800886.html"
+},
+{
+"id": "YAHOO-2027nfldraftorderramschristmaslossalmostendsplayoffhopesbrownspickrise",
+"t": "2026-12-26 22:17",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "2027 NFL draft order: Rams’ Christmas loss almost ends playoff hopes, Browns pick rises",
+"url": "https://sports.yahoo.com/nfl/articles/2027-nfl-draft-order-rams-141710193.html"
+},
+{
+"id": "YAHOO-doramsplayersknowtheirseasonisaboutover",
+"t": "2026-12-26 22:06",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Do Rams’players know their season is about over?",
+"url": "https://sports.yahoo.com/nfl/articles/rams-players-know-season-over-140654342.html"
+},
+{
+"id": "YAHOO-postsnapreadsseahawks12sshackletheramsinlasthomegameof2026",
+"t": "2026-12-26 22:04",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Post-Snap Reads: Seahawks, 12s shackle the Rams in last home game of 2026",
+"url": "https://sports.yahoo.com/nfl/articles/post-snap-reads-seahawks-12s-140405317.html"
+},
+{
+"id": "YAHOO-chiefs49ersmaddensimulationweek16cankcbounceback",
+"t": "2026-12-26 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Chiefs-49ers Madden Simulation Week 16: Can KC bounce back?",
+"url": "https://sports.yahoo.com/nfl/articles/chiefs-49ers-madden-simulation-week-140000880.html"
+},
+{
+"id": "YAHOO-howthecowboyswinorloseversusthejaguarsonsunday",
+"t": "2026-12-26 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "How the Cowboys win, or lose, versus the Jaguars on Sunday",
+"url": "https://sports.yahoo.com/nfl/articles/cowboys-win-lose-versus-jaguars-140000201.html"
+},
+{
+"id": "YAHOO-dukesmayobowlhowtowatchuncfootballtakeonillinois",
+"t": "2026-12-26 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Duke’s Mayo Bowl: How to watch UNC Football take on Illinois",
+"url": "https://sports.yahoo.com/college-football/articles/duke-mayo-bowl-watch-unc-140000419.html"
+},
+{
+"id": "YAHOO-nflsaturdayweek16previewbengalstrytofindabitofconsistencyvscolts",
+"t": "2026-12-26 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL Saturday Week 16 preview: Bengals try to find a bit of consistency vs. Colts",
+"url": "https://sports.yahoo.com/nfl/article/nfl-saturday-week-16-preview-bengals-try-to-find-a-bit-of-consistency-vs-colts-140000117.html"
+},
+{
+"id": "YAHOO-cscreactsresultswillthesaintsdefeatthecardinalsonsunday",
+"t": "2026-12-26 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "CSC Reacts Results: Will the Saints defeat the Cardinals on Sunday?",
+"url": "https://sports.yahoo.com/nfl/articles/csc-reacts-results-saints-defeat-140000408.html"
+},
+{
+"id": "YAHOO-detroitfansconfidencematchesseasonhighfollowingsweepofvikings",
+"t": "2026-12-26 21:54",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Detroit fans’ confidence matches season-high following sweep of Vikings",
+"url": "https://sports.yahoo.com/betting/articles/detroit-fans-confidence-matches-season-135434200.html"
+},
+{
+"id": "YAHOO-calebwilliamsbreaksaaronrodgersrecordforlowestinterceptionpercentage",
+"t": "2026-12-26 21:49",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Caleb Williams breaks Aaron Rodgers' record for lowest interception percentage",
+"url": "https://sports.yahoo.com/nfl/articles/caleb-williams-breaks-aaron-rodgers-134947016.html"
+},
+{
+"id": "ROTO-davanteadamsstillaffectedbyhamstringissue",
+"t": "2026-12-26 21:48",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Davante Adams: Still affected by hamstring issue",
+"url": "https://www.rotowire.com/football/player/davante-adams-9455",
+"blurb": "When asked how close Adams was to being able to play in Friday's 20-13 loss to the Seahawks, coach Sean McVay noted that the wideout went through individual drills during practice Wednesday, but by the time he got into team periods, he \"still felt that grabbing\" in his hamstring, Sarah Barshop of ESPN.com reports.",
+"status": ""
+},
+{
+"id": "YAHOO-eaglestexanssnapcountswhysomuchajdillon",
+"t": "2026-12-26 21:42",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Eagles-Texans snap counts: Why so much A.J. Dillon?",
+"url": "https://sports.yahoo.com/nfl/articles/eagles-texans-snap-counts-why-134215084.html"
+},
+{
+"id": "YAHOO-neworleanssaintsnewssaintsdraftpositiondrops",
+"t": "2026-12-26 21:40",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "New Orleans Saints News: Saints draft position drops",
+"url": "https://sports.yahoo.com/nfl/articles/orleans-saints-news-saints-draft-134025914.html"
+},
+{
+"id": "YAHOO-jaredmccaineruptsforokconchristmasday",
+"t": "2026-12-26 21:28",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jared McCain Erupts For OKC On Christmas Day",
+"url": "https://sports.yahoo.com/nba/articles/jared-mccain-erupts-okc-christmas-132800045.html"
+},
+{
+"id": "YAHOO-bucsvsfalconsfinalinjuryreportbuckyirvingantoinewinfieldjrruledout",
+"t": "2026-12-26 21:25",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bucs vs. Falcons final injury report: Bucky Irving, Antoine Winfield Jr. ruled out",
+"url": "https://sports.yahoo.com/nfl/articles/bucs-vs-falcons-final-injury-132532834.html"
+},
+{
+"id": "YAHOO-ramstrentmcduffieshouldersblameforchristmasdaylosstoseahawksiletramsna",
+"t": "2026-12-26 21:15",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams’ Trent McDuffie shoulders blame for Christmas Day loss to Seahawks: ‘I let Rams Nation down’",
+"url": "https://sports.yahoo.com/nfl/articles/rams-trent-mcduffie-shoulders-blame-131500271.html"
+},
+{
+"id": "YAHOO-rocketsstillsittingprettyinxmasnbapowerrankings",
+"t": "2026-12-26 21:03",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rockets still sitting pretty in Xmas NBA Power Rankings",
+"url": "https://sports.yahoo.com/nba/articles/rockets-still-sitting-pretty-xmas-130320116.html"
+},
+{
+"id": "YAHOO-thecelticsturnedgiannisintoahalfcourtplayer",
+"t": "2026-12-26 21:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "The Celtics turned Giannis into a halfcourt player",
+"url": "https://sports.yahoo.com/nba/articles/celtics-turned-giannis-halfcourt-player-130000991.html"
+},
+{
+"id": "YAHOO-roundtablemiserylovescompanypartii",
+"t": "2026-12-26 21:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Roundtable: Misery loves company (Part II)",
+"url": "https://sports.yahoo.com/nba/articles/roundtable-misery-loves-company-part-130000917.html"
+},
+{
+"id": "YAHOO-bigblueviewmailbagnfldrafttaebanksfuturemore",
+"t": "2026-12-26 21:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Big Blue View mailbag: NFL draft, Tae Banks’ future, more",
+"url": "https://sports.yahoo.com/nfl/articles/big-blue-view-mailbag-nfl-130000674.html"
+},
+{
+"id": "YAHOO-bearsweek16flashbacksflutiefavreandfrozenfootball",
+"t": "2026-12-26 21:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bears Week 16 Flashbacks: Flutie, Favre and Frozen Football",
+"url": "https://sports.yahoo.com/nfl/articles/bears-week-16-flashbacks-flutie-130000941.html"
+},
+{
+"id": "YAHOO-panthersvssteelersmatchupstowatch",
+"t": "2026-12-26 21:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Panthers vs Steelers: Matchups to watch",
+"url": "https://sports.yahoo.com/nfl/articles/panthers-vs-steelers-matchups-watch-130000072.html"
+},
+{
+"id": "YAHOO-fivewashingtoncommanderskeytobeatingvikingssavingseasoninnflweek16",
+"t": "2026-12-26 21:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Five Washington Commanders key to beating Vikings, saving season in NFL Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/five-washington-commanders-key-beating-130000630.html"
+},
+{
+"id": "YAHOO-ramsseanmcvayrevealswhydavanteadamswasruledoutagainstseahawksonchristm",
+"t": "2026-12-26 21:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams’ Sean McVay reveals why Davante Adams was ruled out against Seahawks on Christmas Day",
+"url": "https://sports.yahoo.com/nfl/articles/rams-sean-mcvay-reveals-why-130000220.html"
+},
+{
+"id": "YAHOO-giantsatlionscanthegiantskeeptheirmomentumonoffense",
+"t": "2026-12-26 20:49",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Giants at Lions: Can the Giants’ keep their momentum on offense?",
+"url": "https://sports.yahoo.com/nfl/articles/giants-lions-giants-keep-momentum-124914723.html"
+},
+{
+"id": "YAHOO-previewtheutahjazzreturnhometotakeonthepacers",
+"t": "2026-12-26 20:38",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Preview: The Utah Jazz return home to take on the Pacers",
+"url": "https://sports.yahoo.com/nba/articles/preview-utah-jazz-return-home-123853135.html"
+},
+{
+"id": "YAHOO-jaxonsmithnjigbaonpaceforarecord1965receivingyards",
+"t": "2026-12-26 20:37",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jaxon Smith-Njigba on pace for a record 1,965 receiving yards",
+"url": "https://sports.yahoo.com/nfl/articles/jaxon-smith-njigba-pace-record-123718267.html"
+},
+{
+"id": "YAHOO-cooperflaggisturninghisfilterdowntolow",
+"t": "2026-12-26 20:33",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cooper Flagg Is Turning His Filter Down To Low",
+"url": "https://sports.yahoo.com/nba/articles/cooper-flagg-turning-filter-down-123300372.html"
+},
+{
+"id": "YAHOO-ramsseanmcvaytakesblameforcostlycallinlosstoseahawks",
+"t": "2026-12-26 20:27",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams' Sean McVay takes blame for costly call in loss to Seahawks",
+"url": "https://sports.yahoo.com/nfl/articles/rams-sean-mcvay-takes-blame-122756773.html"
+},
+{
+"id": "YAHOO-whatchannelisbengalsvscoltshowtowatchnflsaturdaygametimelivestream",
+"t": "2026-12-26 20:02",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "What channel is Bengals vs Colts? How to watch NFL Saturday game, time, live stream",
+"url": "https://sports.yahoo.com/nfl/articles/channel-bengals-vs-colts-watch-120236159.html"
+},
+{
+"id": "YAHOO-openthreadspurshavethebestthreemanlineupsinthenba",
+"t": "2026-12-26 20:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Open Thread: Spurs have the best three-man lineups in the NBA",
+"url": "https://sports.yahoo.com/nba/articles/open-thread-spurs-best-three-120000798.html"
+},
+{
+"id": "YAHOO-10takeawaysfromcelticschristmasdaymassacreoftheheat",
+"t": "2026-12-26 20:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "10 Takeaways from Celtics Christmas Day Massacre of the Heat",
+"url": "https://sports.yahoo.com/nba/articles/10-takeaways-celtics-christmas-day-120000930.html"
+},
+{
+"id": "YAHOO-youcanappreciatedevinbookerwithoutdrinkingthekoolaid",
+"t": "2026-12-26 20:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "You can appreciate Devin Booker without drinking the Kool-Aid",
+"url": "https://sports.yahoo.com/nba/articles/appreciate-devin-booker-without-drinking-120000822.html"
+},
+{
+"id": "YAHOO-3pointstancethepatriotsarehittingtheirstrideattherighttime",
+"t": "2026-12-26 20:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "3-Point Stance: The Patriots are hitting their stride at the right time",
+"url": "https://sports.yahoo.com/nfl/articles/3-point-stance-patriots-hitting-120008617.html"
+},
+{
+"id": "YAHOO-newyorkjetsnewsbillsdelivercoaltonyjduringholidayseason",
+"t": "2026-12-26 20:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "New York Jets News: Bills Deliver Coal to NYJ During Holiday Season",
+"url": "https://sports.yahoo.com/nfl/articles/york-jets-news-bills-deliver-120000724.html"
+},
+{
+"id": "YAHOO-broncoscantaffordtoletchristmaslosstobillslinger",
+"t": "2026-12-26 20:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Broncos can’t afford to let Christmas loss to Bills linger",
+"url": "https://sports.yahoo.com/nfl/articles/broncos-t-afford-let-christmas-120000385.html"
+},
+{
+"id": "YAHOO-chiefsnewschiefsarehomeunderdogsforfirsttimethisseason",
+"t": "2026-12-26 20:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Chiefs News: Chiefs are home underdogs for first time this season",
+"url": "https://sports.yahoo.com/betting/articles/chiefs-news-chiefs-home-underdogs-120000798.html"
+},
+{
+"id": "YAHOO-chargersvsmiamidolphinshowtowatchstarttimeoddsandprediction",
+"t": "2026-12-26 20:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Chargers vs. Miami Dolphins: How to watch, start time, odds and prediction",
+"url": "https://sports.yahoo.com/nfl/articles/chargers-vs-miami-dolphins-watch-120000974.html"
+},
+{
+"id": "YAHOO-cowboysnewsmikepettinetocallsplaysfromthebooth",
+"t": "2026-12-26 20:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cowboys news: Mike Pettine to calls plays from the booth",
+"url": "https://sports.yahoo.com/nfl/articles/cowboys-news-mike-pettine-calls-120000789.html"
+},
+{
+"id": "YAHOO-3playerswhomustplaybetterforthebengalstowintheafcnorth",
+"t": "2026-12-26 20:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "3 players who must play better for the Bengals to win the AFC North",
+"url": "https://sports.yahoo.com/nfl/articles/3-players-must-play-better-120000603.html"
+},
+{
+"id": "YAHOO-eaglesnewsnoreasonnottoplaycolepaytonatthispoint",
+"t": "2026-12-26 19:53",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Eagles News: No reason not to play Cole Payton at this point",
+"url": "https://sports.yahoo.com/nfl/articles/eagles-news-no-reason-not-115345378.html"
+},
+{
+"id": "YAHOO-themavericksareatacrossroadswithkyrieirving",
+"t": "2026-12-26 19:34",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "The Mavericks are at a crossroads with Kyrie Irving",
+"url": "https://sports.yahoo.com/nba/articles/mavericks-crossroads-kyrie-irving-113400104.html"
+},
+{
+"id": "YAHOO-isamonrastbrownplayingthisweeklatestupdatesonlionswr",
+"t": "2026-12-26 19:31",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Is Amon-Ra St. Brown playing this week? Latest updates on Lions WR",
+"url": "https://sports.yahoo.com/nfl/articles/amon-ra-st-brown-playing-113104364.html"
+},
+{
+"id": "YAHOO-whatisthenflsaturdayschedulematchupstvchannelsforweek16games",
+"t": "2026-12-26 19:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "What is the NFL Saturday schedule? Matchups, TV channels for Week 16 games",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-saturday-schedule-matchups-tv-113031305.html"
+},
+{
+"id": "YAHOO-howlouanarumosdefensehasperformedthisseasonasbengalsgetsettofacecolts",
+"t": "2026-12-26 19:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "How Lou Anarumo’s defense has performed this season as Bengals get set to face Colts",
+"url": "https://sports.yahoo.com/nfl/articles/lou-anarumo-defense-performed-season-113000953.html"
+},
+{
+"id": "YAHOO-whatnflgamesareontodayweek16tvchannelssaturdayschedule",
+"t": "2026-12-26 19:02",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "What NFL games are on today? Week 16 TV channels, Saturday schedule",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-games-today-week-16-110230355.html"
+},
+{
+"id": "YAHOO-celticsvalidated11gamewinstreakinsleighingofheatonchristmasday",
+"t": "2026-12-26 19:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Celtics validated 11-game win streak in sleighing of Heat on Christmas Day",
+"url": "https://sports.yahoo.com/nba/articles/celtics-validated-11-game-win-110000810.html"
+},
+{
+"id": "YAHOO-cincinnatibengalsvsindianapoliscoltshowtowatchthenflsaturdaygamestartt",
+"t": "2026-12-26 19:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cincinnati Bengals vs. Indianapolis Colts: How to watch the NFL Saturday game, start time, where to stream and more",
+"url": "https://sports.yahoo.com/nfl/article/cincinnati-bengals-vs-indianapolis-colts-how-to-watch-the-nfl-saturday-game-start-time-where-to-stream-and-more-110000463.html"
+},
+{
+"id": "YAHOO-cardinalssaintsweek16injuryreports",
+"t": "2026-12-26 19:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cardinals – Saints Week 16 injury reports",
+"url": "https://sports.yahoo.com/nfl/articles/cardinals-saints-week-16-injury-110000130.html"
+},
+{
+"id": "YAHOO-toughlossforbroncosbuttheyremainingoodposition",
+"t": "2026-12-26 19:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Tough loss for Broncos but they remain in good position",
+"url": "https://sports.yahoo.com/nfl/articles/tough-loss-broncos-remain-good-110000671.html"
+},
+{
+"id": "YAHOO-bearssealplayoffspotasbillscloseinonafctopseed",
+"t": "2026-12-26 18:28",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bears seal play-off spot as Bills close in on AFC top seed",
+"url": "https://sports.yahoo.com/nfl/articles/bears-seal-play-off-spot-101354854.html"
+},
+{
+"id": "YAHOO-nikolajokicruinedgoldenstateschristmaswitha22pointtripledouble",
+"t": "2026-12-26 18:27",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Nikola Jokic ruined Golden State’s Christmas with a 22-point triple-double",
+"url": "https://sports.yahoo.com/nba/articles/nikola-jokic-ruined-golden-state-102710355.html"
+},
+{
+"id": "YAHOO-photoshowspatbryantdownbycontactbeforegettingbackupandfumbling",
+"t": "2026-12-26 18:11",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Photo shows Pat Bryant down by contact before getting back up and fumbling",
+"url": "https://sports.yahoo.com/nfl/articles/photo-shows-pat-bryant-down-101103733.html"
+},
+{
+"id": "YAHOO-goldennuggetscancommandersbringtheninersawforboxingday",
+"t": "2026-12-26 17:57",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Golden Nuggets: Can Commanders bring the Niners a W for Boxing Day?",
+"url": "https://sports.yahoo.com/nfl/articles/golden-nuggets-commanders-bring-niners-095700058.html"
+},
+{
+"id": "YAHOO-itfeltlikethebackyardlebronandbronnymakefathersonhistory",
+"t": "2026-12-26 17:22",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "'It felt like the backyard' - LeBron and Bronny make father-son history",
+"url": "https://sports.yahoo.com/nba/articles/felt-backyard-lebron-bronny-father-085320694.html"
+},
+{
+"id": "YAHOO-winnerslosersfromnbachristmasdayvictorwembanyamalebronjameswerewinners",
+"t": "2026-12-26 15:48",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Winners, losers from NBA Christmas Day: Victor Wembanyama, LeBron James were winners",
+"url": "https://sports.yahoo.com/nba/articles/winners-losers-nba-christmas-day-074813737.html"
+},
+{
+"id": "YAHOO-howjaxonsmithnjigbamademorenflhistoryagainsttherams",
+"t": "2026-12-26 15:35",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "How Jaxon Smith-Njigba made more NFL history against the Rams",
+"url": "https://sports.yahoo.com/nfl/articles/jaxon-smith-njigba-made-more-073515987.html"
+},
+{
+"id": "YAHOO-seahawksonthevergeofaplayoffberthrelishinchristmasdaywinoverramswereon",
+"t": "2026-12-26 15:13",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Seahawks, on the verge of a playoff berth, relish in Christmas Day win over Rams: 'We're on a roll right now'",
+"url": "https://sports.yahoo.com/nfl/article/seahawks-on-the-verge-of-a-playoff-berth-relish-in-christmas-day-win-over-rams-were-on-a-roll-right-now-072230898.html"
+},
+{
+"id": "YAHOO-utahjazzsignintriguingyoungguard",
+"t": "2026-12-26 15:09",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Utah Jazz sign intriguing young guard",
+"url": "https://sports.yahoo.com/nba/articles/utah-jazz-sign-intriguing-young-070911742.html"
+},
+{
+"id": "YAHOO-jaxonsmithnjigbacontinuesnflrecordpushwith121yardsinweek16",
+"t": "2026-12-26 15:01",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jaxon Smith-Njigba continues NFL record push with 121 yards in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/jaxon-smith-njigba-continues-nfl-070139561.html"
+},
+{
+"id": "YAHOO-winnersandlosersfromagloriousseahawkswinovertheramsjsnisourmvp",
+"t": "2026-12-26 14:56",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Winners and Losers from a glorious Seahawks win over the Rams: JSN is our MVP",
+"url": "https://sports.yahoo.com/nfl/articles/winners-losers-glorious-seahawks-win-065611723.html"
+},
+{
+"id": "YAHOO-jokichastripledoubleleadsnuggetspastcurrywarriors116108inchristmasfina",
+"t": "2026-12-26 14:51",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jokic has triple-double, leads Nuggets past Curry, Warriors 116-108 in Christmas finale",
+"url": "https://sports.yahoo.com/nba/articles/jokic-triple-double-leads-nuggets-065141773.html"
+},
+{
+"id": "ROTO-vjedgecombestrongtwowayeffort",
+"t": "2026-12-26 14:22",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "VJ Edgecombe: Strong two-way effort",
+"url": "https://www.rotowire.com/basketball/player/vj-edgecombe-6550",
+"blurb": "Edgecombe recorded 21 points (8-12 FG, 1-3 3Pt, 4-5 FT), six rebounds, four assists, one block and two steals over 31 minutes during Friday's 126-104 win over the Lakers.",
+"status": ""
+},
+{
+"id": "YAHOO-isthistheendformatthewstafford",
+"t": "2026-12-26 14:19",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Is this the end for Matthew Stafford?",
+"url": "https://sports.yahoo.com/nfl/articles/end-matthew-stafford-061954757.html"
+},
+{
+"id": "ROTO-matthewstaffordraggedperformanceinweek16loss",
+"t": "2026-12-26 14:16",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Matthew Stafford: Ragged performance in Week 16 loss",
+"url": "https://www.rotowire.com/football/player/matthew-stafford-5971",
+"blurb": "Stafford completed 24 of 41 passes for 191 yards with no touchdowns and two interceptions and rushed once for no gain in the Rams' 20-13 loss to the Seahawks on Friday.",
+"status": ""
+},
+{
+"id": "ROTO-samdarnoldefficientperformanceinwin",
+"t": "2026-12-26 14:10",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Sam Darnold: Efficient performance in win",
+"url": "https://www.rotowire.com/football/player/sam-darnold-12490",
+"blurb": "Darnold completed 19 of 23 passes for 173 yards with one touchdown and no interceptions and rushed twice for three yards in the Seahawks' 20-13 win over the Rams on Friday.",
+"status": ""
+},
+{
+"id": "YAHOO-herestheafcplayoffpictureafterchristmasdaysbiggame",
+"t": "2026-12-26 14:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Here’s the AFC playoff picture after Christmas Day’s big game",
+"url": "https://sports.yahoo.com/nfl/articles/afc-playoff-picture-christmas-day-060000876.html"
+},
+{
+"id": "YAHOO-nuggetscoachdavidadelmanaddressesdemarderozansituationstatuswithteam",
+"t": "2026-12-26 13:56",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Nuggets coach David Adelman addresses DeMar DeRozan situation, status with team",
+"url": "https://sports.yahoo.com/nba/articles/nuggets-coach-david-adelman-addresses-055644949.html"
+},
+{
+"id": "ROTO-kyrenwilliamsmodestroleagaininweek16",
+"t": "2026-12-26 13:47",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Kyren Williams: Modest role again in Week 16",
+"url": "https://www.rotowire.com/football/player/kyren-williams-15807",
+"blurb": "Williams rushed four times for 14 yards and brought in six of nine targets for 32 yards in the Rams' 20-13 loss to the Seahawks on Friday.",
+"status": ""
+},
+{
+"id": "ROTO-emanuelwilsonthrivesinspotstart",
+"t": "2026-12-26 13:40",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Emanuel Wilson: Thrives in spot start",
+"url": "https://www.rotowire.com/football/player/emanuel-wilson-17593",
+"blurb": "Wilson rushed 24 times for 113 yards and brought in both targets for six yards in the Seahawks' 20-13 win over the Rams on Friday.",
+"status": ""
+},
+{
+"id": "ROTO-jaysontatumdominatesincrushingwin",
+"t": "2026-12-26 13:36",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Jayson Tatum: Dominates in crushing win",
+"url": "https://www.rotowire.com/basketball/player/jayson-tatum-4108",
+"blurb": "Tatum provided 30 points (12-22 FG, 5-11 3Pt, 1-2 FT), four rebounds, nine assists, two blocks and four steals over 30 minutes during Friday's 131-85 victory over the Heat.",
+"status": ""
+},
+{
+"id": "ROTO-jadenmcdanielsleadsminnesotainscoringfriday",
+"t": "2026-12-26 13:34",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Jaden McDaniels: Leads Minnesota in scoring Friday",
+"url": "https://www.rotowire.com/basketball/player/jaden-mcdaniels-5221",
+"blurb": "McDaniels finished with 22 points (10-19 FG, 2-3 3Pt), five rebounds, three assists and one steal over 36 minutes in Friday's 114-107 loss to Oklahoma City.",
+"status": ""
+},
+{
+"id": "YAHOO-controversialplaycallbyseanmcvayformatthewstaffordcontinuestoageworse",
+"t": "2026-12-26 13:34",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Controversial play call by Sean McVay for Matthew Stafford continues to age worse",
+"url": "https://sports.yahoo.com/nfl/articles/controversial-play-call-sean-mcvay-053419317.html"
+},
+{
+"id": "ROTO-klaythompsonseasonlowtwopoints",
+"t": "2026-12-26 13:31",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Klay Thompson: Season-low two points",
+"url": "https://www.rotowire.com/basketball/player/klay-thompson-3197",
+"blurb": "Thompson registered two points (1-7 FG, 0-4 3Pt), two rebounds, two assists and one steal over 19 minutes during Friday's 131-85 loss to the Celtics.",
+"status": ""
+},
+{
+"id": "ROTO-shaigilgeousalexanderleadsthundertochristmaswin",
+"t": "2026-12-26 13:27",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Shai Gilgeous-Alexander: Leads Thunder to Christmas win",
+"url": "https://www.rotowire.com/basketball/player/shai-gilgeous-alexander-4387",
+"blurb": "Gilgeous-Alexander ended with 38 points (15-23 FG, 2-5 3Pt, 6-6 FT), four rebounds, seven assists, three steals and three blocks across 38 minutes in Friday's 114-107 victory over Minnesota.",
+"status": ""
+},
+{
+"id": "YAHOO-warriorsstarrookietakestimeoutofchristmasgameforheartwarmingfamilymome",
+"t": "2026-12-26 13:21",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Warriors star rookie takes time out of Christmas game for heartwarming family moment",
+"url": "https://sports.yahoo.com/nba/articles/warriors-star-rookie-takes-time-052113711.html"
+},
+{
+"id": "ROTO-blakecorumscoresrushtdinweek16loss",
+"t": "2026-12-26 13:20",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Blake Corum: Scores rush TD in Week 16 loss",
+"url": "https://www.rotowire.com/football/player/blake-corum-17690",
+"blurb": "Corum rushed 13 times for 56 yards and a touchdown and brought in three of four targets for nine yards in the Rams' 20-13 loss to the Seahawks on Friday.",
+"status": ""
+},
+{
+"id": "YAHOO-seanmcvaytakesblameforramslossafterdisastrousqbsneakonfourthdownthison",
+"t": "2026-12-26 13:17",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Sean McVay takes blame for Rams' loss after disastrous QB sneak on fourth down: 'This one's on me'",
+"url": "https://sports.yahoo.com/nfl/breaking-news/article/sean-mcvay-takes-blame-for-rams-loss-after-disastrous-qb-sneak-on-fourth-down-this-ones-on-me-051721588.html"
+},
+{
+"id": "YAHOO-seahawkspregametraditiongoeshorriblywrongwithscaryfanincident",
+"t": "2026-12-26 13:15",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Seahawks’ pregame tradition goes horribly wrong with scary fan incident",
+"url": "https://sports.yahoo.com/nfl/articles/seahawks-pregame-tradition-goes-horribly-051523175.html"
+},
+{
+"id": "YAHOO-seanmcvays4th1callhauntsramsinchristmasdayloss",
+"t": "2026-12-26 13:15",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Sean McVay’s 4th & 1 call haunts Rams in Christmas Day loss",
+"url": "https://sports.yahoo.com/nfl/articles/sean-mcvay-4th-1-call-051500462.html"
+},
+{
+"id": "YAHOO-thunder114wolves107givingthegameawaytothegrinch",
+"t": "2026-12-26 13:12",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Thunder 114, Wolves 107: Giving The Game Away to the Grinch",
+"url": "https://sports.yahoo.com/nba/articles/thunder-114-wolves-107-giving-051208234.html"
+},
+{
+"id": "YAHOO-billsfacedowntorturedpastvsbroncossettingstageforbrightplayofffuture",
+"t": "2026-12-26 13:06",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bills face down tortured past vs. Broncos – setting stage for bright playoff future",
+"url": "https://sports.yahoo.com/nfl/articles/bills-face-down-tortured-past-050632276.html"
+},
+{
+"id": "YAHOO-lakerscoachalludestopotentialchangesafterfirstlosingstreak",
+"t": "2026-12-26 13:05",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Lakers coach alludes to potential changes after first losing streak",
+"url": "https://sports.yahoo.com/nba/articles/lakers-coach-alludes-potential-changes-050527218.html"
+},
+{
+"id": "YAHOO-winnerslosersmatthewstaffordthrowsawayramsseason",
+"t": "2026-12-26 12:55",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Winners & Losers: Matthew Stafford throws away Rams season",
+"url": "https://sports.yahoo.com/nfl/articles/winners-losers-matthew-stafford-throws-045526726.html"
+},
+{
+"id": "YAHOO-ramsseanmcvayrevealswhostoblameforgamechangingsequence",
+"t": "2026-12-26 12:53",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams’ Sean McVay reveals who’s to blame for game-changing sequence",
+"url": "https://sports.yahoo.com/nfl/articles/rams-sean-mcvay-reveals-blame-045319986.html"
+},
+{
+"id": "YAHOO-wheretheramsstandinthenfcplayoffpicturerightnow",
+"t": "2026-12-26 12:47",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Where the Rams stand in the NFC playoff picture right now",
+"url": "https://sports.yahoo.com/nfl/articles/where-rams-stand-nfc-playoff-044724305.html"
+},
+{
+"id": "YAHOO-seahawksplayoffpicturewhatseattleneedstomaketheplayoffsafterchristmasw",
+"t": "2026-12-26 12:42",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Seahawks playoff picture: What Seattle needs to make the playoffs after Christmas win",
+"url": "https://sports.yahoo.com/nfl/articles/seahawks-playoff-picture-seattle-needs-044207179.html"
+},
+{
+"id": "YAHOO-hereswherethevikingsareinthenfcnorthraceafterweek15",
+"t": "2026-12-26 12:41",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Here’s where the Vikings are in the NFC North race after Week 15",
+"url": "https://sports.yahoo.com/nfl/articles/where-vikings-nfc-north-race-044146028.html"
+},
+{
+"id": "YAHOO-ramsplayofflifedowntohopeandprayerafterstunnerinseattle",
+"t": "2026-12-26 12:37",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams’ playoff life down to hope and prayer after stunner in Seattle",
+"url": "https://sports.yahoo.com/nfl/articles/rams-playoff-life-down-hope-043704343.html"
+},
+{
+"id": "YAHOO-seanmcvaytakesblameforcontroversialplayinramscrushinglosstoseahawks",
+"t": "2026-12-26 12:36",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Sean McVay takes blame for controversial play in Rams' crushing loss to Seahawks",
+"url": "https://sports.yahoo.com/nfl/articles/seahawks-deal-rams-another-crushing-043623704.html"
+},
+{
+"id": "YAHOO-wherearethejaguarsintheafcplayoffpictureafterchristmas",
+"t": "2026-12-26 12:34",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Where are the Jaguars in the AFC playoff picture after Christmas?",
+"url": "https://sports.yahoo.com/nfl/articles/where-jaguars-afc-playoff-picture-043423333.html"
+},
+{
+"id": "YAHOO-packersbythenumbersstatsfromtheweek16losstothebears",
+"t": "2026-12-26 12:33",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Packers By The Numbers: Stats from the Week 16 loss to the Bears",
+"url": "https://sports.yahoo.com/nfl/articles/packers-numbers-stats-week-16-043355832.html"
+},
+{
+"id": "YAHOO-the49ersareinfirstbuthowdidchristmasimpacttheirabilitytoclinchthe1seed",
+"t": "2026-12-26 12:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "The 49ers are in first, but how did Christmas impact their ability to clinch the 1 seed?",
+"url": "https://sports.yahoo.com/nfl/articles/49ers-first-did-christmas-impact-215103819.html"
+},
+{
+"id": "YAHOO-wheredothebearsstandinthenfcstandingsafterchristmas",
+"t": "2026-12-26 12:29",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Where do the Bears stand in the NFC standings after Christmas?",
+"url": "https://sports.yahoo.com/nfl/articles/where-bears-stand-nfc-standings-220000365.html"
+},
+{
+"id": "YAHOO-jaxonsmithnjigbagoesoffagainseahawksbeatrams2013onchristmasnight",
+"t": "2026-12-26 12:25",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jaxon Smith-Njigba goes off again, Seahawks beat Rams 20-13 on Christmas night",
+"url": "https://sports.yahoo.com/nfl/articles/jaxon-smith-njigba-goes-off-042526209.html"
+},
+{
+"id": "YAHOO-blakecorumscoresinweek16loss",
+"t": "2026-12-26 12:23",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Blake Corum scores in Week 16 loss",
+"url": "https://sports.yahoo.com/nfl/articles/blake-corum-scores-week-16-042310080.html"
+},
+{
+"id": "YAHOO-seahawksramsscore105seahawksoncuspofplayoffsafterbeatingtherams",
+"t": "2026-12-26 12:20",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Seahawks-Rams score: 10-5! Seahawks on cusp of playoffs after beating the Rams",
+"url": "https://sports.yahoo.com/nfl/articles/seahawks-rams-score-10-5-042043525.html"
+},
+{
+"id": "YAHOO-thereisonlyoneplayoffpathleftforthegreenbaypackers",
+"t": "2026-12-26 12:19",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "There is only one playoff path left for the Green Bay Packers",
+"url": "https://sports.yahoo.com/nfl/articles/only-one-playoff-path-left-212013455.html"
+},
+{
+"id": "YAHOO-updatedplayoffpicturelionsclinchseahawkscloseinonwcspot",
+"t": "2026-12-26 12:19",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Updated playoff picture: Lions clinch, Seahawks close in on WC spot",
+"url": "https://sports.yahoo.com/nfl/articles/detroit-lions-clinch-playoff-spot-211149830.html"
+},
+{
+"id": "YAHOO-matthewstaffordstrugglesinweek16loss",
+"t": "2026-12-26 12:17",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Matthew Stafford struggles in Week 16 loss",
+"url": "https://sports.yahoo.com/nfl/articles/matthew-stafford-struggles-week-16-041759774.html"
+},
+{
+"id": "YAHOO-ramsvsseahawksfinalscoreplayoffhopesallbutcrushed",
+"t": "2026-12-26 12:17",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams vs. Seahawks final score: Playoff hopes all but crushed",
+"url": "https://sports.yahoo.com/nfl/articles/rams-vs-seahawks-final-score-041754857.html"
+},
+{
+"id": "YAHOO-whatseahawkswinoverramsmeansforplayoffpictureinweek16",
+"t": "2026-12-26 12:17",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "What Seahawks win over Rams means for playoff picture in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/seahawks-win-over-rams-means-041734468.html"
+},
+{
+"id": "YAHOO-ramsstudsanddudsmatthewstaffordseanmcvayfalterincrushingchristmasdaylo",
+"t": "2026-12-26 12:16",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams studs and duds: Matthew Stafford, Sean McVay falter in crushing Christmas Day loss to Seahawks",
+"url": "https://sports.yahoo.com/nfl/articles/rams-studs-duds-matthew-stafford-041644567.html"
+},
+{
+"id": "YAHOO-zairefranklinsayshesneverplayeddirtyhasreceivedthreatsafterkylemonanga",
+"t": "2026-12-26 12:15",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Zaire Franklin says he's 'never played dirty,' has received threats after Kyle Monangai injury",
+"url": "https://sports.yahoo.com/nfl/articles/zaire-franklin-says-hes-never-041548311.html"
+},
+{
+"id": "YAHOO-patbryantiiongameendingfumbleicantletithauntme",
+"t": "2026-12-26 12:05",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Pat Bryant II on game-ending fumble: \"I can't let it haunt me\"",
+"url": "https://sports.yahoo.com/nfl/articles/pat-bryant-ii-game-ending-040542124.html"
+},
+{
+"id": "YAHOO-walkerkesslersayslakerswerepunkdinchristmasdaylossto76ers",
+"t": "2026-12-26 12:03",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Walker Kessler says Lakers were ‘punk’d’ in Christmas Day loss to 76ers",
+"url": "https://sports.yahoo.com/nba/articles/walker-kessler-says-lakers-were-040355392.html"
+},
+{
+"id": "YAHOO-thunderbeattimberwolves114107behindhotshootingbackcourtmatesgilgeousal",
+"t": "2026-12-26 11:57",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Thunder beat Timberwolves 114-107 behind hot-shooting backcourt mates Gilgeous-Alexander and McCain",
+"url": "https://sports.yahoo.com/nba/articles/thunder-beat-timberwolves-114-107-035731747.html"
+},
+{
+"id": "YAHOO-stevekerrpraiseshellofatradethatwarriorsshouldhavemade",
+"t": "2026-12-26 11:51",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Steve Kerr praises ‘hell of a trade’ that Warriors should have made",
+"url": "https://sports.yahoo.com/nba/articles/steve-kerr-praises-hell-trade-035146588.html"
+},
+{
+"id": "YAHOO-bronnyjamesjrgetshistoriconeononewinoverlebroninlakerslossto76ers",
+"t": "2026-12-26 11:49",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bronny James Jr. gets historic one-on-one win over LeBron in Lakers' loss to 76ers",
+"url": "https://sports.yahoo.com/nba/articles/bronny-james-jr-gets-historic-034925888.html"
+},
+{
+"id": "YAHOO-packersclinchlastplaceinnfcnorthforthefirsttimesince2005",
+"t": "2026-12-26 11:43",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Packers clinch last place in NFC North for the first time since 2005",
+"url": "https://sports.yahoo.com/nfl/articles/packers-clinch-last-place-nfc-034350384.html"
+},
+{
+"id": "YAHOO-lakerscoachtakesblameforembarrassingpartoflossto76ers",
+"t": "2026-12-26 11:42",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Lakers coach takes blame for ‘embarrassing’ part of loss to 76ers",
+"url": "https://sports.yahoo.com/nba/articles/lakers-coach-takes-blame-embarrassing-034204430.html"
+},
+{
+"id": "YAHOO-lebronjamesreflectsonlakerslegacyafteremotionalreturntola",
+"t": "2026-12-26 11:41",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "LeBron James reflects on Lakers legacy after emotional return to LA",
+"url": "https://sports.yahoo.com/nba/articles/lebron-james-reflects-lakers-legacy-034132207.html"
+},
+{
+"id": "YAHOO-afterramsfailedqbsneakjaxonsmithnjigbascorestogiveseahawks1710lead",
+"t": "2026-12-26 11:40",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "After Rams failed QB sneak, Jaxon Smith-Njigba scores to give Seahawks 17-10 lead",
+"url": "https://sports.yahoo.com/nfl/articles/rams-failed-qb-sneak-jaxon-034031918.html"
+},
+{
+"id": "YAHOO-trevorlawrenceopensuponlifewithsecondchildgotourboy",
+"t": "2026-12-26 11:32",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Trevor Lawrence opens up on life with second child: ‘Got our boy’",
+"url": "https://sports.yahoo.com/nfl/articles/trevor-lawrence-opens-life-second-033253198.html"
+},
+{
+"id": "YAHOO-whylebronjameshistoricmomentonchristmasdaywithbronnyalmostdidnthappen",
+"t": "2026-12-26 11:30",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Why LeBron James’ historic moment on Christmas Day with Bronny almost didn’t happen",
+"url": "https://sports.yahoo.com/nba/articles/why-lebron-james-historic-moment-033004797.html"
+},
+{
+"id": "YAHOO-nflsaturdayweek16previewvikingscanclinchplayoffberthvsdesperatecommand",
+"t": "2026-12-26 11:15",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL Saturday Week 16 preview: Vikings can clinch playoff berth vs. desperate Commanders",
+"url": "https://sports.yahoo.com/nfl/article/nfl-saturday-week-16-preview-vikings-can-clinch-playoff-berth-vs-desperate-commanders-031540178.html"
+},
+{
+"id": "YAHOO-swansonlebronwantedtobemoreappreciatedinlalukadoncicisshowinghowyouear",
+"t": "2026-12-26 11:14",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Swanson: LeBron wanted to be more appreciated in L.A. Luka Doncic is showing how you earn it",
+"url": "https://sports.yahoo.com/nba/articles/swanson-lebron-wanted-more-appreciated-031459613.html"
+},
+{
+"id": "YAHOO-bucksterminategarytrentjrcontractisareturntoportlandnext",
+"t": "2026-12-26 11:12",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bucks terminate Gary Trent Jr. contract. Is a return to Portland next?",
+"url": "https://sports.yahoo.com/nba/articles/bucks-terminate-gary-trent-jr-031230136.html"
+},
+{
+"id": "YAHOO-nflpredictionstitanslooktowinsecondinarowagainsttheraiders",
+"t": "2026-12-26 11:09",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL predictions: Titans look to win second in a row against the Raiders",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-predictions-titans-look-win-030951794.html"
+},
+{
+"id": "YAHOO-micahparsonsdidnttalktoreportersafterlosstobears",
+"t": "2026-12-26 11:07",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Micah Parsons didn't talk to reporters after loss to Bears",
+"url": "https://sports.yahoo.com/nfl/articles/micah-parsons-didnt-talk-reporters-030757635.html"
+},
+{
+"id": "YAHOO-lebronjamesgiftsaustinreavesspecialchristmaspresentafterlakerslossto76",
+"t": "2026-12-26 11:04",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "LeBron James gifts Austin Reaves special Christmas present after Lakers loss to 76ers",
+"url": "https://sports.yahoo.com/nba/articles/lebron-james-gifts-austin-reaves-030415467.html"
+},
+{
+"id": "YAHOO-ramsseahawkstied1010athalftimeonchristmasnight",
+"t": "2026-12-26 10:47",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams, Seahawks tied 10-10 at halftime on Christmas night",
+"url": "https://sports.yahoo.com/nfl/articles/rams-seahawks-tied-10-10-024717058.html"
+},
+{
+"id": "YAHOO-shameonlakersfanslebronjamesdeservedmoreloveinhisreturntola",
+"t": "2026-12-26 10:37",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Shame on Lakers fans: LeBron James deserved more love in his return to LA",
+"url": "https://sports.yahoo.com/nba/articles/shame-lakers-fans-lebron-james-023713633.html"
+},
+{
+"id": "YAHOO-howtowatchwarriorsvsnuggets",
+"t": "2026-12-26 10:30",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "How to watch Warriors vs. Nuggets",
+"url": "https://sports.yahoo.com/nba/articles/watch-warriors-vs-nuggets-023000647.html"
+},
+{
+"id": "YAHOO-isstephcurryplayingtodaystatusfornuggetswarriorschristmasgame",
+"t": "2026-12-26 10:29",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Is Steph Curry playing today? Status for Nuggets-Warriors Christmas game",
+"url": "https://sports.yahoo.com/nba/articles/steph-curry-playing-today-status-022922383.html"
+},
+{
+"id": "YAHOO-bearsevisceratezairefranklinfordirtyplaythatinjuredkylemonangaiwhatare",
+"t": "2026-12-26 10:28",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bears eviscerate Zaire Franklin for ‘dirty’ play that injured Kyle Monangai: ‘What are you doing, bro?’",
+"url": "https://sports.yahoo.com/nfl/articles/bears-eviscerate-zaire-franklin-dirty-022837165.html"
+},
+{
+"id": "YAHOO-lebronjamesbronnyjamesmakenbahistoryasfirstfathersonduotofaceoffinagam",
+"t": "2026-12-26 10:19",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "LeBron James, Bronny James make NBA history as first father-son duo to face off in a game: 'It was pretty special'",
+"url": "https://sports.yahoo.com/nba/breaking-news/article/lebron-james-bronny-james-make-nba-history-as-first-father-son-duo-to-face-off-in-a-game-it-was-pretty-special-021921565.html"
+},
+{
+"id": "YAHOO-ramsvsseahawksgamechatforweek16",
+"t": "2026-12-26 10:11",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams vs. Seahawks Game chat for Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/rams-vs-seahawks-game-chat-021136769.html"
+},
+{
+"id": "YAHOO-joshallengetsrevengeonbroncosjaquanmcmillianwithunrealtouchdowninbills",
+"t": "2026-12-26 10:10",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Josh Allen gets revenge on Broncos, Ja’Quan McMillian with unreal touchdown in Bills thriller",
+"url": "https://sports.yahoo.com/nfl/articles/josh-allen-gets-revenge-broncos-021014563.html"
+},
+{
+"id": "YAHOO-nflpredictionsjetslooktoruinthepatriotsholidayseason",
+"t": "2026-12-26 10:09",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL predictions: Jets look to ruin the Patriots’ holiday season",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-predictions-jets-look-ruin-020916022.html"
+},
+{
+"id": "YAHOO-winnersandlosersfromthedenverbroncos2420losstothebuffalobills",
+"t": "2026-12-26 09:59",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Winners and Losers from the Denver Broncos’ 24-20 loss to the Buffalo Bills",
+"url": "https://sports.yahoo.com/nfl/articles/winners-losers-denver-broncos-24-015950516.html"
+},
+{
+"id": "ESPN-followliveramsholdleadafterblakecorumstdrush",
+"t": "2026-12-26 09:58",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Follow live: Rams hold lead after Blake Corum's TD rush",
+"url": "https://www.espn.com/nfl/story/_/id/50876017/week-16-highlights-best-plays-touchdowns-2026"
+},
+{
+"id": "YAHOO-zairefranklindeniescheapshotonkylemonangai",
+"t": "2026-12-26 09:54",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Zaire Franklin denies cheap shot on Kyle Monangai",
+"url": "https://sports.yahoo.com/nfl/articles/zaire-franklin-denies-cheap-shot-015430139.html"
+},
+{
+"id": "YAHOO-highlightsvictorwembanyamaexplodesfor41pointstoleadthespurspasttheknic",
+"t": "2026-12-26 09:54",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Highlights: Victor Wembanyama explodes for 41 points to lead the Spurs past the Knicks",
+"url": "https://sports.yahoo.com/nba/articles/highlights-victor-wembanyama-explodes-41-015405396.html"
+},
+{
+"id": "YAHOO-sixersbellringerlesantagiftsphillyamuchneededwinmakesnbahistorywithbro",
+"t": "2026-12-26 09:46",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Sixers Bell Ringer: LeSanta gifts Philly a much-needed win, makes NBA history with Bronny",
+"url": "https://sports.yahoo.com/nba/articles/sixers-bell-ringer-lesanta-gifts-014630280.html"
+},
+{
+"id": "ROTO-dariusgarlandsidelinedforsaturday",
+"t": "2026-12-26 09:44",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Darius Garland: Sidelined for Saturday",
+"url": "https://www.rotowire.com/basketball/player/darius-garland-4749",
+"blurb": "Garland (ankle) is listed as out for Saturday's game versus Memphis.",
+"status": "out"
+},
+{
+"id": "YAHOO-lebronbronnyjamesmakehistoryagaininchristmasdayspectacle",
+"t": "2026-12-26 09:41",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "LeBron, Bronny James make history — again — in Christmas Day spectacle",
+"url": "https://sports.yahoo.com/nba/articles/lebron-bronny-james-history-again-014122901.html"
+},
+{
+"id": "YAHOO-khalilshakirsurpasses100yardmarkinweek16",
+"t": "2026-12-26 09:40",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Khalil Shakir surpasses 100-yard mark in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/khalil-shakir-surpasses-100-yard-014011922.html"
+},
+{
+"id": "YAHOO-ramstakeadvantageofseahawkspenaltiesscoreforearly70lead",
+"t": "2026-12-26 09:32",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams take advantage of Seahawks penalties, score for early 7-0 lead",
+"url": "https://sports.yahoo.com/nfl/articles/rams-advantage-seahawks-penalties-score-013213995.html"
+},
+{
+"id": "YAHOO-lebronjamesleads76erspastlakers126104andevenguardsbronnyinhislareturn",
+"t": "2026-12-26 09:30",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "LeBron James leads 76ers past Lakers 126-104 and even guards Bronny in his LA return",
+"url": "https://sports.yahoo.com/nba/articles/lebron-james-leads-76ers-past-013040113.html"
+},
+{
+"id": "ESPN-billsclearpathtono1seedwiththrillingwinoverbroncos",
+"t": "2026-12-26 09:27",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Bills clear path to No. 1 seed with thrilling win over Broncos",
+"url": "https://www.espn.com/nfl/story/_/id/50880329/broncos-bills-christmas-day-afc-top-seed"
+},
+{
+"id": "YAHOO-joshallenbillsgivebroncostasteoftheirownmedicinebymakingwinningplaysla",
+"t": "2026-12-26 09:26",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Josh Allen, Bills give Broncos taste of their own medicine by making winning plays late",
+"url": "https://sports.yahoo.com/nfl/articles/josh-allen-bills-broncos-taste-012600387.html"
+},
+{
+"id": "YAHOO-jonahcolemanheldincheckbybuffalo",
+"t": "2026-12-26 09:25",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jonah Coleman held in check by Buffalo",
+"url": "https://sports.yahoo.com/nfl/articles/jonah-coleman-held-check-buffalo-012511374.html"
+},
+{
+"id": "YAHOO-thebillshaveneverwon14gamesbuttheyreonthecuspafterwin13",
+"t": "2026-12-26 09:24",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "The Bills have never won 14 games, but they’re on the cusp after win 13",
+"url": "https://sports.yahoo.com/nfl/articles/bills-never-won-14-games-012446472.html"
+},
+{
+"id": "ESPN-livetrackingthenflplayoffpictureupdatedchancestomakethepostseasonwindi",
+"t": "2026-12-26 09:21",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Live tracking the NFL playoff picture: Updated chances to make the postseason, win divisions",
+"url": "https://www.espn.com/espn/feature/story/_/id/50725352/2026-nfl-playoff-live-bracket-projections-seed-chances"
+},
+{
+"id": "ESPN-clinchingscenarioswhichteamscansecureapostseasonberthinweek16",
+"t": "2026-12-26 09:21",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Clinching scenarios: Which teams can secure a postseason berth in Week 16?",
+"url": "https://www.espn.com/nfl/story/_/id/50850102/nfl-playoff-picture-2026-clinching-scenarios-week-16"
+},
+{
+"id": "ESPN-nflsaturdayinactiveswatchchasebrownquestionable",
+"t": "2026-12-26 09:21",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "NFL Saturday inactives watch: Chase Brown questionable",
+"url": "https://www.espn.com/fantasy/football/story/_/page/FFSundayInactives-50858086/fantasy-football-injuries-nfl-week-16-inactive-active"
+},
+{
+"id": "ESPN-startfourplayerssitfourplayersthemovesyouneedtomakeinthesemifinals",
+"t": "2026-12-26 09:21",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Start four players, sit four players: The moves you need to make in the semifinals",
+"url": "https://www.espn.com/fantasy/football/story/_/id/50868562/fantasy-football-playoffs-semifinal-start-sit-nfl-week-16"
+},
+{
+"id": "YAHOO-bonixtops300yardsinweek16loss",
+"t": "2026-12-26 09:20",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bo Nix tops 300 yards in Week 16 loss",
+"url": "https://sports.yahoo.com/nfl/articles/bo-nix-tops-300-yards-012001453.html"
+},
+{
+"id": "ESPN-ourguidetonflweek16gamesmatchuppreviewspredictionspicksandnuggets",
+"t": "2026-12-26 09:16",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Our guide to NFL Week 16 games: Matchup previews, predictions, picks and nuggets",
+"url": "https://www.espn.com/nfl/story/_/id/50849746/week-16-picks-predictions-schedule-fantasy-odds-2026"
+},
+{
+"id": "YAHOO-wherethebroncosstandintheafcplayoffpictureafterweek16",
+"t": "2026-12-26 09:15",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Where the Broncos stand in the AFC playoff picture after Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/where-broncos-stand-afc-playoff-011534700.html"
+},
+{
+"id": "YAHOO-seattleseahawksvslosangelesramschristmasnightopenthread",
+"t": "2026-12-26 09:15",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Seattle Seahawks vs. Los Angeles Rams, Christmas night open thread",
+"url": "https://sports.yahoo.com/nfl/articles/seattle-seahawks-vs-los-angeles-011501983.html"
+},
+{
+"id": "ESPN-bearsclinchplayoffberthwithwildwinoverpackers",
+"t": "2026-12-26 09:15",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Bears clinch playoff berth with wild win over Packers",
+"url": "https://www.espn.com/nfl/story/_/id/50878714/bears-caleb-williams-packers-jordan-love"
+},
+{
+"id": "YAHOO-lebron76ersspoillukalesslakerschristmaswithblowoutloss",
+"t": "2026-12-26 09:12",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "LeBron, 76ers spoil Luka-less Lakers’ Christmas with blowout loss",
+"url": "https://sports.yahoo.com/nba/articles/lebron-76ers-spoil-luka-less-011216221.html"
+},
+{
+"id": "ESPN-nbachristmasgamesreasonsforhopeconcernfor10contenders",
+"t": "2026-12-26 09:11",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "NBA Christmas games: Reasons for hope, concern for 10 contenders",
+"url": "https://www.espn.com/nba/story/_/id/50850095/christmas-lessons-contenders-hope-concern"
+},
+{
+"id": "YAHOO-didthepatriotsplayoffoutlookchangeonfriday",
+"t": "2026-12-26 09:10",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Did the Patriots’ playoff outlook change on Friday?",
+"url": "https://sports.yahoo.com/nfl/articles/did-patriots-playoff-outlook-change-011053725.html"
+},
+{
+"id": "YAHOO-nflpredictionscanfalconsovercomeinjuriesagainstbucs",
+"t": "2026-12-26 09:07",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL predictions: Can Falcons overcome injuries against Bucs?",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-predictions-falcons-overcome-injuries-010728198.html"
+},
+{
+"id": "YAHOO-instantreactionbroncoslosetobillsinaheartbreakeronchristmas",
+"t": "2026-12-26 09:05",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Instant reaction: Broncos lose to Bills in a heartbreaker on Christmas",
+"url": "https://sports.yahoo.com/nfl/articles/instant-reaction-broncos-lose-bills-010556999.html"
+},
+{
+"id": "YAHOO-whatpackerschristmasdaylosstobearsmeansforramsplayoffchances",
+"t": "2026-12-26 09:05",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "What Packers’ Christmas Day loss to Bears means for Rams’ playoff chances",
+"url": "https://sports.yahoo.com/nfl/articles/packers-christmas-day-loss-bears-010553530.html"
+},
+{
+"id": "ESPN-santadonciclukasurpriseslakersarenastaffwithchristmasnoteandgiftcard",
+"t": "2026-12-26 09:05",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Santa Doncic: Luka surprises Lakers' arena staff with Christmas note and gift card",
+"url": "https://www.espn.com/nba/story/_/id/50879890/luka-doncic-lakers-staff-christmas-gift"
+},
+{
+"id": "ESPN-outwiththeoldclipperscreateholidaystockingsoutoffansjerseys",
+"t": "2026-12-26 09:05",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Out with the old: Clippers create holiday stockings out of fans' jerseys",
+"url": "https://www.espn.com/nba/story/_/id/50862918/la-clippers-old-jerseys-holiday-stockings"
+},
+{
+"id": "YAHOO-buffalobillsstockreportinhugeroadwinatdenverbroncos",
+"t": "2026-12-26 09:04",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Buffalo Bills stock report in huge road win at Denver Broncos",
+"url": "https://sports.yahoo.com/nfl/articles/buffalo-bills-stock-report-huge-010450666.html"
+},
+{
+"id": "YAHOO-thebillsareincontrolfortheoneseedintheafcplayoffpicture",
+"t": "2026-12-26 09:04",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "The Bills are in control for the one seed in the AFC playoff picture",
+"url": "https://sports.yahoo.com/nfl/articles/bills-control-one-seed-afc-010447689.html"
+},
+{
+"id": "YAHOO-3thingstowatchwhenthemaverickshostthephoenixsunswithduelingwinstreakso",
+"t": "2026-12-26 09:01",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "3 things to watch when the Mavericks host the Phoenix Suns with dueling win streaks on the line",
+"url": "https://sports.yahoo.com/nba/articles/3-things-watch-mavericks-host-010100205.html"
+},
+{
+"id": "YAHOO-ramsversusseahawkslivediscussioncanmatthewstaffordkeephisteamsplayoffh",
+"t": "2026-12-26 08:59",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams versus Seahawks live discussion: Can Matthew Stafford keep his team’s playoff hopes alive?",
+"url": "https://sports.yahoo.com/nfl/articles/rams-versus-seahawks-live-discussion-005909201.html"
+},
+{
+"id": "YAHOO-nflplayoffpicturehowthebroncoscanclinchaplayoffspotinweek16",
+"t": "2026-12-26 08:55",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL playoff picture: How the Broncos can clinch a playoff spot in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-playoff-picture-broncos-clinch-190000418.html"
+},
+{
+"id": "YAHOO-nflplayoffpicturehowthebillscanclinchhomefieldinweek16",
+"t": "2026-12-26 08:55",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL playoff picture: How the Bills can clinch homefield in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-playoff-picture-bills-clinch-190000323.html"
+},
+{
+"id": "YAHOO-nflplayoffpicturewhatbillswinoverbroncosmeansinweek16",
+"t": "2026-12-26 08:54",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL playoff picture: What Bills win over Broncos means in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-playoff-picture-bills-win-005408833.html"
+},
+{
+"id": "YAHOO-billscomethroughlatebeatbroncos2420",
+"t": "2026-12-26 08:54",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bills come through late, beat Broncos 24-20",
+"url": "https://sports.yahoo.com/nfl/articles/bills-come-beat-broncos-24-005400635.html"
+},
+{
+"id": "YAHOO-nflplayoffpicture2026updatedafcandnfcstandingsbrackettiebreakersforwee",
+"t": "2026-12-26 08:50",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL Playoff Picture 2026: Updated AFC and NFC standings, bracket, tiebreakers for Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-playoff-picture-2026-updated-104804877.html"
+},
+{
+"id": "YAHOO-nflpredictionschargersvsdolphinsinweek16",
+"t": "2026-12-26 08:50",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL predictions: Chargers vs. Dolphins in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-predictions-chargers-vs-dolphins-005055616.html"
+},
+{
+"id": "YAHOO-wherearethesteelersintheafcplayoffpictureafterchristmas",
+"t": "2026-12-26 08:50",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Where are the Steelers in the AFC playoff picture after Christmas?",
+"url": "https://sports.yahoo.com/nfl/articles/where-steelers-afc-playoff-picture-005022711.html"
+},
+{
+"id": "YAHOO-billsendthebroncosstreakofonescorewinsinwildgameonchristmasday",
+"t": "2026-12-26 08:50",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bills end the Broncos streak of one-score wins in wild game on Christmas Day",
+"url": "https://sports.yahoo.com/nfl/articles/bills-end-broncos-streak-one-005014403.html"
+},
+{
+"id": "YAHOO-broncosvsbillsweek16livechristmasdayfandiscussion",
+"t": "2026-12-26 08:49",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Broncos vs. Bills: Week 16 Live Christmas Day Fan Discussion",
+"url": "https://sports.yahoo.com/nfl/articles/broncos-vs-bills-week-16-210000758.html"
+},
+{
+"id": "ROTO-alexcarusostartingversusminnesota",
+"t": "2026-12-26 08:46",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Alex Caruso: Starting versus Minnesota",
+"url": "https://www.rotowire.com/basketball/player/alex-caruso-3952",
+"blurb": "Caruso will start Friday's game against the Timberwolves, Clemente Almanza of USA Today reports.",
+"status": "in"
+},
+{
+"id": "YAHOO-kylemonangaitoundergomriafterinjury",
+"t": "2026-12-26 08:45",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Kyle Monangai to undergo MRI after injury",
+"url": "https://sports.yahoo.com/nfl/articles/kyle-monangai-undergo-mri-injury-004533183.html"
+},
+{
+"id": "YAHOO-lakersroutedbysixersinchristmasdayletdown",
+"t": "2026-12-26 08:45",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Lakers routed by Sixers in Christmas Day letdown",
+"url": "https://sports.yahoo.com/nba/articles/lakers-routed-sixers-christmas-day-004526290.html"
+},
+{
+"id": "YAHOO-kamalaharrisattendslakerschristmasdaymatchupagainst76ers",
+"t": "2026-12-26 08:44",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Kamala Harris attends Lakers’ Christmas Day matchup against 76ers",
+"url": "https://sports.yahoo.com/nba/articles/kamala-harris-attends-lakers-christmas-004409887.html"
+},
+{
+"id": "YAHOO-achristmasmiraclelebronputsonashowinhisreturntolaassixerscrushlakers",
+"t": "2026-12-26 08:43",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "A Christmas miracle! LeBron puts on a show in his return to L.A. as Sixers crush Lakers",
+"url": "https://sports.yahoo.com/nba/articles/christmas-miracle-lebron-puts-show-004349697.html"
+},
+{
+"id": "YAHOO-joshkushnerattendschristmasdaymatchupbetweenlakersand76ers",
+"t": "2026-12-26 08:39",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Josh Kushner attends Christmas Day matchup between Lakers and 76ers",
+"url": "https://sports.yahoo.com/nba/articles/josh-kushner-attends-christmas-day-003952873.html"
+},
+{
+"id": "YAHOO-raidersprovidecriticalupdateonsuperstaredgerusher",
+"t": "2026-12-26 08:38",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Raiders provide critical update on superstar edge rusher",
+"url": "https://sports.yahoo.com/nfl/articles/raiders-critical-superstar-edge-rusher-003848870.html"
+},
+{
+"id": "YAHOO-seahawksvsramsnflchristmasdaylivediscussionandgamethread",
+"t": "2026-12-26 08:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Seahawks vs. Rams, NFL Christmas Day live discussion and game thread",
+"url": "https://sports.yahoo.com/nfl/articles/seahawks-vs-rams-nfl-christmas-003000911.html"
+},
+{
+"id": "YAHOO-matthewstaffordreuniteswitholdrunningmateaheadoframsseahawkschristmasd",
+"t": "2026-12-26 08:28",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Matthew Stafford reunites with old running mate ahead of Rams-Seahawks Christmas Day showdown",
+"url": "https://sports.yahoo.com/nfl/articles/matthew-stafford-reunites-old-running-002840933.html"
+},
+{
+"id": "YAHOO-bhayshultutenwillplayinweek16",
+"t": "2026-12-26 08:27",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bhayshul Tuten will play in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/bhayshul-tuten-play-week-16-002757149.html"
+},
+{
+"id": "ROTO-laurimarkkanenquestionableforsaturday",
+"t": "2026-12-26 08:22",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Lauri Markkanen: Questionable for Saturday",
+"url": "https://www.rotowire.com/basketball/player/lauri-markkanen-4119",
+"blurb": "Markkanen (calf) is listed as questionable for Saturday's game versus Indiana.",
+"status": "doubt"
+},
+{
+"id": "YAHOO-warriorstopchristmaswishisonethingtheycanthave",
+"t": "2026-12-26 08:20",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Warriors’ top Christmas wish is one thing they can’t have",
+"url": "https://sports.yahoo.com/nba/articles/warriors-top-christmas-wish-one-002017200.html"
+},
+{
+"id": "YAHOO-tatumscores30pointstocarrycelticsto13185routoverheatinabattleofeaststo",
+"t": "2026-12-26 08:17",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Tatum scores 30 points to carry Celtics to 131-85 rout over Heat in a battle of East’s top teams",
+"url": "https://sports.yahoo.com/nba/articles/tatum-scores-30-points-carry-001754010.html"
+},
+{
+"id": "ROTO-jusufnurkicquestionableagainstpacers",
+"t": "2026-12-26 08:16",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Jusuf Nurkic: Questionable against Pacers",
+"url": "https://www.rotowire.com/basketball/player/jusuf-nurkic-3580",
+"blurb": "Nurkic is questionable for Saturday's game against the Pacers due to a right foot injury.",
+"status": "doubt"
+},
+{
+"id": "YAHOO-trevorlawrenceclearedforweek16",
+"t": "2026-12-26 08:16",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Trevor Lawrence cleared for Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/trevor-lawrence-cleared-week-16-001620158.html"
+},
+{
+"id": "YAHOO-chicagobearsfinallyhaveanotherteambuiltforlongtermsuccessopinion",
+"t": "2026-12-26 08:12",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Chicago Bears finally have another team built for long-term success | Opinion",
+"url": "https://sports.yahoo.com/nfl/articles/chicago-bears-finally-another-team-001250065.html"
+},
+{
+"id": "ESPN-trenttosignwithblazersafterbeingreleasedbybuckssourcessay",
+"t": "2026-12-26 08:09",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Trent to sign with Blazers after being released by Bucks, sources say",
+"url": "https://www.espn.com/nba/story/_/id/50879867/sources-trent-sign-blazers-release-bucks"
+},
+{
+"id": "ESPN-wembybattlesthroughphysicalknickswith41silencesmsginclutch",
+"t": "2026-12-26 08:09",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Wemby battles through physical Knicks with 41, silences MSG in clutch",
+"url": "https://www.espn.com/nba/story/_/id/50880361/wemby-battles-physical-knicks-defense-clutch-win"
+},
+{
+"id": "ESPN-celticsrunregularseasonwinstreakto11withblowoutvictoryoverheat",
+"t": "2026-12-26 08:09",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Celtics run regular-season win streak to 11 with blowout victory over Heat",
+"url": "https://www.espn.com/nba/story/_/id/50880221/celtics-run-win-streak-11-blowout-win-heat"
+},
+{
+"id": "ESPN-katsurprisedbytimingofknicksextensionhappytostaywithbrotherbrunson",
+"t": "2026-12-26 08:09",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "KAT 'surprised' by timing of Knicks' extension; happy to stay with 'brother' Brunson",
+"url": "https://www.espn.com/nba/story/_/id/50880554/knicks-towns-surprised-timing-contract-extension"
+},
+{
+"id": "ESPN-sourcesderozannuggetsexploringsplitamidfrustrationoverhisrole",
+"t": "2026-12-26 08:09",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Sources: DeRozan, Nuggets exploring split amid frustration over his role",
+"url": "https://www.espn.com/nba/story/_/id/50875643/demar-derozan-nuggets-exploring-split-amid-reduced-role"
+},
+{
+"id": "ESPN-durantsportingkd19sopentoreconciliationwithnike",
+"t": "2026-12-26 08:09",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Durant, sporting KD19s, open to reconciliation with Nike",
+"url": "https://www.espn.com/nba/story/_/id/50871145/kevin-durant-says-heart-nike-all-s-days-terminated-deal"
+},
+{
+"id": "ESPN-lakerssuedinpreemptivemovebycharterspectrumsportsnet",
+"t": "2026-12-26 08:09",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Lakers sued in preemptive move by Charter, Spectrum SportsNet",
+"url": "https://www.espn.com/nba/story/_/id/50871492/lakers-sued-charter-spectrum-sportsnet-2-others-tv-rights"
+},
+{
+"id": "ESPN-powerrankingstheholidaywishlistforeachofthe30teams",
+"t": "2026-12-26 08:09",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "📈 Power Rankings: The holiday wish list for each of the 30 teams",
+"url": "https://www.espn.com/nba/story/_/id/50861617/nba-power-rankings-holiday-wish-list-every-team"
+},
+{
+"id": "ROTO-bhayshultutensettoplayinweek16",
+"t": "2026-12-26 08:07",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Bhayshul Tuten: Set to play in Week 16",
+"url": "https://www.rotowire.com/football/player/bhayshul-tuten-18524",
+"blurb": "Tuten (ankle/foot) doesn't have a designation for Sunday's contest at Dallas.",
+"status": ""
+},
+{
+"id": "YAHOO-broncostake1710leadonpatbryanttouchdowncatch",
+"t": "2026-12-26 08:07",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Broncos take 17-10 lead on Pat Bryant touchdown catch",
+"url": "https://sports.yahoo.com/nfl/articles/broncos-17-10-lead-pat-000741719.html"
+},
+{
+"id": "YAHOO-ramsvsseahawksliveupdatesinactiveswheretowatchmatthewstaffordsamdarnol",
+"t": "2026-12-26 08:05",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rams vs. Seahawks live updates, inactives, where to watch: Matthew Stafford, Sam Darnold close out Christmas Day slate in primetime; Joe Mixon to start",
+"url": "https://sports.yahoo.com/nfl/live/seahawks-rams-score-live-updates-highlights-stats-week-16-christmas-000506278.html"
+},
+{
+"id": "YAHOO-jaxonsmithnjigbaemanuelwilsonhelpseahawksmoveclosertoplayoffsputramson",
+"t": "2026-12-26 08:05",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jaxon Smith-Njigba, Emanuel Wilson help Seahawks move closer to playoffs, put Rams on brink of elimination from postseason race",
+"url": "https://sports.yahoo.com/nfl/live/seahawks-rams-score-live-updates-highlights-stats-week-16-christmas-000506278.html"
+},
+{
+"id": "YAHOO-zairefranklinrevealshisfamilyisgettingthreatsaftercontroversialkylemon",
+"t": "2026-12-26 08:04",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Zaire Franklin reveals his family is getting threats after controversial Kyle Monangai play",
+"url": "https://sports.yahoo.com/nfl/articles/zaire-franklin-reveals-family-getting-000402033.html"
+},
+{
+"id": "YAHOO-subtlepleasshowstephcurrywarriorsleadersareachingforarosterboost",
+"t": "2026-12-26 08:03",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Subtle pleas show Steph Curry, Warriors' leaders are aching for a roster boost",
+"url": "https://sports.yahoo.com/nba/articles/subtle-pleas-show-steph-curry-000345276.html"
+},
+{
+"id": "YAHOO-lebronjamesfuelsfanspassioninfirstgamebackagainstlakers",
+"t": "2026-12-26 08:01",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "LeBron James fuels fans’ passion in first game back against Lakers",
+"url": "https://sports.yahoo.com/nba/articles/lebron-james-fuels-fans-passion-000142174.html"
+},
+{
+"id": "YAHOO-washingtoncommandersvsminnesotavikingsnflweek16gamechatandlivediscussi",
+"t": "2026-12-26 08:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Washington Commanders vs Minnesota Vikings: NFL Week 16 game chat and live discussion",
+"url": "https://sports.yahoo.com/nfl/articles/washington-commanders-vs-minnesota-vikings-000000825.html"
+},
+{
+"id": "YAHOO-fanaticssportsbookpromocodeyahoo26startyourbonusesupto1000withramsatse",
+"t": "2026-12-26 08:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Fanatics Sportsbook Promo Code YAHOO26: Start Your Bonuses Up To $1,000 With Rams At Seahawks",
+"url": "https://sports.yahoo.com/betting/promos/article/fanatics-sportsbook-promo-code-yahoo26-start-your-bonuses-up-to-1000-with-rams-at-seahawks-000000541.html"
+},
+{
+"id": "YAHOO-buffalobillswrdjmooresufferskneeinjuryagainstdenverbroncos",
+"t": "2026-12-26 07:57",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Buffalo Bills WR DJ Moore suffers knee injury against Denver Broncos",
+"url": "https://sports.yahoo.com/nfl/articles/buffalo-bills-wr-dj-moore-235730526.html"
+},
+{
+"id": "YAHOO-knicksmikebrowntakesaimatrefereesoverwidefreethrowdiscrepancyhardtoove",
+"t": "2026-12-26 07:51",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Knicks’ Mike Brown takes aim at referees over wide free-throw discrepancy: ‘Hard to overcome’",
+"url": "https://sports.yahoo.com/nba/articles/knicks-mike-brown-takes-aim-235154510.html"
+},
+{
+"id": "ROTO-calebwilsonquestionableforsaturday",
+"t": "2026-12-26 07:50",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Caleb Wilson: Questionable for Saturday",
+"url": "https://www.rotowire.com/basketball/player/caleb-wilson-6926",
+"blurb": "Wilson (hand) is listed as questionable for Saturday's game against Detroit.",
+"status": "doubt"
+},
+{
+"id": "YAHOO-broncosvsbillsthirdquarterrecap",
+"t": "2026-12-26 07:49",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Broncos vs. Bills third quarter recap",
+"url": "https://sports.yahoo.com/nfl/articles/broncos-vs-bills-third-quarter-234920047.html"
+},
+{
+"id": "YAHOO-lakerspayhomagetolebronjameswithtributevideoinreturntola",
+"t": "2026-12-26 07:48",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Lakers pay homage to LeBron James with tribute video in return to LA",
+"url": "https://sports.yahoo.com/nba/articles/lakers-pay-homage-lebron-james-234841768.html"
+},
+{
+"id": "YAHOO-broncosclosewithin109afterdjmoorefumble",
+"t": "2026-12-26 07:45",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Broncos close within 10-9 after DJ Moore fumble",
+"url": "https://sports.yahoo.com/nfl/articles/broncos-close-within-10-9-234537732.html"
+},
+{
+"id": "ESPN-packersfranklinadamanthedidnottrytoinjurebearsrbmonangai",
+"t": "2026-12-26 07:45",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Packers' Franklin adamant he did not try to injure Bears RB Monangai",
+"url": "https://www.espn.com/nfl/story/_/id/50880467/packers-franklin-adamant-did-not-try-injure-monangai"
+},
+{
+"id": "ESPN-receiversevanssamuelamongfour49ersruledoutvschiefsonsunday",
+"t": "2026-12-26 07:45",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Receivers Evans, Samuel among four 49ers ruled out vs. Chiefs on Sunday",
+"url": "https://www.espn.com/nfl/story/_/id/50879937/receivers-evans-samuel-four-49ers-ruled-sunday"
+},
+{
+"id": "ESPN-schottenheimercowboysscoutteamcardsfoundnotgameplan",
+"t": "2026-12-26 07:45",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Schottenheimer: Cowboys' scout team cards found, not game plan",
+"url": "https://www.espn.com/nfl/story/_/id/50880331/schottenheimer-cowboys-scout-team-cards-found-not-game-plan"
+},
+{
+"id": "ESPN-falconswithoutstarrbrobinsonwrlondonvsbuccaneers",
+"t": "2026-12-26 07:45",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Falcons without star RB Robinson, WR London vs. Buccaneers",
+"url": "https://www.espn.com/nfl/story/_/id/50879618/falcons-star-rb-robinson-wr-london-vs-buccaneers"
+},
+{
+"id": "ESPN-lionsstbrownhopestoplaythroughbrokenribwithnfcnorthupforgrabs",
+"t": "2026-12-26 07:45",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Lions' St. Brown hopes to play through broken rib with NFC North up for grabs",
+"url": "https://www.espn.com/nfl/story/_/id/50875230/lions-amon-ra-st-brown-hopes-play-broken-rib-vs-giants"
+},
+{
+"id": "ESPN-seahawksrbmixontoplayforfirsttimein23monthsvsrams",
+"t": "2026-12-26 07:45",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Seahawks RB Mixon to play for first time in 23 months vs. Rams",
+"url": "https://www.espn.com/nfl/story/_/id/50880005/seahawks-elevate-mixon-practice-squad-play-vs-rams"
+},
+{
+"id": "ESPN-bearsrookiecenterjonesmakesfirstnflstartreplacingstrugglingbradbury",
+"t": "2026-12-26 07:45",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Bears rookie center Jones makes first NFL start, replacing struggling Bradbury",
+"url": "https://www.espn.com/nfl/story/_/id/50879280/bears-center-jones-replaces-bradbury-makes-first-nfl-start"
+},
+{
+"id": "ESPN-packersparsonsgoesgrinchmodestandsfirmlyinantisantacamp",
+"t": "2026-12-26 07:45",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Packers' Parsons goes Grinch mode, stands firmly in anti-Santa camp",
+"url": "https://www.espn.com/nfl/story/_/id/50878816/packers-micah-parsons-goes-grinch-reaffirms-anti-santa"
+},
+{
+"id": "ESPN-fromgolfcartstodinosaurboneswhyholidaygiftexchangesareamarqueeevent",
+"t": "2026-12-26 07:45",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "🎁 From golf carts to dinosaur bones: Why holiday gift exchanges are a marquee event",
+"url": "https://www.espn.com/nfl/story/_/id/50860995/nfl-holiday-gift-exchanges-christmas-presents"
+},
+{
+"id": "ESPN-brownsrbjudkinstoreturnfrom2gameabsencevsravens",
+"t": "2026-12-26 07:45",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Browns RB Judkins to return from 2-game absence vs. Ravens",
+"url": "https://www.espn.com/nfl/story/_/id/50879760/browns-rb-judkins-return-2-game-absence-vs-ravens"
+},
+{
+"id": "ESPN-ravenssackleadergreenruledoutvsbrownswithfootinjury",
+"t": "2026-12-26 07:45",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Ravens sack leader Green ruled out vs. Browns with foot injury",
+"url": "https://www.espn.com/nfl/story/_/id/50879594/ravens-sack-leader-green-ruled-vs-browns-foot-injury"
+},
+{
+"id": "ESPN-titansrookiewrtateruledoutvsraiderswithankleinjury",
+"t": "2026-12-26 07:45",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Titans rookie WR Tate ruled out vs. Raiders with ankle injury",
+"url": "https://www.espn.com/nfl/story/_/id/50879568/titans-rookie-wr-carnell-tate-ruled-ankle-injury"
+},
+{
+"id": "ESPN-cardinalsrblovetoplaywillbeonsnapcountvssaints",
+"t": "2026-12-26 07:45",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Cardinals RB Love to play, will be on snap count vs. Saints",
+"url": "https://www.espn.com/nfl/story/_/id/50879364/cardinals-rb-jeremiyah-love-play-play-count"
+},
+{
+"id": "YAHOO-billsreceiverdjmoorelimpsofffieldreturnstocatchgamewinningtouchdownvsb",
+"t": "2026-12-26 07:42",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bills receiver DJ Moore limps off field, returns to catch game-winning touchdown vs. Broncos",
+"url": "https://sports.yahoo.com/nfl/article/bills-receiver-dj-moore-limps-off-field-returns-to-catch-game-winning-touchdown-vs-broncos-005933670.html"
+},
+{
+"id": "YAHOO-karlanthonytownsexplainsmotivationbehindtakingdiscountwithknicksextens",
+"t": "2026-12-26 07:35",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Karl-Anthony Towns explains motivation behind taking discount with Knicks extension",
+"url": "https://sports.yahoo.com/nba/articles/karl-anthony-towns-explains-motivation-233555928.html"
+},
+{
+"id": "YAHOO-billsdjmoorereturnstochristmasgamevsbroncosafterinjuryscare",
+"t": "2026-12-26 07:33",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bills' DJ Moore returns to Christmas game vs Broncos after injury scare",
+"url": "https://sports.yahoo.com/nfl/articles/dj-moore-injury-bills-wr-233354037.html"
+},
+{
+"id": "YAHOO-hereshowtowatchnuggetsvswarriorsforfreeonchristmasday2026",
+"t": "2026-12-26 07:30",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Here’s how to watch Nuggets vs. Warriors for free on Christmas Day 2026",
+"url": "https://sports.yahoo.com/nba/articles/watch-nuggets-vs-warriors-free-233000777.html"
+},
+{
+"id": "YAHOO-fanduelpromogetupto150inbonusesstartwithramsatseahawkstonight",
+"t": "2026-12-26 07:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "FanDuel Promo: Get Up To $150 In Bonuses! Start with Rams at Seahawks Tonight.",
+"url": "https://sports.yahoo.com/betting/article/fanduel-promo-get-up-to-150-in-bonuses-start-with-rams-at-seahawks-tonight-233000679.html"
+},
+{
+"id": "YAHOO-brownsvsravensweek16picksclevelandlookingfortheseasonsweep",
+"t": "2026-12-26 07:28",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Browns vs. Ravens Week 16 picks: Cleveland looking for the season sweep",
+"url": "https://sports.yahoo.com/nfl/articles/browns-vs-ravens-week-16-232801371.html"
+},
+{
+"id": "YAHOO-reportbearsconcernedaboutpossiblemclmeniscusinjuriesforkylemonangai",
+"t": "2026-12-26 07:18",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Report: Bears concerned about possible MCL, meniscus injuries for Kyle Monangai",
+"url": "https://sports.yahoo.com/nfl/articles/report-bears-concerned-possible-mcl-231853917.html"
+},
+{
+"id": "YAHOO-billsleadbroncos106athalftime",
+"t": "2026-12-26 07:11",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bills lead Broncos 10-6 at halftime",
+"url": "https://sports.yahoo.com/nfl/articles/bills-lead-broncos-10-6-231143057.html"
+},
+{
+"id": "YAHOO-broncosvsbillssecondquarterrecap",
+"t": "2026-12-26 07:07",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Broncos vs. Bills second quarter recap",
+"url": "https://sports.yahoo.com/nfl/articles/broncos-vs-bills-second-quarter-230725528.html"
+},
+{
+"id": "YAHOO-jaguarsvscowboyskeymatchupstrenchwarfareinjerryworld",
+"t": "2026-12-26 07:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jaguars vs Cowboys key matchups: trench warfare in Jerry World?",
+"url": "https://sports.yahoo.com/nfl/articles/jaguars-vs-cowboys-key-matchups-230015658.html"
+},
+{
+"id": "ROTO-kylemonangaitoundergomrionkneeinjury",
+"t": "2026-12-26 06:55",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Kyle Monangai: To undergo MRI on knee injury",
+"url": "https://www.rotowire.com/football/player/kyle-monangai-18520",
+"blurb": "Monangai will undergo an MRI on Saturday to determine the extent of the left knee injury that he suffered during Friday's 21-19 win against the Packers, Ian Rapoport of NFL Network reports. After initial testing, Monangai's ACL is intact, but the situation is less clear for his meniscus and MCL.",
+"status": ""
+},
+{
+"id": "YAHOO-wembanyamaspursstuffknicksstockingsonchristmasday",
+"t": "2026-12-26 06:52",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Wembanyama, Spurs stuff Knicks’ stockings on Christmas Day",
+"url": "https://sports.yahoo.com/nba/articles/wembanyama-spurs-stuff-knicks-stockings-225241787.html"
+},
+{
+"id": "YAHOO-jamesfirstsixerschristmasfeaturessurrealmatchupvsson",
+"t": "2026-12-26 06:36",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "James' first Sixers Christmas features ‘surreal' matchup vs. son",
+"url": "https://sports.yahoo.com/nba/articles/james-first-sixers-christmas-features-223629308.html"
+},
+{
+"id": "YAHOO-jjredickopensupaboutlebronjamesexitnothingacrimoniousaboutit",
+"t": "2026-12-26 06:30",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "JJ Redick opens up about LeBron James’ exit: ‘Nothing acrimonious about it’",
+"url": "https://sports.yahoo.com/nba/articles/jj-redick-opens-lebron-james-223055014.html"
+},
+{
+"id": "YAHOO-whatwelearnedasnuggetsspoilchristmastoforceslumpingwarriorsbelow500",
+"t": "2026-12-26 06:28",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "What we learned as Nuggets spoil Christmas to force slumping Warriors below .500",
+"url": "https://sports.yahoo.com/nba/articles/learned-nuggets-spoil-christmas-force-222825253.html"
+},
+{
+"id": "ROTO-colstonlovelandthreecatchesinreturntoaction",
+"t": "2026-12-26 06:25",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Colston Loveland: Three catches in return to action",
+"url": "https://www.rotowire.com/football/player/colston-loveland-18460",
+"blurb": "Loveland caught three of five targets for 22 yards in Friday's 21-19 win over the Packers.",
+"status": "in"
+},
+{
+"id": "YAHOO-bucksreleasegarytrentjrwhowillsignwithtrailblazers",
+"t": "2026-12-26 06:25",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bucks release Gary Trent Jr., who will sign with Trail Blazers",
+"url": "https://sports.yahoo.com/nba/articles/bucks-release-gary-trent-jr-222523230.html"
+},
+{
+"id": "YAHOO-lebronjameslahomecominggetscomplicatedchristmasreception",
+"t": "2026-12-26 06:24",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "LeBron James' LA homecoming gets complicated Christmas reception",
+"url": "https://sports.yahoo.com/nba/articles/lebron-james-la-homecoming-gets-222458764.html"
+},
+{
+"id": "ROTO-lutherburdenjustthreegrabsinwinoverpackers",
+"t": "2026-12-26 06:20",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Luther Burden: Just three grabs in win over Packers",
+"url": "https://www.rotowire.com/football/player/luther-burden-18548",
+"blurb": "Burden caught three of four targets for 22 yards in Friday's 21-19 win over Green Bay.",
+"status": ""
+},
+{
+"id": "ROTO-romeodunzegetsintoendzoneinchristmasdaywin",
+"t": "2026-12-26 06:18",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Rome Odunze: Gets into end zone in Christmas Day win",
+"url": "https://www.rotowire.com/football/player/rome-odunze-17020",
+"blurb": "Odunze caught both his targets for 16 yards and a touchdown in Friday's 21-19 win over the Packers.",
+"status": ""
+},
+{
+"id": "YAHOO-lebronjamessharescourtwithsonbronnyinhistorymakingmomentinlakers76ers",
+"t": "2026-12-26 06:15",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "LeBron James shares court with son Bronny in history-making moment in Lakers-76ers",
+"url": "https://sports.yahoo.com/nba/articles/lebron-james-shares-christmas-moment-221526064.html"
+},
+{
+"id": "YAHOO-curryschristmascataloguecatalyzesconversation",
+"t": "2026-12-26 06:07",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Curry’s Christmas catalogue catalyzes conversation",
+"url": "https://sports.yahoo.com/nba/articles/curry-christmas-catalogue-catalyzes-conversation-220730841.html"
+},
+{
+"id": "YAHOO-celticsdestroyheatinchristmasdaymatchup",
+"t": "2026-12-26 06:05",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Celtics destroy Heat in Christmas Day matchup",
+"url": "https://sports.yahoo.com/nba/articles/celtics-destroy-heat-christmas-day-220522306.html"
+},
+{
+"id": "YAHOO-celticsthrottleheatby46pointsforthenbasbiggestchristmasblowoutsince196",
+"t": "2026-12-26 06:04",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Celtics throttle Heat by 46 points for the NBA's biggest Christmas blowout since 1960",
+"url": "https://sports.yahoo.com/nba/breaking-news/article/celtics-throttle-heat-by-46-points-for-the-nbas-biggest-christmas-blowout-since-1960-220457886.html"
+},
+{
+"id": "YAHOO-lebronjamesshinesinhislareturnsendinglukalesslakerstochristmasloss",
+"t": "2026-12-26 06:02",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "LeBron James shines in his L.A. return, sending Luka-less Lakers to Christmas loss",
+"url": "https://sports.yahoo.com/nba/articles/lakers-star-luka-doncic-gives-220233285.html"
+},
+{
+"id": "YAHOO-lukadončićplayssantathankslakersarenaworkerswithchristmasgift",
+"t": "2026-12-26 05:48",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Luka Dončić plays Santa, thanks Lakers' arena workers with Christmas gift",
+"url": "https://sports.yahoo.com/nba/articles/luka-don-plays-santa-thanks-214827566.html"
+},
+{
+"id": "ROTO-savionwilliamshaulsintdinchristmaslosstochicago",
+"t": "2026-12-26 05:43",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Savion Williams: Hauls in TD in Christmas loss to Chicago",
+"url": "https://www.rotowire.com/football/player/savion-williams-18554",
+"blurb": "Williams caught six of eight targets for 105 yards and a touchdown in Friday's 21-19 loss to the Bears.",
+"status": ""
+},
+{
+"id": "YAHOO-savionwilliamssurpasses100yardmarkinweek16",
+"t": "2026-12-26 05:42",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Savion Williams surpasses 100-yard mark in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/savion-williams-surpasses-100-yard-214203279.html"
+},
+{
+"id": "YAHOO-realreasonlukadoncicmissedlebronjameslareturnrevealed",
+"t": "2026-12-26 05:40",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Real reason Luka Doncic missed LeBron James’ LA return revealed",
+"url": "https://sports.yahoo.com/nba/articles/real-reason-luka-doncic-misses-214038227.html"
+},
+{
+"id": "YAHOO-garytrentjrgettingreleasedbybuckssigningwithtrailblazersaftersalarycap",
+"t": "2026-12-26 05:37",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Gary Trent Jr. getting released by Bucks, signing with Trail Blazers after salary cap circumvention",
+"url": "https://sports.yahoo.com/nba/articles/gary-trent-jr-getting-released-213746045.html"
+},
+{
+"id": "ROTO-olliegordongoodtogosunday",
+"t": "2026-12-26 05:36",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Ollie Gordon: Good to go Sunday",
+"url": "https://www.rotowire.com/football/player/ollie-gordon-18450",
+"blurb": "Gordon (ankle) does not have an injury designation for Sunday's game against the Chargers, David Furones of the South Florida Sun Sentinel reports.",
+"status": "in"
+},
+{
+"id": "ROTO-joshjacobsbottledupbybears",
+"t": "2026-12-26 05:36",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Josh Jacobs: Bottled up by Bears",
+"url": "https://www.rotowire.com/football/player/josh-jacobs-13582",
+"blurb": "Jacobs carried the ball 16 times for 29 yards and caught two of four targets for seven yards in Friday's 21-19 loss to Chicago.",
+"status": ""
+},
+{
+"id": "ROTO-jordanlovetwotdsintoughlosstochicago",
+"t": "2026-12-26 05:33",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Jordan Love: Two TDs in tough loss to Chicago",
+"url": "https://www.rotowire.com/football/player/jordan-love-14371",
+"blurb": "Love completed 21 of 37 passes for 270 yards and two touchdowns with two interceptions in Friday's 21-19 loss to the Bears. He added four yards on his only carry.",
+"status": ""
+},
+{
+"id": "YAHOO-joshjacobshasquietoutinginweek16",
+"t": "2026-12-26 05:33",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Josh Jacobs has quiet outing in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/josh-jacobs-quiet-outing-week-213332875.html"
+},
+{
+"id": "YAHOO-lionsclinchplayoffberthduetopackersloss",
+"t": "2026-12-26 05:33",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Lions clinch playoff berth due to Packers loss",
+"url": "https://sports.yahoo.com/nfl/articles/lions-clinch-playoff-berth-due-213326217.html"
+},
+{
+"id": "YAHOO-patriotsvsjetsfridayinjuryreporttommydevitorhamondrestevensonquestiona",
+"t": "2026-12-26 05:31",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Patriots vs. Jets Friday injury report: Tommy DeVito, Rhamondre Stevenson questionable for Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/patriots-vs-jets-friday-injury-213124855.html"
+},
+{
+"id": "ROTO-keenanallenlargerrolesansevansandsamuel",
+"t": "2026-12-26 05:30",
+"sport": "NFL",
+"src": "ROTO",
+"kind": "alert",
+"title": "Keenan Allen: Larger role sans Evans and Samuel",
+"url": "https://www.rotowire.com/football/player/keenan-allen-8627",
+"blurb": "Allen should step into a larger role on offense against the Chiefs on Sunday due to the absences of both Mike Evans (Achilles) and Deebo Samuel (shoulder), Nick Wagoner of ESPN.com reports.",
+"status": ""
+},
+{
+"id": "YAHOO-seahawksvsramsliveupdatestvchannelstarttimewheretowatchnflchristmasgam",
+"t": "2026-12-26 05:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Seahawks vs Rams live updates, TV channel, start time, where to watch NFL Christmas game",
+"url": "https://sports.yahoo.com/nfl/articles/seahawks-vs-rams-live-updates-213045084.html"
+},
+{
+"id": "YAHOO-christmasinchicagochicagobearsdefeatthegreenbaypackers",
+"t": "2026-12-26 05:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Christmas in Chicago – Chicago Bears defeat the Green Bay Packers",
+"url": "https://sports.yahoo.com/nfl/articles/christmas-chicago-chicago-bears-defeat-213006816.html"
+},
+{
+"id": "YAHOO-gutsybenjohnsonmakesalltherightmovestoleadbearsbacktoplayoffs",
+"t": "2026-12-26 05:29",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Gutsy Ben Johnson makes all the right moves to lead Bears back to playoffs",
+"url": "https://sports.yahoo.com/nfl/articles/gutsy-ben-johnson-makes-moves-212942942.html"
+},
+{
+"id": "YAHOO-seahawksplayoffpicturebearswinoverpackersisgreatnewsforseattle",
+"t": "2026-12-26 05:27",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Seahawks playoff picture: Bears win over Packers is great news for Seattle",
+"url": "https://sports.yahoo.com/nfl/articles/seahawks-playoff-picture-bears-win-212758563.html"
+},
+{
+"id": "ESPN-twolostpicksa15mfineandthegmsuspendedwhythenbawashardonthebucks",
+"t": "2026-12-26 05:27",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "Two lost picks, a $15M fine and the GM suspended: Why the NBA was hard on the Bucks",
+"url": "https://www.espn.com/nba/story/_/id/50832236/the-bucks-gary-trent-jr-cap-circumvention-faq"
+},
+{
+"id": "YAHOO-zairefranklinsblatantlydirtyplayinjuredkylemonangaiinbearspackersonchr",
+"t": "2026-12-26 05:26",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Zaire Franklin’s blatantly dirty play injured Kyle Monangai in Bears-Packers on Christmas",
+"url": "https://sports.yahoo.com/nfl/articles/zaire-franklin-blatantly-dirty-play-212612823.html"
+},
+{
+"id": "YAHOO-nflchristmasdaywinnersandlosersplayoffhopesholidayheroesandheartbreak",
+"t": "2026-12-26 05:24",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL Christmas Day winners and losers: Playoff hopes, holiday heroes and heartbreak",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-christmas-day-winners-losers-212400806.html"
+},
+{
+"id": "YAHOO-nflplayoffpicturehowthelionsclinchedaplayoffspotinweek16",
+"t": "2026-12-26 05:20",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL playoff picture: How the Lions clinched a playoff spot in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-playoff-picture-lions-clinch-140000482.html"
+},
+{
+"id": "ROTO-lebronjameswillplayfriday",
+"t": "2026-12-26 05:18",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "LeBron James: Will play Friday",
+"url": "https://www.rotowire.com/basketball/player/lebron-james-2344",
+"blurb": "James (back) is available for Friday's game against the Lakers, Austin Krell of Vertical 76 reports.",
+"status": "in"
+},
+{
+"id": "YAHOO-garytrentjrreportedlysigningwithblazersafterreleasefrombuckssalarycaps",
+"t": "2026-12-26 05:18",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Gary Trent Jr. reportedly signing with Blazers after release from Bucks, salary cap scandal",
+"url": "https://sports.yahoo.com/nba/breaking-news/article/gary-trent-jr-reportedly-signing-with-blazers-after-release-from-bucks-salary-cap-scandal-211830068.html"
+},
+{
+"id": "YAHOO-detroitlionsinjuryreportamonrastbrownreturnstopractice",
+"t": "2026-12-26 05:18",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Detroit Lions injury report: Amon-Ra St. Brown ‘returns’ to practice",
+"url": "https://sports.yahoo.com/nfl/articles/detroit-lions-injury-report-amon-211828574.html"
+},
+{
+"id": "YAHOO-garytrentjrreportedlysigningwithtrailblazersafterreleasefrombuckssalar",
+"t": "2026-12-26 05:18",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Gary Trent Jr. reportedly signing with Trail Blazers after release from Bucks, salary cap scandal",
+"url": "https://sports.yahoo.com/nba/breaking-news/article/gary-trent-jr-reportedly-signing-with-trail-blazers-after-release-from-bucks-salary-cap-scandal-222247444.html"
+},
+{
+"id": "YAHOO-instantrecappackerslaterallyfallsjustshortin2119loss",
+"t": "2026-12-26 05:17",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Instant Recap: Packers’ late rally falls just short in 21-19 loss",
+"url": "https://sports.yahoo.com/nfl/articles/instant-recap-packers-rally-falls-211725700.html"
+},
+{
+"id": "YAHOO-nbaonchristmaswinnersloserswembanyamaspursserveupfinalsrevenge",
+"t": "2026-12-26 05:16",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "NBA on Christmas winners, losers: Wembanyama, Spurs serve up Finals revenge",
+"url": "https://sports.yahoo.com/nba/articles/nba-christmas-winners-losers-wembanyama-211613582.html"
+},
+{
+"id": "YAHOO-nbaonchristmaswinnersloserslebronjamesshinesinlareturncelticscookheat",
+"t": "2026-12-26 05:16",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "NBA on Christmas winners, losers: LeBron James shines in LA return; Celtics cook Heat",
+"url": "https://sports.yahoo.com/nba/articles/nba-christmas-winners-losers-wembanyama-211613582.html"
+},
+{
+"id": "YAHOO-billsversusbroncoslivediscussioncanbonixpullofftheupsetagainstjoshalle",
+"t": "2026-12-26 05:15",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bills versus Broncos live discussion: Can Bo Nix pull off the upset against Josh Allen?",
+"url": "https://sports.yahoo.com/nfl/articles/bills-versus-broncos-live-discussion-211500647.html"
+},
+{
+"id": "YAHOO-howthe49erscanclinchtheno1seedinweek16",
+"t": "2026-12-26 05:12",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "How the 49ers can clinch the No. 1 seed in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/49ers-clinch-no-1-seed-170000713.html"
+},
+{
+"id": "YAHOO-detroitlionsclinchplayoffspotfor3rdtimein4years",
+"t": "2026-12-26 05:11",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Detroit Lions clinch playoff spot for 3rd time in 4 years",
+"url": "https://sports.yahoo.com/nfl/articles/detroit-lions-clinch-playoff-spot-211149830.html"
+},
+{
+"id": "YAHOO-howthebearscanclinchaplayoffspotinweek16",
+"t": "2026-12-26 05:10",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "How the Bears can clinch a playoff spot in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/bears-clinch-playoff-spot-week-140000344.html"
+},
+{
+"id": "YAHOO-nflplayoffpicturewhatbearswinoverpackersmeansinweek16",
+"t": "2026-12-26 05:10",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL playoff picture: What Bears win over Packers means in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-playoff-picture-bears-win-211046656.html"
+},
+{
+"id": "YAHOO-bearsremainincontrolofthenfcnorthwithchristmasdaywinoverpackers",
+"t": "2026-12-26 05:10",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bears remain in control of the NFC North with Christmas Day win over Packers",
+"url": "https://sports.yahoo.com/nfl/articles/bears-remain-control-nfc-north-211032213.html"
+},
+{
+"id": "YAHOO-carnelltateruledoutforweek16",
+"t": "2026-12-26 05:09",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Carnell Tate ruled out for Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/carnell-tate-ruled-week-16-210923294.html"
+},
+{
+"id": "YAHOO-lukadončićhasfluinadditiontoinjurynotatarenafor76erslakersonchristmas",
+"t": "2026-12-26 05:06",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Luka Dončić has flu in addition to injury, not at arena for 76ers-Lakers on Christmas",
+"url": "https://sports.yahoo.com/nba/breaking-news/article/luka-doncic-has-flu-in-addition-to-injury-not-at-arena-for-76ers-lakers-on-christmas-213914498.html"
+},
+{
+"id": "YAHOO-bearsrbkylemonangaicartedoffafterlatecontactbypackerslbzairefranklin",
+"t": "2026-12-26 05:02",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bears RB Kyle Monangai carted off after late contact by Packers' LB Zaire Franklin",
+"url": "https://sports.yahoo.com/nfl/breaking-news/article/bears-rb-kyle-monangai-carted-off-after-late-contact-by-packers-lb-zaire-franklin-210234079.html"
+},
+{
+"id": "YAHOO-hereshowtowatchthundervstimberwolvesforfreeonchristmasday2026",
+"t": "2026-12-26 05:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Here’s how to watch Thunder vs. Timberwolves for free on Christmas Day 2026",
+"url": "https://sports.yahoo.com/nba/articles/watch-thunder-vs-timberwolves-free-210000048.html"
+},
+{
+"id": "YAHOO-sixersvslakersscoreliveupdateslebronjamesheadsbacktolalukadončićtomiss",
+"t": "2026-12-26 05:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Sixers vs. Lakers score, live updates: LeBron James heads back to L.A., Luka Dončić to miss Christmas showdown",
+"url": "https://sports.yahoo.com/nba/live/sixers-vs-lakers-live-updates-injury-news-highlights-christmas-210000663.html"
+},
+{
+"id": "YAHOO-fanaticssportsbookpromocodeyahoo26startwithbillsatbroncostogetupto1000",
+"t": "2026-12-26 05:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Fanatics Sportsbook Promo Code YAHOO26: Start With Bills at Broncos to Get Up To $1,000 In Bonuses",
+"url": "https://sports.yahoo.com/betting/promos/article/fanatics-sportsbook-promo-code-yahoo26-start-with-bills-at-broncos-to-get-up-to-1000-in-bonuses-210000900.html"
+},
+{
+"id": "YAHOO-lebronjamesthrivestakesonbronnyonchristmasas76ersbeatlukalesslakersinh",
+"t": "2026-12-26 05:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "LeBron James thrives, takes on Bronny on Christmas as 76ers beat Luka-less Lakers in his return to L.A.",
+"url": "https://sports.yahoo.com/nba/breaking-news/live/sixers-vs-lakers-live-updates-injury-news-highlights-christmas-210000663.html"
+},
+{
+"id": "YAHOO-kylemonangaiinjuredwhenzairefranklintwistshislegaftertheplaywasover",
+"t": "2026-12-26 04:59",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Kyle Monangai injured when Zaire Franklin twists his leg after the play was over",
+"url": "https://sports.yahoo.com/nfl/articles/kyle-monangai-injured-zaire-franklin-205959429.html"
+},
+{
+"id": "YAHOO-kylemonangaiinjuryupdateasbearsrbcartedoffvspackers",
+"t": "2026-12-26 04:54",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Kyle Monangai injury update as Bears RB carted off vs. Packers",
+"url": "https://sports.yahoo.com/nfl/articles/kyle-monangai-injury-bears-rb-205441623.html"
+},
+{
+"id": "ROTO-ruihachimurawontplayagainstgoldenstate",
+"t": "2026-12-26 04:35",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Rui Hachimura: Won't play against Golden State",
+"url": "https://www.rotowire.com/basketball/player/rui-hachimura-4778",
+"blurb": "Hachimura (illness) has been ruled out for Friday's game against the Warriors.",
+"status": "out"
+},
+{
+"id": "YAHOO-bearsconverttwomorefourthdownsscoreanothertouchdowntolead2110",
+"t": "2026-12-26 04:32",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bears convert two more fourth downs, score another touchdown to lead 21-10",
+"url": "https://sports.yahoo.com/nfl/articles/bears-convert-two-more-fourth-203259002.html"
+},
+{
+"id": "YAHOO-jeremiyahlovewillplayforthecardinalsonsunday",
+"t": "2026-12-26 04:31",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Jeremiyah Love will play for the Cardinals on Sunday",
+"url": "https://sports.yahoo.com/nfl/articles/jeremiyah-love-play-cardinals-sunday-203146178.html"
+},
+{
+"id": "YAHOO-dabblepromocodeyahoobonusupto50ramsatseahawkstonight",
+"t": "2026-12-26 04:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Dabble Promo Code YAHOOBONUS: Up To $50. Rams at Seahawks Tonight!",
+"url": "https://sports.yahoo.com/betting/article/dabble-promo-code-yahoobonus-up-to-50-rams-at-seahawks-tonight-203000185.html"
+},
+{
+"id": "YAHOO-buffalobillsatdenverbroncosweek16christmasdaygamechat",
+"t": "2026-12-26 04:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Buffalo Bills at Denver Broncos, Week 16 Christmas Day game chat",
+"url": "https://sports.yahoo.com/nfl/articles/buffalo-bills-denver-broncos-week-203000023.html"
+},
+{
+"id": "YAHOO-billsvsbroncosliveupdatesinactiveswheretowatchjoshallenbonixfaceoffind",
+"t": "2026-12-26 04:19",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bills vs. Broncos live updates, inactives, where to watch: Josh Allen, Bo Nix face off in divisional-round playoff rematch",
+"url": "https://sports.yahoo.com/nfl/live/bills-broncos-score-live-updates-highlights-stats-week-16-christmas-game-201941999.html"
+},
+{
+"id": "YAHOO-joshallencomesupbigwithagamewinningtdtodjmooretobeatbroncosandgetcontr",
+"t": "2026-12-26 04:19",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Josh Allen comes up big with a game-winning TD to DJ Moore to beat Broncos and get control of AFC's No. 1 seed",
+"url": "https://sports.yahoo.com/nfl/live/bills-broncos-score-live-updates-highlights-stats-week-16-christmas-game-201941999.html"
+},
+{
+"id": "YAHOO-thistimevictorwembanyamaspursarebetterclutchteambeatknicksinmadisonsqu",
+"t": "2026-12-26 04:16",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "This time Victor Wembanyama, Spurs are better clutch team, beat Knicks in Madison Square Garden",
+"url": "https://sports.yahoo.com/nba/articles/time-victor-wembanyama-spurs-better-201606817.html"
+},
+{
+"id": "YAHOO-gregrousseauisactiveforthebillsagainstthebroncos",
+"t": "2026-12-26 04:16",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Greg Rousseau is active for the Bills against the Broncos",
+"url": "https://sports.yahoo.com/nfl/articles/greg-rousseau-active-bills-against-201625666.html"
+},
+{
+"id": "YAHOO-broncosvsbillsgamedayinactivesforweek16",
+"t": "2026-12-26 04:15",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Broncos vs. Bills gameday inactives for Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/broncos-vs-bills-gameday-inactives-201551834.html"
+},
+{
+"id": "YAHOO-wenowhaveofficialwordongregrosuseausstatusforbuffalotodayagainstthebro",
+"t": "2026-12-26 04:12",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "We now have official word on Greg Rosuseau’s status for Buffalo today against the Broncos",
+"url": "https://sports.yahoo.com/nfl/articles/now-official-word-greg-rosuseau-201249645.html"
+},
+{
+"id": "YAHOO-spurs93knicks91wembyhadmoreftattemptsthantheknicks",
+"t": "2026-12-26 04:08",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Spurs 93, Knicks 91: “Wemby had more FT attempts than the Knicks….”",
+"url": "https://sports.yahoo.com/nba/articles/spurs-93-knicks-91-wemby-200828107.html"
+},
+{
+"id": "ROTO-victorwembanyamadrops41pointsinchristmasdaywin",
+"t": "2026-12-26 04:07",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Victor Wembanyama: Drops 41 points in Christmas Day win",
+"url": "https://www.rotowire.com/basketball/player/victor-wembanyama-5809",
+"blurb": "Wembanyama tallied 41 points (10-24 FG, 2-6 3Pt, 19-22 FT), 13 rebounds, two steals and two blocks across 35 minutes in Friday's 93-91 win over New York.",
+"status": ""
+},
+{
+"id": "YAHOO-cantheramsmakethefansbelieveonchristmas",
+"t": "2026-12-26 04:04",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Can the Rams make the fans believe on Christmas?",
+"url": "https://sports.yahoo.com/betting/articles/rams-fans-believe-christmas-200457513.html"
+},
+{
+"id": "YAHOO-benjohnsontakespointsofftheboardconvertstwofourthdownstotake1410lead",
+"t": "2026-12-26 04:04",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Ben Johnson takes points off the board, converts two fourth downs to take 14-10 lead",
+"url": "https://sports.yahoo.com/nfl/articles/ben-johnson-takes-points-off-200400754.html"
+},
+{
+"id": "YAHOO-dallascowboys2027mockdraftchristmasedition",
+"t": "2026-12-26 04:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Dallas Cowboys 2027 mock draft: Christmas edition",
+"url": "https://sports.yahoo.com/nfl/articles/dallas-cowboys-2027-mock-draft-200000802.html"
+},
+{
+"id": "YAHOO-sanantoniovsnewyorkfinalscorespursgutoutstatementwinoverknicks9391",
+"t": "2026-12-26 03:58",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "San Antonio vs. New York, Final Score: Spurs gut out statement win over Knicks, 93-91",
+"url": "https://sports.yahoo.com/nba/articles/san-antonio-vs-york-final-195839924.html"
+},
+{
+"id": "ROTO-jalenbrunsonnets32pointsinloss",
+"t": "2026-12-26 03:57",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Jalen Brunson: Nets 32 points in loss",
+"url": "https://www.rotowire.com/basketball/player/jalen-brunson-4405",
+"blurb": "Brunson totaled 32 points (10-23 FG, 1-5 3Pt, 11-13 FT), seven rebounds and five assists over 38 minutes in Friday's 93-91 loss to San Antonio.",
+"status": ""
+},
+{
+"id": "YAHOO-victorwembanyamaplaysgrinchasspurssendknicksbelow500innbafinalsrematch",
+"t": "2026-12-26 03:57",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Victor Wembanyama plays Grinch as Spurs send Knicks below .500 in NBA Finals rematch on Christmas",
+"url": "https://sports.yahoo.com/nba/articles/victor-wembanyama-plays-grinch-spurs-195721390.html"
+},
+{
+"id": "YAHOO-observationsaftersixersbeatlakersonchristmasinjameslosangelesreturn",
+"t": "2026-12-26 03:43",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Observations after Sixers beat Lakers on Christmas in James' Los Angeles return",
+"url": "https://sports.yahoo.com/nba/articles/observations-sixers-beat-lakers-christmas-194339802.html"
+},
+{
+"id": "YAHOO-picksixnewenglandpatriotsatnewyorkjets",
+"t": "2026-12-26 03:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Pick-Six: New England Patriots at New York Jets",
+"url": "https://sports.yahoo.com/nfl/articles/pick-six-england-patriots-york-193000734.html"
+},
+{
+"id": "YAHOO-lasvegasraiderstennesseetitansfeedtopicwhichdefensivebackswillstepup",
+"t": "2026-12-26 03:27",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Las Vegas Raiders–Tennessee Titans FEED Topic: Which defensive backs will step up?",
+"url": "https://sports.yahoo.com/nfl/articles/las-vegas-raiders-tennessee-titans-192700175.html"
+},
+{
+"id": "YAHOO-micahparsonsforcescalebwilliamsfumblejordanlovetomatthewgoldentdtiesga",
+"t": "2026-12-26 03:14",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Micah Parsons forces Caleb Williams fumble, Jordan Love to Matthew Golden TD ties game 7-7",
+"url": "https://sports.yahoo.com/nfl/articles/micah-parsons-forces-caleb-williams-191407178.html"
+},
+{
+"id": "ROTO-victorwembanyamareturnsafterbriefexitfriday",
+"t": "2026-12-26 03:06",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Victor Wembanyama: Returns after brief exit Friday",
+"url": "https://www.rotowire.com/basketball/player/victor-wembanyama-5809",
+"blurb": "Wembanyama (ankle) returned to Friday's game against the Knicks after briefly exiting to the locker room in the third quarter, per the broadcast.",
+"status": "in"
+},
+{
+"id": "YAHOO-lebronjames76ersvslakersliveupdateshowtowatchchristmasdaygame",
+"t": "2026-12-26 03:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "LeBron James, 76ers vs. Lakers live updates: How to watch Christmas Day game",
+"url": "https://sports.yahoo.com/nba/articles/lebron-james-76ers-vs-lakers-190049584.html"
+},
+{
+"id": "YAHOO-lebronjamesreturnstolatolift76ersoverlakersonchristmashighlights",
+"t": "2026-12-26 03:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "LeBron James returns to LA to lift 76ers over Lakers on Christmas: Highlights",
+"url": "https://sports.yahoo.com/nba/articles/lebron-james-76ers-vs-lakers-190049584.html"
+},
+{
+"id": "YAHOO-victorwembanyamainjuryupdatespursstarhasscarevsknicks",
+"t": "2026-12-26 02:54",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Victor Wembanyama injury update: Spurs star has scare vs. Knicks",
+"url": "https://sports.yahoo.com/nba/articles/victor-wembanyama-injury-spurs-star-185419678.html"
+},
+{
+"id": "YAHOO-victorwembanyamareturnstoleadspurspastknicksafterrollingankleonflagran",
+"t": "2026-12-26 02:53",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Victor Wembanyama returns to lead Spurs past Knicks after rolling ankle on flagrant Karl-Anthony Towns closeout",
+"url": "https://sports.yahoo.com/nba/breaking-news/article/victor-wembanyama-returns-to-lead-spurs-past-knicks-after-rolling-ankle-on-flagrant-karl-anthony-towns-closeout-195312151.html"
+},
+{
+"id": "YAHOO-mikemcdanielhaseventfulnetflixdebutonchristmasoutforblood",
+"t": "2026-12-26 02:49",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Mike McDaniel has eventful Netflix debut on Christmas: ‘Out for blood’",
+"url": "https://sports.yahoo.com/nfl/articles/mike-mcdaniel-eventful-netflix-debut-184949444.html"
+},
+{
+"id": "YAHOO-ravensrookiereport2026draftclassgets1sttasteofsteelersrivalry",
+"t": "2026-12-26 02:44",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Ravens rookie report: 2026 draft class gets 1st taste of Steelers rivalry",
+"url": "https://sports.yahoo.com/nfl/articles/ravens-rookie-report-2026-draft-184401218.html"
+},
+{
+"id": "YAHOO-previewwizardshosttrailblazersonsaturday",
+"t": "2026-12-26 02:40",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Preview: Wizards host Trail Blazers on Saturday",
+"url": "https://sports.yahoo.com/nba/articles/preview-wizards-host-trail-blazers-184006921.html"
+},
+{
+"id": "YAHOO-warriorswelcomenuggetstochasecenterforchristmasclash",
+"t": "2026-12-26 02:38",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Warriors welcome Nuggets to Chase Center for Christmas clash",
+"url": "https://sports.yahoo.com/nba/articles/warriors-welcome-nuggets-chase-center-183854637.html"
+},
+{
+"id": "ESPN-predictionsforweek16wepickedupsetssleeperstdscorersmore",
+"t": "2026-12-26 02:03",
+"sport": "NFL",
+"src": "ESPN",
+"kind": "news",
+"title": "Predictions for Week 16: We picked upsets, sleepers, TD scorers, more",
+"url": "https://www.espn.com/nfl/story/_/id/50867345/week-16-predictions-upsets-touchdowns-stats-2026"
+},
+{
+"id": "YAHOO-hereshowtowatchlebronsreturntolain76ersvslakersgameforfreeontv",
+"t": "2026-12-26 02:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Here’s how to watch LeBron’s return to LA in 76ers vs. Lakers game for free on TV",
+"url": "https://sports.yahoo.com/nba/articles/watch-lebron-return-la-76ers-180000449.html"
+},
+{
+"id": "YAHOO-fantasybasketballweekendstreamersquentingrimessettostarwithlukadončićs",
+"t": "2026-12-26 00:59",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Fantasy Basketball Weekend Streamers: Quentin Grimes set to star with Luka Dončić sidelined",
+"url": "https://sports.yahoo.com/fantasy/articles/fantasy-basketball-weekend-streamers-quentin-165900248.html"
+},
+{
+"id": "YAHOO-packersvsbearsliveupdatesinactiveswheretowatchjordanlovecalebwilliamso",
+"t": "2026-12-26 00:37",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Packers vs. Bears live updates, inactives, where to watch: Jordan Love, Caleb Williams open Christmas Day slate with Week 16 NFC North showdown",
+"url": "https://sports.yahoo.com/nfl/live/bears-packers-score-live-updates-highlights-stats-week-16-christmas-day-163759082.html"
+},
+{
+"id": "YAHOO-bearsclinchplayoffspotastheyholdontobeatpackerswhosepostseasonchancesa",
+"t": "2026-12-26 00:37",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bears clinch playoff spot as they hold on to beat Packers, whose postseason chances are dwindling",
+"url": "https://sports.yahoo.com/nfl/live/bears-packers-score-live-updates-highlights-stats-week-16-christmas-day-163759082.html"
+},
+{
+"id": "ROTO-donovanclingandefensiveimpactinovertimedefeat",
+"t": "2026-12-26 00:36",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Donovan Clingan: Defensive impact in overtime defeat",
+"url": "https://www.rotowire.com/basketball/player/donovan-clingan-6254",
+"blurb": "Clingan logged nine points (4-7 FG, 1-4 3Pt), six rebounds, one assist, three blocks and two steals across 31 minutes during Wednesday's 107-104 overtime loss to the Celtics.",
+"status": ""
+},
+{
+"id": "YAHOO-bearspackersinactivesdillonthienemanwillplay",
+"t": "2026-12-26 00:36",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bears-Packers Inactives: Dillon Thieneman will play",
+"url": "https://sports.yahoo.com/nfl/articles/bears-packers-inactives-dillon-thieneman-163616542.html"
+},
+{
+"id": "YAHOO-itstimeforbasketballsanantoniospursatnewyorkknicks",
+"t": "2026-12-26 00:30",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "It’s time for Basketball: San Antonio Spurs at New York Knicks",
+"url": "https://sports.yahoo.com/nba/articles/time-basketball-san-antonio-spurs-163000884.html"
+},
+{
+"id": "YAHOO-gamediscussionthreadknicksvsspursdecember252026",
+"t": "2026-12-26 00:30",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Game Discussion Thread: Knicks vs. Spurs, December 25, 2026",
+"url": "https://sports.yahoo.com/nba/articles/game-discussion-thread-knicks-vs-163000639.html"
+},
+{
+"id": "YAHOO-miamiheat2010atbostonceltics228game31122526",
+"t": "2026-12-26 00:30",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Miami Heat (20-10) at Boston Celtics (22-8) Game #31 12/25/26",
+"url": "https://sports.yahoo.com/nba/articles/miami-heat-20-10-boston-163000548.html"
+},
+{
+"id": "YAHOO-liveupdateslebronreturnstolaassixersfacelakersonchristmasday",
+"t": "2026-12-26 00:23",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Live updates: LeBron returns to LA as Sixers face Lakers on Christmas Day",
+"url": "https://sports.yahoo.com/nba/articles/live-updates-lebron-returns-la-162311774.html"
+},
+{
+"id": "ROTO-immanuelquickleylimitedproductioninblowoutloss",
+"t": "2026-12-26 00:22",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Immanuel Quickley: Limited production in blowout loss",
+"url": "https://www.rotowire.com/basketball/player/immanuel-quickley-5201",
+"blurb": "Quickley closed Wednesday's 141-104 loss to Memphis with 12 points (3-6 FG, 2-5 3Pt, 4-4 FT), four rebounds and four assists in 21 minutes.",
+"status": "doubt"
+},
+{
+"id": "YAHOO-commanderschristmaswishesruntheballscoreearlyforceturnoversdailyslop",
+"t": "2026-12-26 00:15",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Commanders Christmas wishes: run the ball; score early; force turnovers - Daily Slop",
+"url": "https://sports.yahoo.com/nfl/articles/commanders-christmas-wishes-run-ball-161500894.html"
+},
+{
+"id": "YAHOO-billsfansconfidentbuffalowilldefeatdenverbroncosonchristmasday",
+"t": "2026-12-26 00:14",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bills fans confident Buffalo will defeat Denver Broncos on Christmas Day",
+"url": "https://sports.yahoo.com/nfl/articles/bills-fans-confident-buffalo-defeat-161403827.html"
+},
+{
+"id": "ROTO-joelembiidruledoutforchristmasday",
+"t": "2026-12-26 00:11",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Joel Embiid: Ruled out for Christmas Day",
+"url": "https://www.rotowire.com/basketball/player/joel-embiid-3572",
+"blurb": "Embiid (ankle) has been ruled out for Friday's game against the Lakers, per the official NBA injury report.",
+"status": "out"
+},
+{
+"id": "YAHOO-raiderstitansweek165thingstowatch",
+"t": "2026-12-26 00:01",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Raiders-Titans Week 16: 5 things to watch",
+"url": "https://sports.yahoo.com/nfl/articles/raiders-titans-week-16-5-160100170.html"
+},
+{
+"id": "YAHOO-nflsurookiecheckinweek16",
+"t": "2026-12-26 00:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFLSU rookie check-in: Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/nflsu-rookie-check-week-16-160000931.html"
+},
+{
+"id": "YAHOO-10cowboyschristmasmiraclesweneedtosee",
+"t": "2026-12-26 00:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "10 Cowboys Christmas miracles we need to see",
+"url": "https://sports.yahoo.com/nfl/articles/10-cowboys-christmas-miracles-see-160000245.html"
+},
+{
+"id": "YAHOO-buyoutcomplicatespotentialcoachingchangeinpittsburgh",
+"t": "2026-12-25 23:56",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Buyout complicates potential coaching change in Pittsburgh",
+"url": "https://sports.yahoo.com/nfl/articles/buyout-complicates-potential-coaching-change-155608542.html"
+},
+{
+"id": "ROTO-tyresemaxeyshootingstrugglescontinueinloss",
+"t": "2026-12-25 23:52",
+"sport": "NBA",
+"src": "ROTO",
+"kind": "alert",
+"title": "Tyrese Maxey: Shooting struggles continue in loss",
+"url": "https://www.rotowire.com/basketball/player/tyrese-maxey-5158",
+"blurb": "Maxey finished with 17 points (6-18 FG, 0-5 3Pt, 5-7 FT), six rebounds, two assists, one block and one steal over 31 minutes during Wednesday's 124-97 loss to the Rockets.",
+"status": ""
+},
+{
+"id": "YAHOO-celticsheatgetgoodinjurynewsaheadofchristmasdaygame",
+"t": "2026-12-25 23:36",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Celtics, Heat get good injury news ahead of Christmas Day game",
+"url": "https://sports.yahoo.com/nba/articles/celtics-heat-good-injury-news-153654345.html"
+},
+{
+"id": "YAHOO-hereshowtocatchbillsvsbroncosinweek16",
+"t": "2026-12-25 23:35",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Here’s how to catch Bills vs. Broncos in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/catch-bills-vs-broncos-week-153555113.html"
+},
+{
+"id": "YAHOO-weeklystatreviewpostweek15edition",
+"t": "2026-12-25 23:33",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Weekly Stat Review: Post Week 15 edition",
+"url": "https://sports.yahoo.com/nfl/articles/weekly-stat-review-post-week-153300990.html"
+},
+{
+"id": "YAHOO-warriorsvsnuggetshowtowatchstephcurrynikolajokićonchristmasday",
+"t": "2026-12-25 23:30",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Warriors vs. Nuggets: How to watch Steph Curry, Nikola Jokić on Christmas Day",
+"url": "https://sports.yahoo.com/nba/articles/warriors-vs-nuggets-watch-steph-153039676.html"
+},
+{
+"id": "YAHOO-hereshowtowatchtheheatvscelticsontvforfreeonchristmasday",
+"t": "2026-12-25 23:30",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Here’s how to watch the Heat vs. Celtics on TV for free on Christmas Day",
+"url": "https://sports.yahoo.com/nba/articles/watch-heat-vs-celtics-tv-153000476.html"
+},
+{
+"id": "YAHOO-nflchristmastripleheaderexpertpicks",
+"t": "2026-12-25 23:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL Christmas tripleheader expert picks",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-christmas-tripleheader-expert-picks-153000063.html"
+},
+{
+"id": "YAHOO-mmbetsdraftingourfavoritenbachristmasdaybets",
+"t": "2026-12-25 23:23",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "MMBets: Drafting our favorite NBA Christmas Day bets",
+"url": "https://sports.yahoo.com/betting/articles/mmbets-drafting-favorite-nba-christmas-152335696.html"
+},
+{
+"id": "YAHOO-colstonlovelandinjuryupdatebearstesstatusvspackersonchristmas",
+"t": "2026-12-25 23:21",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Colston Loveland injury update: Bears TE's status vs. Packers on Christmas",
+"url": "https://sports.yahoo.com/nfl/articles/colston-loveland-injury-bears-tes-152115688.html"
+},
+{
+"id": "YAHOO-willramspulloffamiracleonchristmas",
+"t": "2026-12-25 23:17",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Will Rams pull off a miracle on Christmas?",
+"url": "https://sports.yahoo.com/nfl/articles/rams-pull-off-miracle-christmas-151744303.html"
+},
+{
+"id": "YAHOO-furioustonygonzalezblastseaglesoverdisrespectfulzachertzsnubwifesupint",
+"t": "2026-12-25 23:14",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Furious Tony Gonzalez blasts Eagles over ‘disrespectful’ Zach Ertz snub: ‘Wife’s up in the stands’",
+"url": "https://sports.yahoo.com/nfl/articles/furious-tony-gonzalez-blasts-eagles-151447491.html"
+},
+{
+"id": "YAHOO-valueofthingsintherearviewmirror",
+"t": "2026-12-25 23:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Value of Things; In the rearview mirror",
+"url": "https://sports.yahoo.com/nfl/articles/value-things-rearview-mirror-150008528.html"
+},
+{
+"id": "YAHOO-saintsdraftpositionnflweek16",
+"t": "2026-12-25 23:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Saints Draft Position: NFL Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/saints-draft-position-nfl-week-150000184.html"
+},
+{
+"id": "YAHOO-washingtoncommandersvsminnesotavikingsweek16fivequestionswithdailynors",
+"t": "2026-12-25 23:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Washington Commanders vs Minnesota Vikings Week 16: Five Questions with Daily Norseman",
+"url": "https://sports.yahoo.com/nfl/articles/washington-commanders-vs-minnesota-vikings-150000932.html"
+},
+{
+"id": "YAHOO-rebuildingthecoltspart3findingthefranchisequarterback",
+"t": "2026-12-25 23:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Rebuilding the Colts: Part 3: Finding the franchise quarterback",
+"url": "https://sports.yahoo.com/nfl/articles/rebuilding-colts-part-3-finding-150000300.html"
+},
+{
+"id": "YAHOO-newlysignedpatriotsfullbackalreadyuptospeed",
+"t": "2026-12-25 22:58",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Newly-signed Patriots fullback already up to speed",
+"url": "https://sports.yahoo.com/nfl/articles/newly-signed-patriots-fullback-already-145848571.html"
+},
+{
+"id": "YAHOO-seahawksreportedlyplantostartrbjoemixonafteractivatinghimfrompractices",
+"t": "2026-12-25 22:51",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Seahawks reportedly plan to start RB Joe Mixon after activating him from practice squad",
+"url": "https://sports.yahoo.com/nfl/article/seahawks-reportedly-plan-to-start-rb-joe-mixon-after-activating-him-from-practice-squad-145125188.html"
+},
+{
+"id": "YAHOO-sixerswillhavetobreakoutofslumpwithallthebasketballworldwatching",
+"t": "2026-12-25 22:47",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Sixers will have to break out of slump with all the basketball world watching",
+"url": "https://sports.yahoo.com/nba/articles/sixers-break-slump-basketball-world-144750267.html"
+},
+{
+"id": "YAHOO-karlanthonytownswifejordyncelebrates220mknickscontractononeyearanniver",
+"t": "2026-12-25 22:44",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Karl-Anthony Towns’ wife Jordyn celebrates $220M Knicks contract on one-year anniversary of their engagement",
+"url": "https://sports.yahoo.com/nba/articles/karl-anthony-towns-wife-jordyn-144414272.html"
+},
+{
+"id": "YAHOO-billsunanimouslyrankedno2headingintochristmasdayshowdownwithbroncos",
+"t": "2026-12-25 22:35",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bills unanimously ranked No. 2 heading into Christmas Day showdown with Broncos",
+"url": "https://sports.yahoo.com/nfl/articles/bills-unanimously-ranked-no-2-143552834.html"
+},
+{
+"id": "YAHOO-postpulpitmailbagwillthepatriotsfallintothejetstrap",
+"t": "2026-12-25 22:35",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "#PostPulpit mailbag: Will the Patriots fall into the Jets trap?",
+"url": "https://sports.yahoo.com/nfl/articles/postpulpit-mailbag-patriots-fall-jets-143534017.html"
+},
+{
+"id": "YAHOO-wherecanyouwatchchargersvsdolphinsinweek16",
+"t": "2026-12-25 22:33",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Where can you watch Chargers vs. Dolphins in Week 16?",
+"url": "https://sports.yahoo.com/nfl/articles/where-watch-chargers-vs-dolphins-143301060.html"
+},
+{
+"id": "YAHOO-3titanswhocouldhelpdecideweek16vsraiders",
+"t": "2026-12-25 22:30",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "3 Titans who could help decide Week 16 vs. Raiders",
+"url": "https://sports.yahoo.com/nfl/articles/3-titans-could-help-decide-143000384.html"
+},
+{
+"id": "YAHOO-lukadoncicoutforlakerschristmasdaygameagainst76erslebron",
+"t": "2026-12-25 22:22",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Luka Doncic out for Lakers Christmas Day game against 76ers, LeBron",
+"url": "https://sports.yahoo.com/nba/articles/luka-doncic-lakers-christmas-day-142245015.html"
+},
+{
+"id": "YAHOO-top5christmasdayperformancesinutahjazzhistory",
+"t": "2026-12-25 22:21",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Top 5 Christmas Day Performances in Utah Jazz History",
+"url": "https://sports.yahoo.com/nba/articles/top-5-christmas-day-performances-142107693.html"
+},
+{
+"id": "YAHOO-spursvsknicksliveupdatesinjurynewswheretowatchvictorwembanyamajalenbru",
+"t": "2026-12-25 22:16",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Spurs vs. Knicks live updates, injury news, where to watch: Victor Wembanyama, Jalen Brunson tip off Christmas Day game slate in NBA Finals rematch",
+"url": "https://sports.yahoo.com/nba/live/spurs-vs-knicks-live-updates-injury-news-where-to-watch-victor-wembanyama-jalen-brunson-tip-off-christmas-day-game-slate-in-nba-finals-rematch-141626648.html"
+},
+{
+"id": "YAHOO-victorwembanyamashineswith41pointsasspursholdoffknicksforchristmasdayw",
+"t": "2026-12-25 22:16",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Victor Wembanyama shines with 41 points as Spurs hold off Knicks for Christmas Day win",
+"url": "https://sports.yahoo.com/nba/live/victor-wembanyama-shines-with-41-points-as-spurs-hold-off-knicks-for-christmas-day-win-202412299.html"
+},
+{
+"id": "YAHOO-whoisinthenflplayoffssofarwhosclincheddivisionwinnersbracketupdate",
+"t": "2026-12-25 22:01",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Who is in the NFL playoffs so far? Who's clinched, division winners, bracket update",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-playoffs-far-whos-clinched-140101968.html"
+},
+{
+"id": "YAHOO-nbachristmas2026discussion",
+"t": "2026-12-25 22:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "NBA Christmas 2026 discussion",
+"url": "https://sports.yahoo.com/nba/articles/nba-christmas-2026-discussion-140000107.html"
+},
+{
+"id": "YAHOO-whylebronjamesleftthelakersforthe76ersandwhylaisbetterwithouthim",
+"t": "2026-12-25 22:00",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "Why LeBron James left the Lakers for the 76ers, and why LA is better without him",
+"url": "https://sports.yahoo.com/nba/articles/why-lebron-james-left-lakers-140000295.html"
+},
+{
+"id": "YAHOO-bearsvspackersliveupdatestvchannelhowtostreamchristmasnflgame",
+"t": "2026-12-25 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bears vs Packers live updates, TV channel, how to stream Christmas NFL game",
+"url": "https://sports.yahoo.com/nfl/articles/bears-vs-packers-live-updates-140054260.html"
+},
+{
+"id": "YAHOO-reactsresultsbroncoscountryexpectsanotheronescorethriller",
+"t": "2026-12-25 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Reacts results: Broncos Country expects another one-score thriller",
+"url": "https://sports.yahoo.com/nfl/articles/reacts-results-broncos-country-expects-140000154.html"
+},
+{
+"id": "YAHOO-presnapreadsseahawksandramsbattleforthespiritofchristmas",
+"t": "2026-12-25 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Pre-Snap Reads: Seahawks and Rams battle for the spirit of christmas",
+"url": "https://sports.yahoo.com/nfl/articles/pre-snap-reads-seahawks-rams-140000016.html"
+},
+{
+"id": "YAHOO-whylionsfansshouldrootagainstclinchingplayoffsonchristmas",
+"t": "2026-12-25 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Why Lions fans should root against clinching playoffs on Christmas",
+"url": "https://sports.yahoo.com/nfl/articles/why-lions-fans-root-against-140000448.html"
+},
+{
+"id": "YAHOO-christmasdaynflfandiscussion",
+"t": "2026-12-25 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Christmas Day NFL fan discussion",
+"url": "https://sports.yahoo.com/nfl/articles/christmas-day-nfl-fan-discussion-140000547.html"
+},
+{
+"id": "YAHOO-cowboysroundtablediscussioncowboyschristmasquestions",
+"t": "2026-12-25 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Cowboys roundtable discussion: Cowboys Christmas questions",
+"url": "https://sports.yahoo.com/nfl/articles/cowboys-roundtable-discussion-cowboys-christmas-140000908.html"
+},
+{
+"id": "YAHOO-chiefsnewsmerrychristmaschiefskingdom",
+"t": "2026-12-25 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Chiefs News: Merry Christmas, Chiefs Kingdom!",
+"url": "https://sports.yahoo.com/nfl/articles/chiefs-news-merry-christmas-chiefs-140000778.html"
+},
+{
+"id": "YAHOO-bengalsvscoltsoddsexpertpicksandourpredictionforweek16matchup",
+"t": "2026-12-25 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bengals vs. Colts odds, expert picks, and our prediction for Week 16 matchup",
+"url": "https://sports.yahoo.com/betting/articles/bengals-vs-colts-odds-expert-140000216.html"
+},
+{
+"id": "YAHOO-nflplayoffpicturehowthelionscanclinchaplayoffspotinweek16",
+"t": "2026-12-25 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "NFL playoff picture: How the Lions can clinch a playoff spot in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/nfl-playoff-picture-lions-clinch-140000482.html"
+},
+{
+"id": "YAHOO-saintsvscardinalspredictionrockinaroundthechristmastree",
+"t": "2026-12-25 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Saints vs. Cardinals Prediction: Rockin’ around the Christmas tree",
+"url": "https://sports.yahoo.com/nfl/articles/saints-vs-cardinals-prediction-rockin-140000895.html"
+},
+{
+"id": "YAHOO-howthevikingscanclinchaplayoffspotinweek16",
+"t": "2026-12-25 22:00",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "How the Vikings can clinch a playoff spot in Week 16",
+"url": "https://sports.yahoo.com/nfl/articles/vikings-clinch-playoff-spot-week-140000002.html"
+},
+{
+"id": "YAHOO-whatkarlanthonytownsnew220millioncontractmeansforknickscapflexibility",
+"t": "2026-12-25 21:58",
+"sport": "NBA",
+"src": "YAHOO",
+"kind": "news",
+"title": "What Karl-Anthony Towns’ new $220 million contract means for Knicks’ cap flexibility",
+"url": "https://sports.yahoo.com/nba/articles/karl-anthony-towns-220-million-135836554.html"
+},
+{
+"id": "YAHOO-brownsravensweek16prep6eventsthatledtothebetrayalthemove",
+"t": "2026-12-25 21:58",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Browns, Ravens Week 16 prep: 6 events that led to The Betrayal, The Move",
+"url": "https://sports.yahoo.com/nfl/articles/browns-ravens-week-16-prep-135833468.html"
+},
+{
+"id": "YAHOO-bijanrobinsondrakelondoninjuryupdatesfalconsvsbuccaneersinjuryreport",
+"t": "2026-12-25 21:54",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Bijan Robinson, Drake London injury updates: Falcons vs. Buccaneers injury report",
+"url": "https://sports.yahoo.com/nfl/articles/bijan-robinson-drake-london-injury-135433426.html"
+},
+{
+"id": "YAHOO-buccaneersfalconsweek16gamepreview",
+"t": "2026-12-25 21:45",
+"sport": "NFL",
+"src": "YAHOO",
+"kind": "news",
+"title": "Buccaneers, Falcons: Week 16 game preview",
+"url": "https://sports.yahoo.com/nfl/articles/buccaneers-falcons-week-16-game-134500889.html"
+},
+{
+"id": "ESPN-nbaawardswatchisgiannisagoodlongshotbetformvpacuffforroy",
+"t": "2026-12-25 21:43",
+"sport": "NBA",
+"src": "ESPN",
+"kind": "news",
+"title": "NBA awards watch: Is Giannis a good long shot bet for MVP? Acuff for ROY?",
+"url": "https://www.espn.com/espn/betting/story/_/id/50868971/nba-awards-watch-mvp-rookie-year-2026-2027"
+}
+],
+"trending": {
+"NBA": [
+{
+"n": "Quentin Grimes",
+"team": "LAL",
+"pos": "SG",
+"adds": 11728
+},
+{
+"n": "Luguentz Dort",
+"team": "ATL",
+"pos": "SF",
+"adds": 8598
+},
+{
+"n": "Nikola Vučević",
+"team": "ORL",
+"pos": "C",
+"adds": 5464
+},
+{
+"n": "Derrick Jones Jr.",
+"team": "DEN",
+"pos": "PF",
+"adds": 4545
+},
+{
+"n": "Ryan Kalkbrenner",
+"team": "CHA",
+"pos": "C",
+"adds": 4344
+},
+{
+"n": "Donte DiVincenzo",
+"team": "MIN",
+"pos": "SG",
+"adds": 4088
+},
+{
+"n": "Morez Johnson Jr.",
+"team": "DAL",
+"pos": "C",
+"adds": 4050
+},
+{
+"n": "Alex Caruso",
+"team": "OKC",
+"pos": "PF",
+"adds": 3222
+},
+{
+"n": "Trey Lyles",
+"team": "MIN",
+"pos": "PF",
+"adds": 2979
+},
+{
+"n": "Jared McCain",
+"team": "OKC",
+"pos": "SG",
+"adds": 2790
+},
+{
+"n": "Kenrich Williams",
+"team": "OKC",
+"pos": "PF",
+"adds": 2572
+},
+{
+"n": "Cam Spencer",
+"team": "MEM",
+"pos": "SG",
+"adds": 2079
+}
+],
+"NFL": [
+{
+"n": "Brian Robinson Jr.",
+"team": "ATL",
+"pos": "RB",
+"adds": 728142
+},
+{
+"n": "Elic Ayomanor",
+"team": "TEN",
+"pos": "WR",
+"adds": 227672
+},
+{
+"n": "Isaac TeSlaa",
+"team": "DET",
+"pos": "WR",
+"adds": 139368
+},
+{
+"n": "Emanuel Wilson",
+"team": "SEA",
+"pos": "RB",
+"adds": 138537
+},
+{
+"n": "New Orleans Saints",
+"team": "NO",
+"pos": "DEF",
+"adds": 110230
+},
+{
+"n": "Gunnar Helm",
+"team": "TEN",
+"pos": "TE",
+"adds": 109431
+},
+{
+"n": "Joe Mixon",
+"team": "SEA",
+"pos": "RB",
+"adds": 102568
+},
+{
+"n": "Sean Tucker",
+"team": "TB",
+"pos": "RB",
+"adds": 92124
+},
+{
+"n": "Jahan Dotson",
+"team": "ATL",
+"pos": "WR",
+"adds": 90126
+},
+{
+"n": "Fernando Mendoza",
+"team": "LV",
+"pos": "QB",
+"adds": 74864
+},
+{
+"n": "Charlie Smyth",
+"team": "NO",
+"pos": "K",
+"adds": 74176
+},
+{
+"n": "Justice Hill",
+"team": "BAL",
+"pos": "RB",
+"adds": 70938
+}
+]
+},
+"names": {
+"nba:1604": {
+"n": "Kelly Oubre Jr.",
+"team": "IND",
+"pos": "PF"
+},
+"nba:2752": {
+"n": "Cam Spencer",
+"team": "MEM",
+"pos": "SG"
+},
+"nba:2010": {
+"n": "Goga Bitadze",
+"team": "ORL",
+"pos": "C"
+},
+"nba:2299": {
+"n": "Aaron Wiggins",
+"team": "ATL",
+"pos": "SF"
+},
+"nba:4883": {
+"n": "Brayden Burries",
+"team": "MIL",
+"pos": "PG"
+},
+"nba:4888": {
+"n": "Aday Mara",
+"team": "OKC",
+"pos": "C"
+},
+"nba:4876": {
+"n": "Kingston Flemings",
+"team": "ATL",
+"pos": "PG"
+},
+"nba:2723": {
+"n": "Ja'Kobe Walter",
+"team": "TOR",
+"pos": "SG"
+},
+"nba:1736": {
+"n": "Derrick Jones Jr.",
+"team": "DEN",
+"pos": "PF"
+},
+"nba:4881": {
+"n": "Keaton Wagler",
+"team": "LAC",
+"pos": "PG"
+},
+"nba:1899": {
+"n": "Landry Shamet",
+"team": "NYK",
+"pos": "SG"
+},
+"nba:4885": {
+"n": "Morez Johnson Jr.",
+"team": "DAL",
+"pos": "C"
+},
+"nfl:12787": {
+"n": "Josh Williams",
+"team": "TB",
+"pos": "RB"
+},
+"nfl:7694": {
+"n": "Tommy Tremble",
+"team": "CAR",
+"pos": "TE"
+},
+"nfl:9506": {
+"n": "Sean Tucker",
+"team": "TB",
+"pos": "RB"
+},
+"nfl:12472": {
+"n": "Raheim Sanders",
+"team": "CLE",
+"pos": "RB"
+},
+"nfl:WAS": {
+"n": "Washington Commanders",
+"team": "WAS",
+"pos": "DEF"
+},
+"nfl:8111": {
+"n": "Cade Otton",
+"team": "TB",
+"pos": "TE"
+},
+"nfl:5119": {
+"n": "Jason Sanders",
+"team": "NYJ",
+"pos": "K"
+},
+"nfl:11435": {
+"n": "Emanuel Wilson",
+"team": "SEA",
+"pos": "RB"
+},
+"nfl:12500": {
+"n": "Quinn Ewers",
+"team": "JAX",
+"pos": "QB"
+},
+"nfl:13317": {
+"n": "Ted Hurst III",
+"team": "TB",
+"pos": "WR"
+},
+"nfl:12718": {
+"n": "Konata Mumpfield",
+"team": "LAR",
+"pos": "WR"
+},
+"nfl:12524": {
+"n": "Shedeur Sanders",
+"team": "CLE",
+"pos": "QB"
+},
+"nba:2581": {
+"n": "Brice Sensabaugh",
+"team": "UTA",
+"pos": "SF"
+},
+"nba:1640": {
+"n": "Trey Lyles",
+"team": "MIN",
+"pos": "PF"
+},
+"nba:2281": {
+"n": "Santi Aldama",
+"team": "DAL",
+"pos": "PF"
+},
+"nba:4755": {
+"n": "Collin Murray-Boyles",
+"team": "TOR",
+"pos": "C"
+},
+"nba:2233": {
+"n": "Naji Marshall",
+"team": "DAL",
+"pos": "SF"
+},
+"nba:2713": {
+"n": "Jared McCain",
+"team": "OKC",
+"pos": "SG"
+},
+"nba:2305": {
+"n": "Jalen Suggs",
+"team": "ORL",
+"pos": "PG"
+},
+"nba:2152": {
+"n": "Precious Achiuwa",
+"team": "SAC",
+"pos": "PF"
+},
+"nfl:421": {
+"n": "Matthew Stafford",
+"team": "LAR",
+"pos": "QB"
+},
+"nfl:12469": {
+"n": "Dylan Sampson",
+"team": "CLE",
+"pos": "RB"
+},
+"nba:4889": {
+"n": "Bennett Stirtz",
+"team": "OKC",
+"pos": "PG"
+},
+"nfl:13424": {
+"n": "Seth McGowan",
+"team": "IND",
+"pos": "RB"
+},
+"nba:2258": {
+"n": "Quentin Grimes",
+"team": "LAL",
+"pos": "SG"
+},
+"nba:4761": {
+"n": "Khaman Maluach",
+"team": "PHX",
+"pos": "C"
+},
+"nfl:1433": {
+"n": "Brandon McManus",
+"team": "LAR",
+"pos": "K"
+},
+"nba:1946": {
+"n": "Kenrich Williams",
+"team": "OKC",
+"pos": "PF"
+},
+"nba:2494": {
+"n": "Julian Champagnie",
+"team": "SAS",
+"pos": "SF"
+},
+"nba:1486": {
+"n": "Nikola Vučević",
+"team": "ORL",
+"pos": "C"
+},
+"nfl:3271": {
+"n": "Tyler Higbee",
+"team": "LAR",
+"pos": "TE"
+},
+"nba:2265": {
+"n": "Charles Bassey",
+"team": "GSW",
+"pos": "C"
+},
+"nfl:8154": {
+"n": "Brian Robinson Jr.",
+"team": "ATL",
+"pos": "RB"
+},
+"nfl:13269": {
+"n": "Fernando Mendoza",
+"team": "LV",
+"pos": "QB"
+},
+"nfl:12502": {
+"n": "Gunnar Helm",
+"team": "TEN",
+"pos": "TE"
+},
+"nfl:12499": {
+"n": "Elic Ayomanor",
+"team": "TEN",
+"pos": "WR"
+},
+"nfl:NO": {
+"n": "New Orleans Saints",
+"team": "NO",
+"pos": "DEF"
+},
+"nfl:9756": {
+"n": "Jordan Addison",
+"team": "MIN",
+"pos": "WR"
+},
+"nfl:12492": {
+"n": "Pat Bryant",
+"team": "DEN",
+"pos": "WR"
+},
+"nfl:DET": {
+"n": "Detroit Lions",
+"team": "DET",
+"pos": "DEF"
+},
+"nba:1887": {
+"n": "Mitchell Robinson",
+"team": "BOS",
+"pos": "C"
+},
+"nba:2463": {
+"n": "Ryan Rollins",
+"team": "MIL",
+"pos": "PG"
+},
+"nfl:12511": {
+"n": "Will Howard",
+"team": "PIT",
+"pos": "QB"
+},
+"nfl:6083": {
+"n": "Matt Gay",
+"team": "LV",
+"pos": "K"
+},
+"nba:2482": {
+"n": "Ousmane Dieng",
+"team": "MIL",
+"pos": "SF"
+},
+"nfl:HOU": {
+"n": "Houston Texans",
+"team": "HOU",
+"pos": "DEF"
+},
+"nfl:4147": {
+"n": "Samaje Perine",
+"team": "CIN",
+"pos": "RB"
+},
+"nba:2764": {
+"n": "Jamal Shead",
+"team": "TOR",
+"pos": "PG"
+},
+"nba:1265": {
+"n": "Jrue Holiday",
+"team": "POR",
+"pos": "PG"
+},
+"nba:1972": {
+"n": "De'Anthony Melton",
+"team": "GSW",
+"pos": "SG"
+},
+"nba:2447": {
+"n": "Tari Eason",
+"team": "HOU",
+"pos": "SG"
+},
+"nba:2776": {
+"n": "Daniss Jenkins",
+"team": "DET",
+"pos": "PG"
+},
+"nfl:9225": {
+"n": "Tank Bigsby",
+"team": "PHI",
+"pos": "RB"
+},
+"nba:4777": {
+"n": "Ryan Kalkbrenner",
+"team": "CHA",
+"pos": "C"
+},
+"nba:4899": {
+"n": "Tyler Bilodeau",
+"team": "BKN",
+"pos": "PF"
+},
+"nfl:11562": {
+"n": "Spencer Rattler",
+"team": "NO",
+"pos": "QB"
+},
+"nba:2020": {
+"n": "Rui Hachimura",
+"team": "DEN",
+"pos": "PF"
+},
+"nba:2095": {
+"n": "Luguentz Dort",
+"team": "ATL",
+"pos": "SF"
+},
+"nba:2302": {
+"n": "Neemias Queta",
+"team": "BOS",
+"pos": "C"
+},
+"nfl:5995": {
+"n": "Justice Hill",
+"team": "BAL",
+"pos": "RB"
+},
+"nba:1964": {
+"n": "Donte DiVincenzo",
+"team": "MIN",
+"pos": "SG"
+},
+"nfl:11653": {
+"n": "Charlie Smyth",
+"team": "NO",
+"pos": "K"
+},
+"nba:1999": {
+"n": "Max Strus",
+"team": "LAC",
+"pos": "SF"
+},
+"nfl:12535": {
+"n": "Isaac TeSlaa",
+"team": "DET",
+"pos": "WR"
+},
+"nba:1801": {
+"n": "Alex Caruso",
+"team": "OKC",
+"pos": "PF"
+},
+"nfl:4018": {
+"n": "Joe Mixon",
+"team": "SEA",
+"pos": "RB"
+},
+"nfl:8119": {
+"n": "Jahan Dotson",
+"team": "ATL",
+"pos": "WR"
+}
+}
+}

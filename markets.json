@@ -1,0 +1,616 @@
+{
+"updated": "2026-12-26 23:15",
+"source": "Yahoo Finance (delayed)",
+"items": [
+{
+"k": "USDSGD",
+"kind": "fx",
+"group": "FX",
+"name": "US dollar / Singapore dollar",
+"tk": true,
+"price": 1.2987,
+"prev": 1.2985,
+"t": "2026-12-26 13:20"
+},
+{
+"k": "EURUSD",
+"kind": "fx",
+"group": "FX",
+"name": "Euro / US dollar",
+"tk": true,
+"price": 1.0704,
+"prev": 1.07,
+"t": "2026-12-26 06:29"
+},
+{
+"k": "GBPUSD",
+"kind": "fx",
+"group": "FX",
+"name": "Pound / US dollar",
+"tk": true,
+"price": 1.2796,
+"prev": 1.28,
+"t": "2026-12-26 06:29"
+},
+{
+"k": "USDJPY",
+"kind": "fx",
+"group": "FX",
+"name": "US dollar / yen",
+"tk": true,
+"price": 161.8,
+"prev": 161.954,
+"t": "2026-12-25 16:19"
+},
+{
+"k": "AUDUSD",
+"kind": "fx",
+"group": "FX",
+"name": "Aussie / US dollar",
+"tk": true,
+"price": 0.6526,
+"prev": 0.6518,
+"t": "2026-12-26 13:50"
+},
+{
+"k": "SPX",
+"kind": "index",
+"group": "Indices",
+"name": "S&P 500",
+"tk": true,
+"price": 7430.93,
+"prev": 7378.44,
+"t": "2026-12-25 02:41"
+},
+{
+"k": "NDX",
+"kind": "index",
+"group": "Indices",
+"name": "Nasdaq 100",
+"tk": true,
+"price": 28003.512,
+"prev": 27865.043,
+"t": "2026-12-25 03:15"
+},
+{
+"k": "DOW",
+"kind": "index",
+"group": "Indices",
+"name": "Dow Jones",
+"tk": true,
+"price": 50539.15,
+"prev": 50106.5,
+"t": "2026-12-25 02:50"
+},
+{
+"k": "UST 2Y",
+"kind": "yield",
+"group": "Rates",
+"name": "US 2-year yield (CBOT futures)",
+"tk": true,
+"price": 4.82,
+"prev": 4.82,
+"t": "2026-12-21 22:17"
+},
+{
+"k": "UST 5Y",
+"kind": "yield",
+"group": "Rates",
+"name": "US Treasury 5-year yield",
+"tk": true,
+"price": 4.862,
+"prev": 4.869,
+"t": "2026-12-25 03:59"
+},
+{
+"k": "UST 10Y",
+"kind": "yield",
+"group": "Rates",
+"name": "US Treasury 10-year yield",
+"tk": true,
+"price": 5.028,
+"prev": 5.028,
+"t": "2026-12-25 03:59"
+},
+{
+"k": "UST 30Y",
+"kind": "yield",
+"group": "Rates",
+"name": "US Treasury 30-year yield",
+"tk": true,
+"price": 5.432,
+"prev": 5.4259996,
+"t": "2026-12-25 03:59"
+},
+{
+"k": "NZDUSD",
+"kind": "fx",
+"group": "FX",
+"name": "Kiwi / US dollar",
+"tk": false,
+"price": 0.5399,
+"prev": 0.5391,
+"t": "2026-12-26 13:50"
+},
+{
+"k": "USDCHF",
+"kind": "fx",
+"group": "FX",
+"name": "US dollar / Swiss franc",
+"tk": false,
+"price": 0.8611,
+"prev": 0.8622,
+"t": "2026-12-25 15:58"
+},
+{
+"k": "USDCAD",
+"kind": "fx",
+"group": "FX",
+"name": "US dollar / Canadian dollar",
+"tk": false,
+"price": 1.4341,
+"prev": 1.4339,
+"t": "2026-12-26 13:20"
+},
+{
+"k": "USDCNH",
+"kind": "fx",
+"group": "FX",
+"name": "US dollar / offshore yuan",
+"tk": false,
+"price": 6.6841,
+"prev": 6.6797,
+"t": "2026-12-25 16:00"
+},
+{
+"k": "USDHKD",
+"kind": "fx",
+"group": "FX",
+"name": "US dollar / Hong Kong dollar",
+"tk": false,
+"price": 7.8377,
+"prev": 7.8373,
+"t": "2026-12-26 13:20"
+},
+{
+"k": "USDKRW",
+"kind": "fx",
+"group": "FX",
+"name": "US dollar / Korean won",
+"tk": false,
+"price": 1332.78,
+"prev": 1332.98,
+"t": "2026-12-26 12:31"
+},
+{
+"k": "USDINR",
+"kind": "fx",
+"group": "FX",
+"name": "US dollar / Indian rupee",
+"tk": false,
+"price": 92.93,
+"prev": 92.827,
+"t": "2026-12-26 11:30"
+},
+{
+"k": "USDMYR",
+"kind": "fx",
+"group": "FX",
+"name": "US dollar / ringgit",
+"tk": false,
+"price": 4.155,
+"prev": 4.155,
+"t": "2026-12-26 12:31"
+},
+{
+"k": "USDIDR",
+"kind": "fx",
+"group": "FX",
+"name": "US dollar / rupiah",
+"tk": false,
+"price": 18347.0,
+"prev": 18347.0,
+"t": "2026-12-26 12:31"
+},
+{
+"k": "USDTHB",
+"kind": "fx",
+"group": "FX",
+"name": "US dollar / baht",
+"tk": false,
+"price": 34.02,
+"prev": 33.88,
+"t": "2026-12-26 12:31"
+},
+{
+"k": "USDPHP",
+"kind": "fx",
+"group": "FX",
+"name": "US dollar / peso",
+"tk": false,
+"price": 64.061,
+"prev": 64.158,
+"t": "2026-12-26 12:31"
+},
+{
+"k": "USDTWD",
+"kind": "fx",
+"group": "FX",
+"name": "US dollar / Taiwan dollar",
+"tk": false,
+"price": 32.983,
+"prev": 32.984,
+"t": "2026-12-26 12:31"
+},
+{
+"k": "EURSGD",
+"kind": "fx",
+"group": "FX",
+"name": "Euro / Singapore dollar",
+"tk": false,
+"price": 1.3891,
+"prev": 1.3897,
+"t": "2026-12-26 13:20"
+},
+{
+"k": "GBPSGD",
+"kind": "fx",
+"group": "FX",
+"name": "Pound / Singapore dollar",
+"tk": false,
+"price": 1.6608,
+"prev": 1.6595,
+"t": "2026-12-26 13:48"
+},
+{
+"k": "AUDSGD",
+"kind": "fx",
+"group": "FX",
+"name": "Aussie / Singapore dollar",
+"tk": false,
+"price": 0.8447,
+"prev": 0.845,
+"t": "2026-12-26 13:48"
+},
+{
+"k": "SGDJPY",
+"kind": "fx",
+"group": "FX",
+"name": "Singapore dollar / yen",
+"tk": false,
+"price": 124.655,
+"prev": 124.711,
+"t": "2026-12-26 06:27"
+},
+{
+"k": "EURJPY",
+"kind": "fx",
+"group": "FX",
+"name": "Euro / yen",
+"tk": false,
+"price": 172.8,
+"prev": 173.133,
+"t": "2026-12-26 05:55"
+},
+{
+"k": "DXY",
+"kind": "index",
+"group": "FX",
+"name": "US dollar index",
+"tk": false,
+"price": 106.064,
+"prev": 106.064,
+"t": "2026-12-25 07:04"
+},
+{
+"k": "UST 3M",
+"kind": "yield",
+"group": "Rates",
+"name": "US Treasury 3-month yield",
+"tk": false,
+"price": 4.33,
+"prev": 4.335,
+"t": "2026-12-25 03:59"
+},
+{
+"k": "RUT",
+"kind": "index",
+"group": "Indices",
+"name": "Russell 2000",
+"tk": false,
+"price": 2701.3967,
+"prev": 2688.7798,
+"t": "2026-12-25 02:22"
+},
+{
+"k": "VIX",
+"kind": "index",
+"group": "Indices",
+"name": "VIX volatility",
+"tk": false,
+"price": 14.82,
+"prev": 14.82,
+"t": "2026-12-25 02:15"
+},
+{
+"k": "STI",
+"kind": "index",
+"group": "Indices",
+"name": "Straits Times Index",
+"tk": false,
+"price": 4825.7,
+"prev": 4806.12,
+"t": "2026-12-24 12:20"
+},
+{
+"k": "NKY",
+"kind": "index",
+"group": "Indices",
+"name": "Nikkei 225",
+"tk": false,
+"price": 60245.04,
+"prev": 60615.39,
+"t": "2026-12-25 14:45"
+},
+{
+"k": "HSI",
+"kind": "index",
+"group": "Indices",
+"name": "Hang Seng",
+"tk": false,
+"price": 22697.41,
+"prev": 22593.49,
+"t": "2026-12-24 12:09"
+},
+{
+"k": "SHCOMP",
+"kind": "index",
+"group": "Indices",
+"name": "Shanghai Composite",
+"tk": false,
+"price": 3557.737,
+"prev": 3583.72,
+"t": "2026-12-25 15:00"
+},
+{
+"k": "KOSPI",
+"kind": "index",
+"group": "Indices",
+"name": "KOSPI",
+"tk": false,
+"price": 5246.43,
+"prev": 5223.44,
+"t": "2026-12-24 19:05"
+},
+{
+"k": "ASX200",
+"kind": "index",
+"group": "Indices",
+"name": "S&P/ASX 200",
+"tk": false,
+"price": 9026.9,
+"prev": 8968.5,
+"t": "2026-12-24 12:46"
+},
+{
+"k": "FTSE",
+"kind": "index",
+"group": "Indices",
+"name": "FTSE 100",
+"tk": false,
+"price": 10938.0,
+"prev": 10907.42,
+"t": "2026-12-25 00:28"
+},
+{
+"k": "DAX",
+"kind": "index",
+"group": "Indices",
+"name": "DAX",
+"tk": false,
+"price": 26305.62,
+"prev": 25939.93,
+"t": "2026-12-24 01:00"
+},
+{
+"k": "SX5E",
+"kind": "index",
+"group": "Indices",
+"name": "Euro Stoxx 50",
+"tk": false,
+"price": 6257.19,
+"prev": 6173.03,
+"t": "2026-12-25 01:00"
+},
+{
+"k": "XAUUSD",
+"kind": "cmd",
+"group": "Commodities",
+"name": "Gold (front-month futures)",
+"tk": false,
+"price": 3646.7,
+"prev": 3646.7,
+"t": "2026-12-25 02:44"
+},
+{
+"k": "XAGUSD",
+"kind": "cmd",
+"group": "Commodities",
+"name": "Silver (front-month futures)",
+"tk": false,
+"price": 42.753,
+"prev": 42.753,
+"t": "2026-12-25 02:44"
+},
+{
+"k": "WTI",
+"kind": "cmd",
+"group": "Commodities",
+"name": "WTI crude futures",
+"tk": false,
+"price": 80.93,
+"prev": 80.93,
+"t": "2026-12-25 02:44"
+},
+{
+"k": "BRENT",
+"kind": "cmd",
+"group": "Commodities",
+"name": "Brent crude futures",
+"tk": false,
+"price": 88.22,
+"prev": 88.22,
+"t": "2026-12-25 02:43"
+},
+{
+"k": "COPPER",
+"kind": "cmd",
+"group": "Commodities",
+"name": "Copper futures",
+"tk": false,
+"price": 5.5135,
+"prev": 5.5135,
+"t": "2026-12-25 02:44"
+},
+{
+"k": "NATGAS",
+"kind": "cmd",
+"group": "Commodities",
+"name": "Natural gas futures",
+"tk": false,
+"price": 3.125,
+"prev": 3.125,
+"t": "2026-12-25 02:44"
+},
+{
+"k": "BTC",
+"kind": "crypto",
+"group": "Crypto",
+"name": "Bitcoin (USD)",
+"tk": false,
+"price": 49334.87,
+"prev": 49857.883,
+"t": "2026-12-26 23:15"
+},
+{
+"k": "ETH",
+"kind": "crypto",
+"group": "Crypto",
+"name": "Ether (USD)",
+"tk": false,
+"price": 1577.2,
+"prev": 1587.8922,
+"t": "2026-12-26 23:15"
+},
+{
+"k": "DBS",
+"kind": "stock",
+"group": "Stocks",
+"name": "DBS Group",
+"tk": false,
+"price": 61.13,
+"prev": 60.84,
+"t": "2026-12-24 12:15"
+},
+{
+"k": "OCBC",
+"kind": "stock",
+"group": "Stocks",
+"name": "OCBC",
+"tk": false,
+"price": 24.86,
+"prev": 24.78,
+"t": "2026-12-24 12:13"
+},
+{
+"k": "UOB",
+"kind": "stock",
+"group": "Stocks",
+"name": "UOB",
+"tk": false,
+"price": 34.14,
+"prev": 34.0,
+"t": "2026-12-24 12:15"
+},
+{
+"k": "SINGTEL",
+"kind": "stock",
+"group": "Stocks",
+"name": "Singtel",
+"tk": false,
+"price": 4.27,
+"prev": 4.28,
+"t": "2026-12-24 12:14"
+},
+{
+"k": "AAPL",
+"kind": "stock",
+"group": "Stocks",
+"name": "Apple",
+"tk": false,
+"price": 345.67,
+"prev": 342.43,
+"t": "2026-12-25 02:00"
+},
+{
+"k": "MSFT",
+"kind": "stock",
+"group": "Stocks",
+"name": "Microsoft",
+"tk": false,
+"price": 466.63,
+"prev": 460.21,
+"t": "2026-12-25 02:00"
+},
+{
+"k": "NVDA",
+"kind": "stock",
+"group": "Stocks",
+"name": "Nvidia",
+"tk": false,
+"price": 141.83,
+"prev": 140.81,
+"t": "2026-12-25 02:00"
+},
+{
+"k": "GOOGL",
+"kind": "stock",
+"group": "Stocks",
+"name": "Alphabet",
+"tk": false,
+"price": 292.91,
+"prev": 289.42,
+"t": "2026-12-25 02:00"
+},
+{
+"k": "AMZN",
+"kind": "stock",
+"group": "Stocks",
+"name": "Amazon",
+"tk": false,
+"price": 274.21,
+"prev": 273.24,
+"t": "2026-12-25 02:00"
+},
+{
+"k": "META",
+"kind": "stock",
+"group": "Stocks",
+"name": "Meta",
+"tk": false,
+"price": 736.89,
+"prev": 730.22,
+"t": "2026-12-25 02:00"
+},
+{
+"k": "TSLA",
+"kind": "stock",
+"group": "Stocks",
+"name": "Tesla",
+"tk": false,
+"price": 393.52,
+"prev": 394.02,
+"t": "2026-12-25 02:00"
+}
+]
+}
