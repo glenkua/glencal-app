@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 05:54",
+ "updated": "2026-12-27 13:50",
  "items": [
   {
    "date": "2026-11-25",
@@ -506,6 +506,16 @@
    "forecast": "",
    "previous": "",
    "id": "live-2026-12-24-JPY-bojgovuedaspeaks"
+  },
+  {
+   "date": "2026-12-31",
+   "time": "03:00",
+   "ccy": "USD",
+   "title": "FOMC Meeting Minutes",
+   "kind": "data",
+   "forecast": "",
+   "previous": "",
+   "id": "live-2026-12-31-USD-fomcmeetingminutes"
   }
  ]
 }
