@@ -1,0 +1,26 @@
+{
+"v": 3,
+"asof": "2027-01-01",
+"label": "NY close Fri 01 Jan",
+"made": "2027-01-02 10:51",
+"tone": "US holiday: stock and bond markets were closed, so moves were thin.",
+"items": [
+{
+"k": "fx",
+"label": "FX",
+"e": "💱",
+"t": "Donald Trump’s Auto Parts Tariffs Create Multibillion Dollar Problem for Carney",
+"src": "BBG",
+"url": "https://www.bloomberg.com/news/articles/2027-01-01/donald-trump-s-auto-parts-tariffs-create-multibillion-dollar-problem-for-carney"
+},
+{
+"k": "eq",
+"label": "Equities",
+"e": "📈",
+"t": "Retail investors pour $7.7b into Singapore stocks in 2026",
+"src": "ST",
+"url": "https://www.straitstimes.com/business/companies-markets/retail-investors-pour-7-7b-into-singapore-stocks-in-2026"
+}
+],
+"note": "Headlines from the NY session (6pm–7am SGT). Tone from the day's moves."
+}
